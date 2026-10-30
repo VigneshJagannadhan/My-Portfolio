@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vignesh K - Flutter Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Noto+Sans+JP:wght@400;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#08080a">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    try { var t = localStorage.getItem('accent'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+</head>
+<body>
+
+  <!-- NAV -->
+  <header class="nav">
+    <div class="container nav__inner">
+      <a href="#about" class="nav__logo">VK</a>
+      <div class="nav__right">
+        <nav class="nav__links">
+          <a href="#about">About</a>
+          <a href="#experience">Experience</a>
+          <a href="#projects">Projects</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <div class="swatches" role="group" aria-label="Accent colour">
+          <button type="button" class="swatch" data-theme="amber" style="--c:#f5a524" aria-label="Amber" aria-pressed="true"></button>
+          <button type="button" class="swatch" data-theme="emerald" style="--c:#34d399" aria-label="Emerald" aria-pressed="false"></button>
+          <button type="button" class="swatch" data-theme="sky" style="--c:#38bdf8" aria-label="Sky" aria-pressed="false"></button>
+          <button type="button" class="swatch" data-theme="violet" style="--c:#a78bfa" aria-label="Violet" aria-pressed="false"></button>
+          <button type="button" class="swatch" data-theme="rose" style="--c:#fb7185" aria-label="Rose" aria-pressed="false"></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ABOUT -->
+    <section id="about" class="section">
+      <div class="container about">
+        <div class="about__photo">
+          <img src="assets/images/vignesh.JPG" alt="Portrait of Vignesh K" width="1703" height="1704" fetchpriority="high">
+        </div>
+        <div class="about__text">
+          <p class="eyebrow">Hi, I am</p>
+          <h1>Vignesh K</h1>
+          <p class="subtitle">Flutter Developer - Currently at Crescentic</p>
+          <p class="meta">Based in Bengaluru, India</p>
+          <p>
+            Flutter developer with 4.5 years of experience building and releasing
+            iOS and Android apps. Currently on Pro2Col Health, Herbalife's health
+            and wellness app, as part of a 10+ developer team across the US and EU.
+            Before that, I delivered five apps at Stunntech, from first commit to
+            App Store and Play Store release.
+          </p>
+          <div class="actions">
+            <a class="btn btn--primary" href="assets/resume/vignesh_resume_flutter.pdf" download="Vignesh_K_Resume.pdf">Download Resume</a>
+            <a class="btn" href="#contact">Contact Me</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" class="section section--alt">
+      <div class="container">
+        <p class="section__label">Current Work</p>
+        <article class="job">
+            <div class="job__side">
+              <p class="job__dates">Feb 2026 - Present</p>
+              <div class="job__company">
+                <img class="job__logo" src="assets/images/crescentic_logo.jpeg" alt="Crescentic logo" width="100" height="100">
+                <p class="job__place">Crescentic</p>
+              </div>
+            </div>
+            <div class="job__body">
+              <h3>Flutter Developer</h3>
+              <p>Part of a 10+ developer team across the US and EU on Pro2Col Health, Herbalife's production health and wellness app.</p>
+              <ul>
+                <li>Built a region-aware privacy consent system for EU, Canada and Quebec, with banners, dialogs, and SMS, marketing and coach consent. Integrated with Adobe MobileCore to block analytics until consent is given.</li>
+                <li>Designed a QA automation ID system (800+ IDs) with two custom lint rules that fail the build on hardcoded or duplicate IDs. Fixed locale-dependent IDs so UI automation stays stable across all supported languages.</li>
+                <li>Built the smart water bottle settings flow (firmware updates, device management, reset/disconnect, buzz reminders) with widget tests.</li>
+                <li>Contributed to the nutrition tracking rebrand: food search and add/edit screens, recipes, barcode scanner and press-and-hold voice input.</li>
+                <li>Tech used: Flutter, Dart, GetX</li>
+              </ul>
+            </div>
+          </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <p class="section__label">Previous Work</p>
+        <article class="job">
+            <div class="job__side">
+              <p class="job__dates">Jun 2022 - Feb 2026</p>
+              <div class="job__company">
+                <img class="job__logo" src="assets/images/stunntech_logo.jpeg" alt="Stunntech Innovations logo" width="100" height="100">
+                <p class="job__place">Stunntech Innovations Pvt Ltd</p>
+              </div>
+            </div>
+            <div class="job__body">
+              <h3>Flutter Developer</h3>
+              <p>Delivered five cross-platform apps, owning development through App Store and Play Store release.</p>
+              <ul>
+                <li>Staffblast (event and staff management): sole developer for much of the project. Built real-time foreground and background location tracking with Socket.IO and a custom backend, in-app PDF signing without quality loss, inactivity auto-lock, multi-company and role switching, and native in-app subscriptions.</li>
+                <li>Monsuke (on-demand care-worker staffing, Japan): built a two-sided app with QR attendance, job postings, work tracking, localization, live chat with push notifications and PDF contract generation. Handled client communication, sprint planning and the store releases.</li>
+                <li>Job portals (3 apps): built and maintained three cross-platform job-matching apps with shared subscription, live chat and deep linking modules.</li>
+                <li>Trained a junior developer into a full-time Flutter engineer capable of end-to-end app delivery.</li>
+                <li>Tech used: Flutter, Dart, Provider, GetX, Firebase, Socket.IO, JWT, MVVM, MVC</li>
+              </ul>
+            </div>
+          </article>
+      </div>
+    </section>
+
+
+    <!-- PROJECTS -->
+    <section id="projects" class="section section--alt">
+      <div class="container">
+        <p class="section__label">Projects - 1 of 3</p>
+        <article class="project">
+            <!-- TODO: replace the icon panel with real screenshots
+            <div class="project__image ph">IMAGE / SCREENSHOTS</div>
+            -->
+            <div class="project__image ph project__image--icon">
+              <img src="assets/images/pro2col_logo.webp" alt="" width="240" height="240">
+            </div>
+            <div class="project__body">
+              <div class="project__title">
+                <img class="project__logo" src="assets/images/pro2col_logo.webp" alt="Pro2Col Health logo" width="240" height="240">
+                <h3>Pro2Col Health</h3>
+              </div>
+              <p class="meta">Flutter - GetX - Flutter developer, 10+ developer team</p>
+              <p>Herbalife's personalized health and wellness app, which turns a user's biomarker and daily habit data into a customized routine. I own several feature areas: region-aware privacy consent, the QA automation ID system, smart water bottle settings, parts of nutrition tracking and the shared design-system widgets.</p>
+              <div class="actions">
+                <a class="badge" href="#" target="_blank" rel="noopener"><img src="assets/images/playstore.png" alt="Get it on Google Play" width="120" height="40"></a>
+                <a class="badge" href="#" target="_blank" rel="noopener"><img src="assets/images/appstore.png" alt="Download on the App Store" width="120" height="40"></a>
+              </div>
+            </div>
+          </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <p class="section__label">Projects - 2 of 3</p>
+        <article class="project project--flip">
+            <!-- TODO: replace the icon panel with real screenshots
+            <div class="project__image ph">IMAGE / SCREENSHOTS</div>
+            -->
+            <div class="project__image ph project__image--icon">
+              <img src="assets/images/staffblast_logo.webp" alt="" width="240" height="240">
+            </div>
+            <div class="project__body">
+              <div class="project__title">
+                <img class="project__logo" src="assets/images/staffblast_logo.webp" alt="Staffblast logo" width="240" height="240">
+                <h3>Staffblast</h3>
+              </div>
+              <p class="meta">Flutter - Provider - MVVM - Sole developer for much of the project</p>
+              <p>A mobile platform for event staffing. Managers find and hire staff, and a star-rating system automatically prioritizes job opportunities for the most reliable team members. I covered development through release, then trained a junior developer who took on part of the work.</p>
+              <div class="actions">
+                <a class="badge" href="#" target="_blank" rel="noopener"><img src="assets/images/playstore.png" alt="Get it on Google Play" width="120" height="40"></a>
+                <a class="badge" href="#" target="_blank" rel="noopener"><img src="assets/images/appstore.png" alt="Download on the App Store" width="120" height="40"></a>
+              </div>
+            </div>
+          </article>
+      </div>
+    </section>
+
+    <section class="section section--alt">
+      <div class="container">
+        <p class="section__label">Projects - 3 of 3</p>
+        <article class="project">
+            <!-- TODO: replace the icon panel with real screenshots
+            <div class="project__image ph">IMAGE / SCREENSHOTS</div>
+            -->
+            <div class="project__image ph project__image--icon">
+              <img src="assets/images/monsuke_logo.webp" alt="" width="240" height="240">
+            </div>
+            <div class="project__body">
+              <div class="project__title">
+                <img class="project__logo" src="assets/images/monsuke_logo.webp" alt="Monsuke logo" width="240" height="240">
+                <h3>Monsuke (もん助)</h3>
+              </div>
+              <p class="meta">Flutter - Firebase - GetX - Lead developer</p>
+              <p>An on-demand gig work app for certified care workers in Hokkaido, Japan, connecting nursing homes with care workers. I worked with two freelance developers early on, then owned development, took part in client communication and sprint planning, and handled the App Store and Play Store release.</p>
+              <div class="actions">
+                <a class="badge" href="#" target="_blank" rel="noopener"><img src="assets/images/playstore.png" alt="Get it on Google Play" width="120" height="40"></a>
+                <a class="badge" href="#" target="_blank" rel="noopener"><img src="assets/images/appstore.png" alt="Download on the App Store" width="120" height="40"></a>
+              </div>
+            </div>
+          </article>
+      </div>
+    </section>
+
+
+    <!-- CONTACT -->
+    <section id="contact" class="section">
+      <div class="container contact">
+        <div class="contact__info">
+          <h2>Contact Me</h2>
+          <p>Have a project or an opportunity in mind? Send a message or reach out directly.</p>
+          <div class="actions actions--stack">
+            <a class="btn btn--primary" href="mailto:vigneshjagannadhan1998@gmail.com">Mail Me</a>
+            <a class="btn" href="tel:+918848279866">Call Me</a>
+          </div>
+        </div>
+
+        <form id="contact-form" class="form">
+          <label>Name
+            <input type="text" name="name" required>
+          </label>
+          <label>Why are you reaching out?
+            <select name="reason" required>
+              <option value="">Select a reason</option>
+              <option>Job opportunity</option>
+              <option>Freelance project</option>
+              <option>Collaboration</option>
+              <option>Just saying hi</option>
+            </select>
+          </label>
+          <label>Your contact info (email or phone)
+            <input type="text" name="contact" required>
+          </label>
+          <label>Message
+            <textarea name="message" rows="5"></textarea>
+          </label>
+          <button type="submit" class="btn btn--primary">Send</button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 Vignesh K</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
