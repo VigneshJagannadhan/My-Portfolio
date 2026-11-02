@@ -275,3 +275,13 @@ html.doc-page { scroll-snap-type: none; }
 .doc ol { padding-left: 22px; }
 .doc a { color: var(--accent); }
 .doc .meta { margin-bottom: 24px; }
+
+/* text pages: code blocks and tables (e.g. /huddle case study) */
+.doc h3 { font-size: 19px; margin: 28px 0 8px; }
+.doc code { font-size: 0.9em; padding: 1px 6px; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; }
+.doc pre { margin: 0 0 16px; padding: 16px; overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); font-size: 14px; line-height: 1.6; }
+.doc pre code { padding: 0; background: none; border: 0; }
+.doc table { width: 100%; margin: 0 0 16px; border-collapse: collapse; font-size: 15px; }
+.doc th, .doc td { padding: 10px 12px; text-align: left; vertical-align: top; border-top: 1px solid var(--line); }
+.doc th { width: 30%; color: var(--muted); font-weight: 500; }
+.doc .actions { margin: 0 0 8px; }

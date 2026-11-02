@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en" class="doc-page">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Huddle - Case Study - Vignesh K</title>
+  <meta name="description" content="Huddle: tasks, shared expenses and a private journal built around groups. An offline-first Flutter app with a Node.js API, built solo.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Noto+Sans+JP:wght@400;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#08080a">
+  <link rel="stylesheet" href="/styles.css">
+  <script>
+    try { var t = localStorage.getItem('accent'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+</head>
+<body>
+
+  <header class="nav">
+    <div class="container nav__inner">
+      <a href="/index.html#about" class="nav__logo">VK</a>
+      <nav class="nav__links">
+        <a href="/index.html#about">About</a>
+        <a href="/index.html#experience">Experience</a>
+        <a href="/projects.html#personal" aria-current="page">Projects</a>
+        <a href="/index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="doc">
+    <p class="meta"><a href="/projects.html#personal">&larr; Personal projects</a></p>
+    <h1>Huddle</h1>
+    <p><strong>Tasks, shared expenses and a private journal, built around groups.</strong> A Flutter app with an offline-first write queue, backed by a Node.js API I also built.</p>
+    <p class="meta">Role: solo developer (design, mobile app, backend, release) - Platform: Android (Flutter)</p>
+    <div class="actions">
+      <a class="btn" href="/huddle/privacy/">Privacy policy</a>
+    </div>
+
+    <h2>What it is</h2>
+    <p>Most people split life admin across three apps: a to-do list, an expense splitter and a notes app. Huddle puts them in one place and adds the idea that matters when you live or work with other people: <strong>groups</strong>.</p>
+    <p>Create a group, and its members share tasks and expenses. Keep a journal that stays private. Switch between "everything" and one group with a single filter that applies across every screen.</p>
+
+    <h2>Features</h2>
+    <ul>
+      <li><strong>Tasks:</strong> create, assign to a group, filter by status and date, closed state.</li>
+      <li><strong>Expenses:</strong> log shared expenses, equal split between group members, dashboard with a donut chart of spending.</li>
+      <li><strong>Groups:</strong> create and join groups, member list, one group filter that carries across tasks, expenses and groups.</li>
+      <li><strong>Journal:</strong> private entries with autosave.</li>
+      <li><strong>Reminders:</strong> local notifications scheduled on-device in your own time zone, restored after reboot.</li>
+      <li><strong>Profile and settings:</strong> theme, font and default group preferences.</li>
+      <li><strong>Dark mode</strong> and a custom design system.</li>
+    </ul>
+
+    <h2>Interesting engineering problems</h2>
+
+    <h3>1. Offline write queue</h3>
+    <p>Tasks and expenses can be created, edited and deleted with no connection. Each change is written to a Hive-backed <code>MutationStore</code> as a pending mutation keyed by <code>entityType:entityId</code>, so there is at most one record per entity. Repeated edits to the same item coalesce into one request instead of replaying every keystroke. When connectivity returns, the queue drains against the API and the UI reconciles with the server result.</p>
+    <p>Why one shared store instead of one per feature: the task and expense repositories share the same mutation model, so adding a new entity type is a small change rather than a new sync system.</p>
+
+    <h3>2. Instant launch with background sync</h3>
+    <p>The app renders from the local cache first and syncs in the background, so there is no blank loading screen on launch. A real bug found along the way: the empty state flashed before the first sync finished. The fix was to track "has synced at least once" separately from "list is empty".</p>
+
+    <h3>3. Single-flight token refresh</h3>
+    <p>When several requests fail with 401 at the same moment, they all share one in-flight <code>/auth/refresh</code> call instead of each firing their own. Without this, parallel requests race and invalidate each other's refresh tokens.</p>
+
+    <h3>4. Money maths without drift</h3>
+    <p>Expenses are split in cents using integer arithmetic, not floating point, so dividing an amount across N people never leaves a stray fraction of a cent.</p>
+
+    <h3>5. Small, deliberate details</h3>
+    <ul>
+      <li>Journal autosave is debounced (800ms after the last keystroke) with a synchronous flush on back-navigation, so no edit is lost.</li>
+      <li>All home tabs stay mounted (<code>IndexedStack</code>) so scroll position and filters survive tab switches.</li>
+      <li>The donut chart is custom painted instead of pulling in a charting package for one ring.</li>
+    </ul>
+
+    <h2>Architecture</h2>
+<pre><code>Screens (Consumer / watch)
+   -&gt; Feature providers (ChangeNotifier, extend a shared BaseProvider)
+      -&gt; Repositories (cache + mutation queue + network)
+         -&gt; Services -&gt; ApiServices (Dio) -&gt; sealed Result type</code></pre>
+    <ul>
+      <li>Layered by feature (<code>auth</code>, <code>task</code>, <code>expense</code>, <code>group</code>, <code>journal</code>, <code>reminders</code>, <code>settings</code>) with shared core infrastructure.</li>
+      <li>Typed <code>Result</code> (sealed class) for network calls instead of exceptions leaking into the UI.</li>
+      <li><code>BaseProvider</code> is safe to call after disposal and during build, which removes a whole class of "setState during build" crashes.</li>
+      <li>Central theme extensions and semantic text styles, so no screen defines its own colors or fonts.</li>
+    </ul>
+
+    <h2>Tech stack</h2>
+    <table>
+      <tbody>
+        <tr><th scope="row">App</th><td>Flutter, Dart</td></tr>
+        <tr><th scope="row">State management</th><td>Provider (<code>ChangeNotifier</code>)</td></tr>
+        <tr><th scope="row">Networking</th><td>Dio with an auth interceptor</td></tr>
+        <tr><th scope="row">Local storage</th><td>Hive (offline cache and mutation queue), flutter_secure_storage (tokens), SharedPreferences (UI prefs)</td></tr>
+        <tr><th scope="row">Notifications</th><td>flutter_local_notifications with timezone support</td></tr>
+        <tr><th scope="row">Backend</th><td>Node.js, Express, TypeScript, MongoDB (Mongoose), JWT auth, bcrypt password hashing</td></tr>
+        <tr><th scope="row">Hosting</th><td>Render</td></tr>
+        <tr><th scope="row">CI/CD</th><td>GitHub Actions, semantic-release, conventional commits (commitlint, husky)</td></tr>
+        <tr><th scope="row">Release</th><td>Google Play (internal, closed and production tracks)</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Shipping it</h2>
+    <p>This project was taken all the way through a real release process, not just built:</p>
+    <ul>
+      <li>Signed release builds with a dedicated upload key, with the build failing loudly if the key is missing.</li>
+      <li>Automated versioning and release notes through semantic-release.</li>
+      <li>Privacy policy and account deletion pages, Data safety form and Play Console declarations.</li>
+      <li>Closed testing with real testers before production access.</li>
+    </ul>
+
+    <h2>What I would do next</h2>
+    <ul>
+      <li>Push notifications for group activity.</li>
+      <li>More automated tests around the sync queue (currently covered mostly by manual testing).</li>
+      <li>iOS build.</li>
+      <li>Move the journal onto the same mutation queue as tasks and expenses.</li>
+    </ul>
+  </main>
+
+  <script src="/script.js"></script>
+</body>
+</html>
