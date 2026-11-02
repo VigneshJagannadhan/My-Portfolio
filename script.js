@@ -17,7 +17,8 @@ swatches.forEach((s) => s.addEventListener('click', () => setAccent(s.dataset.th
 // Swap for a form service (Formspree, Web3Forms) later if you want real submissions.
 const OWNER_EMAIL = 'vigneshjagannadhan1998@gmail.com';
 
-document.getElementById('contact-form').addEventListener('submit', (e) => {
+const contactForm = document.getElementById('contact-form');
+if (contactForm) contactForm.addEventListener('submit', (e) => {
   e.preventDefault();
   const f = new FormData(e.target);
   const subject = encodeURIComponent(`${f.get('reason')} - ${f.get('name')}`);
@@ -26,3 +27,18 @@ document.getElementById('contact-form').addEventListener('submit', (e) => {
   );
   window.location.href = `mailto:${OWNER_EMAIL}?subject=${subject}&body=${body}`;
 });
+
+// Projects page: Work / Personal tabs. #personal in the URL opens that tab.
+const tabs = document.querySelectorAll('.tab');
+const panels = document.querySelectorAll('.panel');
+
+function showTab(name) {
+  tabs.forEach((t) => t.setAttribute('aria-pressed', String(t.dataset.tab === name)));
+  panels.forEach((p) => { p.hidden = p.dataset.panel !== name; });
+  history.replaceState(null, '', '#' + name);
+}
+
+if (tabs.length) {
+  tabs.forEach((t) => t.addEventListener('click', () => showTab(t.dataset.tab)));
+  if (location.hash === '#personal') showTab('personal');
+}
