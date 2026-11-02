@@ -264,3 +264,14 @@ li::marker { color: var(--accent); }
 @media (max-height: 500px) {
   html { scroll-snap-type: none; }
 }
+
+/* text pages (e.g. /huddle/privacy): single readable column, no section snapping */
+html.doc-page { scroll-snap-type: none; }
+.doc { max-width: 720px; margin: 0 auto; padding: clamp(32px, 6vh, 72px) var(--gap); font-size: 17px; }
+.doc h1 { font-size: clamp(32px, 5vw, 44px); margin-bottom: 8px; }
+.doc h2 { font-size: 24px; margin: 40px 0 12px; }
+.doc p, .doc ul, .doc ol { margin: 0 0 16px; }
+.doc li + li { margin-top: 8px; }
+.doc ol { padding-left: 22px; }
+.doc a { color: var(--accent); }
+.doc .meta { margin-bottom: 24px; }
