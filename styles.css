@@ -25,6 +25,7 @@
   --gap: 24px;
   --section-pad: clamp(24px, 6vh, 72px);
   --nav-h: 66px;
+  --sub-h: 0px;
 }
 
 [data-theme="emerald"] { --accent: #34d399; }
@@ -35,11 +36,12 @@
 * { box-sizing: border-box; }
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: var(--nav-h);
+  scroll-padding-top: calc(var(--nav-h) + var(--sub-h));
   scroll-snap-type: y mandatory;
   color-scheme: dark;
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+html.has-subnav { --sub-h: 57px; }
 body {
   margin: 0;
   font-family: var(--font-body);
@@ -62,8 +64,8 @@ li::marker { color: var(--accent); }
 
 .container { max-width: var(--max); margin: 0 auto; padding: 0 var(--gap); }
 .section {
-  min-height: calc(100vh - var(--nav-h));
-  min-height: calc(100svh - var(--nav-h));
+  min-height: calc(100vh - var(--nav-h) - var(--sub-h));
+  min-height: calc(100svh - var(--nav-h) - var(--sub-h));
   display: flex; flex-direction: column; justify-content: center;
   padding: var(--section-pad) 0;
   scroll-snap-align: start;
@@ -166,6 +168,48 @@ li::marker { color: var(--accent); }
 .project__body .meta { margin: 8px 0 16px; }
 .project__body p:not(.meta) { color: var(--muted); }
 
+/* home: selected work cards */
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); }
+.card {
+  display: flex; flex-direction: column; gap: 8px; padding: 24px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  text-decoration: none; font-size: 0.85em;
+  transition: border-color .2s, transform .2s, box-shadow .2s;
+}
+.card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 10px 30px -10px var(--accent-glow); }
+.card__title { display: flex; align-items: center; gap: 12px; }
+.card h3 { font-size: clamp(20px, 1.8vw, 26px); }
+.card p:not(.meta) { color: var(--muted); }
+.card__link { margin-top: auto; padding-top: 8px; color: var(--accent); font-weight: 500; }
+.card__link::after { content: " \2192"; }
+
+/* projects page: same full-screen project sections as home, with a sticky Work / Personal bar under the nav */
+.subnav {
+  position: sticky; top: calc(var(--nav-h) - 1px); z-index: 9; height: var(--sub-h);
+  display: flex; align-items: center;
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+.subnav > .container { width: 100%; }
+.personal { padding-top: clamp(32px, 6vh, 72px); padding-bottom: clamp(32px, 6vh, 72px); min-height: calc(100svh - var(--nav-h) - var(--sub-h)); }
+.nav__links a[aria-current="page"] { color: var(--ink); }
+.tabs { display: flex; gap: 8px; }
+.tab {
+  padding: 4px 18px; border: 1px solid var(--line); border-radius: 999px; background: transparent;
+  color: var(--muted); font: inherit; font-size: 15px; font-weight: 500; cursor: pointer;
+  transition: border-color .2s, color .2s, background .2s;
+}
+.tab:hover { border-color: var(--accent); color: var(--ink); }
+.tab[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.panel[hidden] { display: none; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--gap); }
+.pcard { display: flex; flex-direction: column; gap: 8px; padding: 24px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.pcard h3 { font-size: 24px; }
+.pcard p { color: var(--muted); }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; list-style: none; font-size: 13px; color: var(--muted); }
+.tags li { padding: 2px 10px; border: 1px solid var(--line); border-radius: 999px; }
+
 /* contact */
 .contact { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
 .contact__info h2 { margin-bottom: 16px; }
@@ -190,7 +234,7 @@ li::marker { color: var(--accent); }
 /* desktop: every section is exactly one screen (below the nav), so snapping
    never shows two sections at once. Project images stretch to fill the height. */
 @media (min-width: 901px) and (min-height: 501px) {
-  .section { height: calc(100vh - var(--nav-h)); height: calc(100svh - var(--nav-h)); min-height: 0; }
+  .section { height: calc(100vh - var(--nav-h) - var(--sub-h)); height: calc(100svh - var(--nav-h) - var(--sub-h)); min-height: 0; }
   .section > .container { height: 100%; }
   .section > .container:not(.about):not(.contact) { display: flex; flex-direction: column; justify-content: center; }
   .section > .container > .project { flex: 1; min-height: 0; }
@@ -203,7 +247,7 @@ li::marker { color: var(--accent); }
    so snapping becomes a soft pull instead of a hard lock */
 @media (max-width: 900px) {
   html { scroll-snap-type: y proximity; }
-  .about, .job, .project, .project--flip, .contact { grid-template-columns: 1fr; gap: 24px; }
+  .about, .job, .project, .project--flip, .contact, .cards { grid-template-columns: 1fr; gap: 24px; }
   .project--flip .project__image { order: 0; }
   .about__photo { max-width: 320px; max-height: none; }
   .project__image { height: 220px; }

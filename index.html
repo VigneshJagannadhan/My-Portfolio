@@ -23,7 +23,7 @@
         <nav class="nav__links">
           <a href="#about">About</a>
           <a href="#experience">Experience</a>
-          <a href="#projects">Projects</a>
+          <a href="projects.html">Projects</a>
           <a href="#contact">Contact</a>
         </nav>
         <div class="swatches" role="group" aria-label="Accent colour">
@@ -122,79 +122,39 @@
     <!-- PROJECTS -->
     <section id="projects" class="section section--alt">
       <div class="container">
-        <p class="section__label">Projects - 1 of 3</p>
-        <article class="project">
-            <!-- TODO: replace the icon panel with real screenshots
-            <div class="project__image ph">IMAGE / SCREENSHOTS</div>
-            -->
-            <div class="project__image ph project__image--icon">
-              <img src="assets/images/pro2col_logo.webp" alt="" width="240" height="240">
+        <p class="section__label">Selected Work</p>
+        <div class="cards">
+          <a class="card" href="projects.html#work">
+            <div class="card__title">
+              <img class="project__logo" src="assets/images/pro2col_logo.webp" alt="" width="240" height="240">
+              <h3>Pro2Col Health</h3>
             </div>
-            <div class="project__body">
-              <div class="project__title">
-                <img class="project__logo" src="assets/images/pro2col_logo.webp" alt="Pro2Col Health logo" width="240" height="240">
-                <h3>Pro2Col Health</h3>
-              </div>
-              <p class="meta">Flutter - GetX - Flutter developer, 10+ developer team</p>
-              <p>Herbalife's personalized health and wellness app, which turns a user's biomarker and daily habit data into a customized routine. I own several feature areas: region-aware privacy consent, the QA automation ID system, smart water bottle settings, parts of nutrition tracking and the shared design-system widgets.</p>
-              <div class="actions">
-                <a class="badge" href="#" target="_blank" rel="noopener"><img src="assets/images/playstore.png" alt="Get it on Google Play" width="120" height="40"></a>
-                <a class="badge" href="#" target="_blank" rel="noopener"><img src="assets/images/appstore.png" alt="Download on the App Store" width="120" height="40"></a>
-              </div>
+            <p class="meta">Flutter - GetX - 10+ developer team</p>
+            <p>Herbalife's personalized health and wellness app. I own privacy consent, the QA automation ID system and smart water bottle settings.</p>
+            <span class="card__link">View details</span>
+          </a>
+          <a class="card" href="projects.html#work">
+            <div class="card__title">
+              <img class="project__logo" src="assets/images/staffblast_logo.webp" alt="" width="240" height="240">
+              <h3>Staffblast</h3>
             </div>
-          </article>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container">
-        <p class="section__label">Projects - 2 of 3</p>
-        <article class="project project--flip">
-            <!-- TODO: replace the icon panel with real screenshots
-            <div class="project__image ph">IMAGE / SCREENSHOTS</div>
-            -->
-            <div class="project__image ph project__image--icon">
-              <img src="assets/images/staffblast_logo.webp" alt="" width="240" height="240">
+            <p class="meta">Flutter - Provider - MVVM - Sole developer</p>
+            <p>An event staffing platform where a star-rating system prioritizes jobs for the most reliable team members.</p>
+            <span class="card__link">View details</span>
+          </a>
+          <a class="card" href="projects.html#work">
+            <div class="card__title">
+              <img class="project__logo" src="assets/images/monsuke_logo.webp" alt="" width="240" height="240">
+              <h3>Monsuke (もん助)</h3>
             </div>
-            <div class="project__body">
-              <div class="project__title">
-                <img class="project__logo" src="assets/images/staffblast_logo.webp" alt="Staffblast logo" width="240" height="240">
-                <h3>Staffblast</h3>
-              </div>
-              <p class="meta">Flutter - Provider - MVVM - Sole developer for much of the project</p>
-              <p>A mobile platform for event staffing. Managers find and hire staff, and a star-rating system automatically prioritizes job opportunities for the most reliable team members. I covered development through release, then trained a junior developer who took on part of the work.</p>
-              <div class="actions">
-                <a class="badge" href="#" target="_blank" rel="noopener"><img src="assets/images/playstore.png" alt="Get it on Google Play" width="120" height="40"></a>
-                <a class="badge" href="#" target="_blank" rel="noopener"><img src="assets/images/appstore.png" alt="Download on the App Store" width="120" height="40"></a>
-              </div>
-            </div>
-          </article>
-      </div>
-    </section>
-
-    <section class="section section--alt">
-      <div class="container">
-        <p class="section__label">Projects - 3 of 3</p>
-        <article class="project">
-            <!-- TODO: replace the icon panel with real screenshots
-            <div class="project__image ph">IMAGE / SCREENSHOTS</div>
-            -->
-            <div class="project__image ph project__image--icon">
-              <img src="assets/images/monsuke_logo.webp" alt="" width="240" height="240">
-            </div>
-            <div class="project__body">
-              <div class="project__title">
-                <img class="project__logo" src="assets/images/monsuke_logo.webp" alt="Monsuke logo" width="240" height="240">
-                <h3>Monsuke (もん助)</h3>
-              </div>
-              <p class="meta">Flutter - Firebase - GetX - Lead developer</p>
-              <p>An on-demand gig work app for certified care workers in Hokkaido, Japan, connecting nursing homes with care workers. I worked with two freelance developers early on, then owned development, took part in client communication and sprint planning, and handled the App Store and Play Store release.</p>
-              <div class="actions">
-                <a class="badge" href="#" target="_blank" rel="noopener"><img src="assets/images/playstore.png" alt="Get it on Google Play" width="120" height="40"></a>
-                <a class="badge" href="#" target="_blank" rel="noopener"><img src="assets/images/appstore.png" alt="Download on the App Store" width="120" height="40"></a>
-              </div>
-            </div>
-          </article>
+            <p class="meta">Flutter - Firebase - GetX - Lead developer</p>
+            <p>An on-demand gig work app connecting nursing homes in Hokkaido, Japan with certified care workers.</p>
+            <span class="card__link">View details</span>
+          </a>
+        </div>
+        <div class="actions">
+          <a class="btn btn--primary" href="projects.html">View all projects</a>
+        </div>
       </div>
     </section>
 

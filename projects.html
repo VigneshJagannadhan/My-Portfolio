@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en" class="has-subnav">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects - Vignesh K</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Noto+Sans+JP:wght@400;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#08080a">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    try { var t = localStorage.getItem('accent'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+</head>
+<body>
+
+  <!-- NAV -->
+  <header class="nav">
+    <div class="container nav__inner">
+      <a href="index.html#about" class="nav__logo">VK</a>
+      <div class="nav__right">
+        <nav class="nav__links">
+          <a href="index.html#about">About</a>
+          <a href="index.html#experience">Experience</a>
+          <a href="projects.html" aria-current="page">Projects</a>
+          <a href="index.html#contact">Contact</a>
+        </nav>
+        <div class="swatches" role="group" aria-label="Accent colour">
+          <button type="button" class="swatch" data-theme="amber" style="--c:#f5a524" aria-label="Amber" aria-pressed="true"></button>
+          <button type="button" class="swatch" data-theme="emerald" style="--c:#34d399" aria-label="Emerald" aria-pressed="false"></button>
+          <button type="button" class="swatch" data-theme="sky" style="--c:#38bdf8" aria-label="Sky" aria-pressed="false"></button>
+          <button type="button" class="swatch" data-theme="violet" style="--c:#a78bfa" aria-label="Violet" aria-pressed="false"></button>
+          <button type="button" class="swatch" data-theme="rose" style="--c:#fb7185" aria-label="Rose" aria-pressed="false"></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="subnav"><div class="container">
+    <div class="tabs" role="group" aria-label="Project type">
+      <button type="button" class="tab" data-tab="work" aria-pressed="true">Work</button>
+      <button type="button" class="tab" data-tab="personal" aria-pressed="false">Personal</button>
+      </div>
+  </div></div>
+
+  <main>
+      <!-- WORK -->
+      <div id="work" class="panel" data-panel="work" aria-label="Work projects">
+        <div class="section section--alt">
+          <div class="container">
+            <p class="section__label">Work - 1 of 3</p>
+          <article class="project">
+              <div class="project__image ph project__image--icon">
+                <img src="assets/images/pro2col_logo.webp" alt="" width="240" height="240">
+              </div>
+              <div class="project__body">
+                <div class="project__title">
+                  <img class="project__logo" src="assets/images/pro2col_logo.webp" alt="Pro2Col Health logo" width="240" height="240">
+                  <h3>Pro2Col Health</h3>
+                </div>
+                <p class="meta">Flutter - GetX - Flutter developer, 10+ developer team</p>
+                <p>Herbalife's personalized health and wellness app, which turns a user's biomarker and daily habit data into a customized routine. I own several feature areas: region-aware privacy consent, the QA automation ID system, smart water bottle settings, parts of nutrition tracking and the shared design-system widgets.</p>
+                <div class="actions">
+                  <a class="badge" href="#" target="_blank" rel="noopener"><img src="assets/images/playstore.png" alt="Get it on Google Play" width="120" height="40"></a>
+                  <a class="badge" href="#" target="_blank" rel="noopener"><img src="assets/images/appstore.png" alt="Download on the App Store" width="120" height="40"></a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+        <div class="section">
+          <div class="container">
+            <p class="section__label">Work - 2 of 3</p>
+          <article class="project project--flip">
+              <div class="project__image ph project__image--icon">
+                <img src="assets/images/staffblast_logo.webp" alt="" width="240" height="240">
+              </div>
+              <div class="project__body">
+                <div class="project__title">
+                  <img class="project__logo" src="assets/images/staffblast_logo.webp" alt="Staffblast logo" width="240" height="240">
+                  <h3>Staffblast</h3>
+                </div>
+                <p class="meta">Flutter - Provider - MVVM - Sole developer for much of the project</p>
+                <p>A mobile platform for event staffing. Managers find and hire staff, and a star-rating system automatically prioritizes job opportunities for the most reliable team members. I covered development through release, then trained a junior developer who took on part of the work.</p>
+                <div class="actions">
+                  <a class="badge" href="#" target="_blank" rel="noopener"><img src="assets/images/playstore.png" alt="Get it on Google Play" width="120" height="40"></a>
+                  <a class="badge" href="#" target="_blank" rel="noopener"><img src="assets/images/appstore.png" alt="Download on the App Store" width="120" height="40"></a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+        <div class="section section--alt">
+          <div class="container">
+            <p class="section__label">Work - 3 of 3</p>
+          <article class="project project--flip">
+              <div class="project__image ph project__image--icon">
+                <img src="assets/images/monsuke_logo.webp" alt="" width="240" height="240">
+              </div>
+              <div class="project__body">
+                <div class="project__title">
+                  <img class="project__logo" src="assets/images/monsuke_logo.webp" alt="Monsuke logo" width="240" height="240">
+                  <h3>Monsuke (もん助)</h3>
+                </div>
+                <p class="meta">Flutter - Firebase - GetX - Lead developer</p>
+                <p>An on-demand gig work app for certified care workers in Hokkaido, Japan, connecting nursing homes with care workers. I worked with two freelance developers early on, then owned development, took part in client communication and sprint planning, and handled the App Store and Play Store release.</p>
+                <div class="actions">
+                  <a class="badge" href="#" target="_blank" rel="noopener"><img src="assets/images/playstore.png" alt="Get it on Google Play" width="120" height="40"></a>
+                  <a class="badge" href="#" target="_blank" rel="noopener"><img src="assets/images/appstore.png" alt="Download on the App Store" width="120" height="40"></a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <!-- PERSONAL -->
+      <section id="personal" class="panel container personal" data-panel="personal" aria-label="Personal projects" hidden>
+        <div class="grid">
+          <!-- TODO: add personal projects, one card per project. Template:
+          <article class="pcard">
+              <h3>Project name</h3>
+              <p>One line about what it is.</p>
+              <ul class="tags"><li>Flutter</li><li>Riverpod</li></ul>
+              <div class="actions">
+                <a class="btn" href="https://github.com/..." target="_blank" rel="noopener">GitHub</a>
+              </div>
+            </article>
+          -->
+          <p class="meta">Personal projects coming soon.</p>
+        </div>
+      </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
