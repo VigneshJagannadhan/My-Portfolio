@@ -1,5 +1,11 @@
 (function () {
-  // Set to the Huddle API base URL, no trailing slash.
+  // TODO before merging / deploying (see PR #5 checklist):
+  // 1. Set API_BASE to the real Huddle API base URL, no trailing slash.
+  //    Until then every submit fails with "Could not reach the server".
+  // 2. The API must allow CORS from the portfolio origin for
+  //    POST /api/account/delete-request (Content-Type: application/json).
+  // 3. Test end to end: success, 400, 401, 429 responses.
+  // 4. Only then point the Play Console data deletion URL at this page.
   var API_BASE = 'https://REPLACE_WITH_API_BASE_URL';
   var ENDPOINT = '/api/account/delete-request';
 
