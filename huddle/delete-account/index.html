@@ -29,14 +29,46 @@
     <h1>Delete your Huddle account</h1>
     <p class="meta">Huddle app, by Vignesh Jagannadhan</p>
 
-    <p>You can request deletion of your Huddle account and all associated data at any time:</p>
-    <ol>
-      <li>Email <a href="mailto:vigneshjagannadhan1998@gmail.com?subject=Huddle%20account%20deletion">vigneshjagannadhan1998@gmail.com</a> from the email address registered to your account, with the subject "Huddle account deletion".</li>
-      <li>We will delete your account and data and confirm by email within 30 days.</li>
-    </ol>
+    <p>You can permanently delete your Huddle account and all associated data using the form below. This cannot be undone.</p>
+
+    <form class="form" id="delete-form" novalidate>
+      <label>
+        Email or phone number
+        <input type="text" name="identifier" autocomplete="username" required>
+      </label>
+      <label>
+        Password
+        <input type="password" name="password" autocomplete="current-password" required>
+      </label>
+      <label>
+        Type DELETE to confirm
+        <input type="text" name="confirm" autocomplete="off" autocapitalize="characters" required>
+      </label>
+      <button type="submit" class="btn btn--primary" id="delete-submit">Delete my account</button>
+    </form>
+    <p id="delete-status" role="status" aria-live="polite"></p>
+
+    <p>Can't sign in, for example if you forgot your password? Email <a href="mailto:vigneshjagannadhan1998@gmail.com?subject=Huddle%20account%20deletion">vigneshjagannadhan1998@gmail.com</a> from the address registered to your account with the subject "Huddle account deletion". We will delete your account and confirm by email within 30 days.</p>
 
     <h2>What is deleted</h2>
-    <p>Your profile, tasks, expenses, journal entries, and group memberships are deleted from our server.</p>
+    <p>When you delete your account, the following is permanently removed from our servers:</p>
+    <ul>
+      <li>Your profile, including your login details and notification preferences</li>
+      <li>Your journal entries</li>
+      <li>Your group memberships</li>
+      <li>Tasks and expenses that you created</li>
+      <li>Any group you own where you are the only member, along with its tasks and expenses</li>
+    </ul>
+
+    <h2>What is changed or kept</h2>
+    <ul>
+      <li>If you own a group that has other members, ownership passes to the longest-standing member and the group continues.</li>
+      <li>Tasks created by other members but assigned to you are reassigned to their creator.</li>
+      <li>In expenses created by other members where you were the payer or part of a split, your name is replaced with "deleted user" so the group's balances stay correct. No personal details are kept.</li>
+      <li>A deletion record (a user ID, the date, and whether the request came from the app or the web) is kept for 365 days for security and dispute purposes. It contains no email address or phone number.</li>
+      <li>Encrypted backups of our database may still contain your data until they expire and are automatically deleted on a rolling schedule.</li>
+      <li>Standard server request logs kept by our hosting providers may be retained for a short period.</li>
+    </ul>
 
     <p>See the <a href="/huddle/privacy/">Huddle privacy policy</a> for details on how your information is handled.</p>
 
@@ -48,5 +80,6 @@
     </div>
   </footer>
 
+  <script src="/huddle/delete-account/delete.js"></script>
 </body>
 </html>
