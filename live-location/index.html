@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en" class="doc-page">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>flutter_live_location - Vignesh K</title>
+  <meta name="description" content="A Flutter plugin on pub.dev that streams foreground and background location on Android and iOS, with native Kotlin and Swift.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#061218">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/product.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<!-- Brand palette for this product; product.css builds every component from these tokens. -->
+<body class="case-body product" style="--bg:#061218;--bg-alt:#081a22;--surface:#0c2029;--ink:#e6f7fb;--muted:#86a6b0;--line:#14323d;--accent:#22d3ee;--accent-2:#3b82f6;--accent-3:#a3e635;--accent-ink:#04141a;--screen-bg:#0b1d24;--screen-card:#12303a;--screen-ink:#e6f7fb;--screen-muted:#7fa0aa;--font-head:'Space Grotesk', var(--font-body)">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-gh" viewBox="0 0 16 16"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.83-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></symbol>
+    <symbol id="ic-alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2L12 3z"/><path d="M12 10v4M12 17h.01"/></symbol>
+    <symbol id="ic-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21h4"/></symbol>
+    <symbol id="ic-book" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h7"/></symbol>
+    <symbol id="ic-branch" viewBox="0 0 24 24"><path d="M6 3v12"/><path d="M6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M18 9a9 9 0 0 1-9 9"/></symbol>
+    <symbol id="ic-check" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></symbol>
+    <symbol id="ic-clock" viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="ic-cpu" viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
+    <symbol id="ic-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></symbol>
+    <symbol id="ic-film" viewBox="0 0 24 24"><path d="M4 3h16v18H4z"/><path d="M8 3v18M16 3v18"/><path d="M4 8h4M4 13h4M16 8h4M16 13h4"/></symbol>
+    <symbol id="ic-globe" viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></symbol>
+    <symbol id="ic-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/><path d="M7 12h3l1.5-3 2 6 1.5-3h2"/></symbol>
+    <symbol id="ic-image" viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M4 16l5-5 4 4 3-3 4 4"/><path d="M15 9h.01"/></symbol>
+    <symbol id="ic-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+    <symbol id="ic-lock" viewBox="0 0 24 24"><path d="M5 11h14v10H5z"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+    <symbol id="ic-mic" viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></symbol>
+    <symbol id="ic-moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></symbol>
+    <symbol id="ic-package" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></symbol>
+    <symbol id="ic-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><path d="M12 11.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/></symbol>
+    <symbol id="ic-plane" viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></symbol>
+    <symbol id="ic-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></symbol>
+    <symbol id="ic-search" viewBox="0 0 24 24"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14z"/><path d="M21 21l-5-5"/></symbol>
+    <symbol id="ic-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/></symbol>
+    <symbol id="ic-sliders" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><path d="M14 4v4M8 10v4M16 16v4"/></symbol>
+    <symbol id="ic-stream" viewBox="0 0 24 24"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><path d="M5 19h.01"/></symbol>
+    <symbol id="ic-terminal" viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M8 10l3 2-3 2"/><path d="M13 15h3"/></symbol>
+    <symbol id="ic-userplus" viewBox="0 0 24 24"><path d="M15 21a6 6 0 0 0-12 0"/><path d="M9 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/><path d="M19 8v6M16 11h6"/></symbol>
+    <symbol id="ic-users" viewBox="0 0 24 24"><path d="M12.5 8a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0z"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18 14a6 6 0 0 1 4 7"/></symbol>
+    <symbol id="ic-wifioff" viewBox="0 0 24 24"><path d="M2 2l20 20"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><path d="M5 12.5a10 10 0 0 1 4-2.4"/><path d="M19 12.5a10 10 0 0 0-2.5-1.8"/><path d="M12 20h.01"/></symbol>
+  </svg>
+  <div class="progress" aria-hidden="true"><span></span></div>
+
+  <header class="pbar">
+    <div class="container pbar__inner">
+      <a class="pbar__back" href="/projects.html#packages" data-back>&larr; Projects</a>
+      <span class="pbar__sep" aria-hidden="true"></span>
+      <a class="pbar__brand" href="#top"><span class="plogo"><svg aria-hidden="true"><use href="#ic-pin"/></svg></span><span>flutter_live_location</span></a>
+      <nav class="pbar__links" aria-label="flutter_live_location"><a href="#features">Features</a><a href="#quick-start">Quick start</a><a href="#build">Behind the build</a></nav>
+      <a class="btn btn--sm btn--primary" href="https://pub.dev/packages/flutter_live_location" target="_blank" rel="noopener">pub.dev</a>
+    </div>
+  </header>
+
+  <main class="case">
+    <section class="phero" id="top">
+      <div class="container phero__inner">
+        <div>
+          <div class="phero__brand"><span class="plogo plogo--lg"><svg aria-hidden="true"><use href="#ic-pin"/></svg></span><div><div class="phero__name">flutter_live_location</div><div class="phero__kind">Flutter plugin on pub.dev</div></div></div>
+          <h1>Live location for Flutter. <span class="grad">Foreground and background.</span></h1>
+          <p class="phero__sub">Two location streams from one native subscription. Kotlin and Swift do the heavy lifting; you initialise once and listen.</p>
+          <div class="actions">
+            <a class="btn btn--primary" href="https://pub.dev/packages/flutter_live_location" target="_blank" rel="noopener">View on pub.dev</a>
+            <a class="btn" href="https://github.com/VigneshJagannadhan/flutter_live_location" target="_blank" rel="noopener"><svg class="gh" aria-hidden="true"><use href="#i-gh"/></svg>Source</a>
+          </div>
+          <div class="code" style="margin-top:20px;max-width:440px"><button type="button" class="code__copy" data-copy>Copy</button><pre><code>flutter pub add flutter_live_location</code></pre></div>
+          <ul class="phero__facts"><li>Android and iOS</li><li>No permission_handler needed</li><li>Published on pub.dev</li></ul>
+        </div>
+        <div class="phero__visual">
+          <div class="devices devices--single float">
+            <div class="phone"><div class="phone__screen">
+              <!-- placeholder mockup: replace the .mock div with <img src="/assets/images/projects/..." alt="..."> -->
+              <div class="mock" style="padding:0"><svg class="mock__map" viewBox="0 0 232 502" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="232" height="502" fill="var(--screen-bg)"/><g stroke="var(--screen-card)" stroke-width="14" fill="none"><path d="M-10 120 H250"/><path d="M-10 300 H250"/><path d="M70 -10 V520"/><path d="M170 -10 V520"/><path d="M-10 430 L250 380"/></g><g stroke="color-mix(in srgb, var(--screen-muted) 30%, transparent)" stroke-width="3" fill="none"><path d="M-10 210 H250"/><path d="M120 -10 V520"/></g><path id="route" d="M70 470 L70 300 L170 300 L170 120 L120 120 L120 40" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 9"/><g><circle r="16" fill="var(--accent)" opacity=".18"><animate attributeName="r" values="10;22;10" dur="2s" repeatCount="indefinite"/></circle><circle r="7" fill="var(--accent)" stroke="#fff" stroke-width="2.5"/><animateMotion dur="9s" repeatCount="indefinite" rotate="0"><mpath href="#route"/></animateMotion></g></svg><div style="position:absolute;left:12px;right:12px;bottom:14px" class="mock__row"><span class="mock__ico">FG</span><div><b>foregroundLocationStream</b><small>every 2s - 5 m distance filter</small></div></div><div style="position:absolute;left:12px;top:44px" class="mock__chip">Tracking</div></div>
+            </div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="psec psec--alt" id="features">
+      <div class="container">
+        <div class="psec__head" data-reveal><p class="kicker">Features</p><h2>Everything you need to track location</h2>
+        <p>A small API on top of native code, with the details handled for you.</p></div>
+        <ul class="fgrid" style="--cols: 4">
+          <li class="fcard" data-reveal><div class="fcard__ico"><svg aria-hidden="true"><use href="#ic-stream"/></svg></div><h3>Two location streams</h3><p>Separate broadcast streams for foreground and background updates, so the app can treat them differently.</p></li>
+          <li class="fcard" data-reveal><div class="fcard__ico"><svg aria-hidden="true"><use href="#ic-alert"/></svg></div><h3>Error stream</h3><p>Native failures during a session (permission revoked, location unavailable) arrive as typed exceptions on <code>locationErrorStream</code>.</p></li>
+          <li class="fcard" data-reveal><div class="fcard__ico"><svg aria-hidden="true"><use href="#ic-sliders"/></svg></div><h3>Configurable tracking</h3><p>Time interval, five accuracy levels, an optional distance filter and a background toggle in one immutable <code>LocationConfig</code>.</p></li>
+          <li class="fcard" data-reveal><div class="fcard__ico"><svg aria-hidden="true"><use href="#ic-clock"/></svg></div><h3>Timed sessions</h3><p><code>startLocationUpdates(duration)</code> stops tracking automatically when the duration ends; calling it again extends the session.</p></li>
+          <li class="fcard" data-reveal><div class="fcard__ico"><svg aria-hidden="true"><use href="#ic-lock"/></svg></div><h3>Built-in permissions</h3><p><code>checkPermission</code>, <code>requestPermission</code> and <code>checkLocationServiceEnabled</code> without needing <code>permission_handler</code>.</p></li>
+          <li class="fcard" data-reveal><div class="fcard__ico"><svg aria-hidden="true"><use href="#ic-pin"/></svg></div><h3>State and helpers</h3><p><code>isTracking</code>, a cached <code>lastKnownLocation</code> and a Haversine <code>distanceTo()</code> on every update.</p></li>
+          <li class="fcard" data-reveal><div class="fcard__ico"><svg aria-hidden="true"><use href="#ic-shield"/></svg></div><h3>Typed exceptions</h3><p>Every plugin error extends <code>LocationException</code>, so callers can catch exactly what they care about.</p></li>
+          <li class="fcard" data-reveal><div class="fcard__ico"><svg aria-hidden="true"><use href="#ic-package"/></svg></div><h3>Small footprint</h3><p>No Dart dependencies beyond Flutter and <code>plugin_platform_interface</code>.</p></li>
+        </ul>
+      </div>
+    </section>
+    <section class="psec psec--alt" id="quick-start">
+      <div class="container" style="max-width:860px">
+        <div class="psec__head" data-reveal><p class="kicker">Quick start</p><h2>Streaming in a few lines</h2></div>
+        <div data-reveal>
+                    <div class="code"><button type="button" class="code__copy" data-copy>Copy</button><pre><code>await LiveLocation.initialize(
+  config: const LocationConfig(
+    timeIntervalSeconds: 2,
+    accuracy: LocationAccuracy.high,
+    enableBackground: true,
+    distanceFilterMeters: 5,
+  ),
+);
+
+final live = LiveLocation.instance;
+live.foregroundLocationStream.listen((loc) =&gt; print('FG ${loc.latitude}, ${loc.longitude}'));
+live.backgroundLocationStream.listen((loc) =&gt; print('BG ${loc.latitude}, ${loc.longitude}'));
+live.locationErrorStream.listen((error) =&gt; print('Error: $error'));
+
+if (await live.requestPermission() == LocationPermissionStatus.granted) {
+  await live.startLocationUpdates(const Duration(minutes: 10));
+}</code></pre></div>
+        
+        </div>
+        <div data-reveal style="margin-top:48px">
+          <table class="support">
+            <thead><tr><th scope="col">Capability</th><th scope="col">Android</th><th scope="col">iOS</th></tr></thead>
+            <tbody>
+              <tr><td>Foreground updates</td><td class="yes">Yes - FusedLocationProviderClient</td><td class="yes">Yes - CLLocationManager</td></tr>
+              <tr><td>Background updates</td><td class="yes">Yes - foreground service</td><td class="yes">Yes - Background Modes</td></tr>
+              <tr><td>Distance filter</td><td class="yes">Yes - native</td><td class="yes">Yes - native</td></tr>
+              <tr><td>Time interval</td><td class="yes">Yes - native</td><td class="yes">Yes - filtered in Swift</td></tr>
+              <tr><td>Permission requests</td><td class="yes">Yes - built in</td><td class="yes">Yes - built in</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+    <section class="psec">
+      <div class="container">
+        <div class="psec__head" data-reveal><p class="kicker">Built with</p><h2>The stack</h2></div>
+        <ul class="built" data-reveal><li>Dart</li><li>Kotlin</li><li>Swift</li><li>Method and event channels</li><li>FusedLocationProviderClient</li><li>CoreLocation</li><li>GitHub Actions</li></ul>
+      </div>
+    </section>
+    <section class="psec psec--alt dev" id="build">
+      <div class="container">
+        <div class="psec__head" data-reveal><p class="kicker">For developers</p><h2>Behind the build</h2><p>How it works under the hood, the problems worth solving and what comes next.</p></div>
+        <div class="dev__grid">
+          <div data-reveal>
+            <h3 class="dev__h">Engineering problems I solved</h3>
+            <button type="button" class="btn btn--sm problems__toggle" data-toggle-all>Expand all</button>
+            <div class="problems">
+              <details class="problem" open>
+                <summary><span class="problem__num">01</span><span class="problem__title">One native subscription, two Dart streams</span></summary>
+                <div class="problem__body">
+                  <p>I wanted foreground and background updates on separate streams, but I did not want two location requests running on the device. Each platform keeps a single subscription (<code>FusedLocationProviderClient</code> on Android, <code>CLLocationManager</code> on iOS) and routes every fix to exactly one of two event channels based on app state. Android tracks that state with a <code>ProcessLifecycleOwner</code> observer; iOS listens for the <code>didEnterBackground</code> and <code>willEnterForeground</code> notifications. Background fixes are only forwarded when <code>enableBackground</code> is on.</p>
+                </div>
+              </details>
+              <details class="problem">
+                <summary><span class="problem__num">02</span><span class="problem__title">Removing a main-thread deadlock risk on iOS</span></summary>
+                <div class="problem__body">
+                  <p>The first iOS version checked the app state from inside the location callback with <code>DispatchQueue.main.sync</code>. If that callback ever ran while the main thread was waiting on it, the app would hang. I replaced it with a cached <code>isInBackground</code> flag that the lifecycle notifications write on the main thread and the callback reads under an <code>NSLock</code>, so the callback never blocks on the main thread.</p>
+                </div>
+              </details>
+              <details class="problem">
+                <summary><span class="problem__num">03</span><span class="problem__title">Staying alive in the background on Android</span></summary>
+                <div class="problem__body">
+                  <p>Android does not allow silent background location, so when background tracking is enabled the plugin starts its own <code>LocationService</code> with <code>startForegroundService</code>. It is declared with <code>foregroundServiceType="location"</code>, shows an ongoing notification on a low-importance channel, and holds a partial wake lock with a 10 minute timeout so the CPU does not sleep mid-session. If the location request fails after the service has started, the service is stopped again so the user is not left with a stray notification. On iOS the equivalent is <code>allowsBackgroundLocationUpdates</code> with automatic pausing turned off.</p>
+                </div>
+              </details>
+              <details class="problem">
+                <summary><span class="problem__num">04</span><span class="problem__title">Filtering in the OS, not in Dart</span></summary>
+                <div class="problem__body">
+                  <p>Dropping unwanted fixes in Dart still costs a native callback and a channel message for every one of them. The distance filter is passed straight to the platform (<code>setMinUpdateDistanceMeters</code> on Android, <code>distanceFilter</code> on iOS) so the OS suppresses updates when the device has not moved. Android also takes the time interval natively through <code>LocationRequest</code>. <code>CLLocationManager</code> has no time interval setting, so on iOS I gate emissions in Swift against the time of the last emitted fix.</p>
+                </div>
+              </details>
+              <details class="problem">
+                <summary><span class="problem__num">05</span><span class="problem__title">Permissions and errors without extra packages</span></summary>
+                <div class="problem__body">
+                  <p>Requesting permission is asynchronous on both platforms, so the plugin keeps the pending method channel result and completes it from the system callback. On Android I use <code>shouldShowRequestPermissionRationale</code> after a denial to tell "denied" apart from "denied forever". On iOS a dedicated <code>CLLocationManager</code> handles the prompt and both the iOS 14+ and older authorization callbacks are implemented. Errors that happen mid-session are pushed back up the method channel as <code>onError</code> calls and mapped to typed Dart exceptions. Starting without permission throws <code>LocationPermissionException</code> instead of silently succeeding.</p>
+                </div>
+              </details>
+            </div>
+          </div>
+          <div data-reveal>
+            <h3 class="dev__h">Architecture</h3>
+                      <div class="term"><div class="term__bar" aria-hidden="true"><span></span><span></span><span></span><em>architecture</em></div><pre><code>Flutter app
+  |
+LiveLocation                     public singleton: 3 broadcast streams,
+  |                              auto-stop timer, lastKnownLocation
+LiveLocationPlatform             platform interface with upward callbacks
+  |
+MethodChannelLiveLocation
+  |  MethodChannel  com.flutter_live_location/methods      (calls down, onError up)
+  |  EventChannel   com.flutter_live_location/foreground_locations
+  |  EventChannel   com.flutter_live_location/background_locations
+  |
+  +-- Android (Kotlin)                      +-- iOS (Swift)
+      LiveLocationPlugin                        LiveLocationPlugin
+      LocationManager                           LocationManager
+        FusedLocationProviderClient               CLLocationManager
+        ProcessLifecycleOwner                     UIApplication notifications
+      LocationService (foreground service)      Background Modes: location</code></pre></div>
+                      <ul>
+                        <li>The platform interface exposes <code>onForegroundLocation</code>, <code>onBackgroundLocation</code> and <code>onError</code> callbacks that the public API sets, so the channel layer never imports the public singleton. This removed a circular dependency from an earlier version.</li>
+                        <li>Because the native side sits behind <code>LiveLocationPlatform</code>, the Dart tests swap in mock platforms and cover streams, tracking state, permission denial and the error stream without a device.</li>
+                        <li>Configuration is immutable for the lifetime of an instance; changing it means <code>dispose()</code> and <code>initialize()</code> again, which keeps native state predictable.</li>
+                      </ul>
+        
+          </div>
+          <div data-reveal>
+            <h3 class="dev__h">Tech stack</h3>
+            <dl class="stack">
+              <div class="stack__item"><dt>Dart API</dt><dd>Flutter, <code>plugin_platform_interface</code>, broadcast <code>StreamController</code>s</dd></div>
+              <div class="stack__item"><dt>Android</dt><dd>Kotlin, Google Play services location (<code>FusedLocationProviderClient</code>), AndroidX lifecycle, foreground service; minSdk 21</dd></div>
+              <div class="stack__item"><dt>iOS</dt><dd>Swift, CoreLocation (<code>CLLocationManager</code>), Background Modes; iOS 11+</dd></div>
+              <div class="stack__item"><dt>Channels</dt><dd>One <code>MethodChannel</code> for commands and native errors, two <code>EventChannel</code>s for location data</dd></div>
+              <div class="stack__item"><dt>Testing</dt><dd><code>flutter_test</code> unit tests with mock platforms and mocked channels, plus an example app with an integration test</dd></div>
+              <div class="stack__item"><dt>CI/CD</dt><dd>GitHub Actions: commitlint, format, analyze, tests, Android APK and iOS no-codesign builds on every PR; automated version bump, changelog, tag and pub.dev publish from Conventional Commits on merge</dd></div>
+            </dl>
+          </div>
+          <div data-reveal>
+            <h3 class="dev__h">What I would do next</h3>
+            <ul class="next">
+              <li>Add a Dart-side mock location path so location features can be tested in the iOS Simulator; today I test iOS on a physical device.</li>
+              <li>Request background access from the plugin itself ("Always" on iOS, <code>ACCESS_BACKGROUND_LOCATION</code> and <code>POST_NOTIFICATIONS</code> on Android). The current API requests foreground access only and leaves the rest to the app.</li>
+              <li>Add a fallback for Android versions below 9 in the location services check, to match the declared minSdk of 21.</li>
+              <li>Make the foreground service notification text and icon configurable, and revisit the 10 minute wake lock cap for longer sessions.</li>
+              <li>Add <code>LocationConfig.copyWith()</code> and run the integration test on real emulators in CI, not just the Dart unit tests.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="psec">
+      <div class="container">
+        <div class="pcta" data-reveal>
+          <h2>Add live location to your app</h2>
+          <p>One command to install, a few lines to start streaming.</p>
+          <div class="actions">
+            <a class="btn btn--light" href="https://pub.dev/packages/flutter_live_location" target="_blank" rel="noopener">View on pub.dev</a>
+            <a class="btn" href="https://github.com/VigneshJagannadhan/flutter_live_location" target="_blank" rel="noopener"><svg class="gh" aria-hidden="true"><use href="#i-gh"/></svg>Source</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pfoot">
+    <nav class="container pager" aria-label="More projects">
+      <a class="pager__link" href="/medibook/"><span>&larr; Previous</span>MediBook</a>
+      <a class="pager__link pager__link--next" href="/dev-workflow-skills/"><span>Next &rarr;</span>dev-workflow-skills</a>
+    </nav>
+    <p class="container pfoot__note">A personal project by Vignesh K. <a href="/projects.html#personal" data-back>See all projects</a></p>
+  </footer>
+
+  <dialog class="lightbox" aria-label="Screenshot">
+    <button type="button" class="lightbox__close" aria-label="Close">&times;</button>
+    <img alt="">
+  </dialog>
+
+  <script src="/script.js"></script>
+</body>
+</html>

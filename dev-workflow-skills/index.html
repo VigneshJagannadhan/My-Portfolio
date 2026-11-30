@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en" class="doc-page">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>dev-workflow-skills - Vignesh K</title>
+  <meta name="description" content="Agent skills that take a bug from report to pull request, with safety checks enforced by tested scripts and a git hook.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#09090b">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/product.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<!-- Brand palette for this product; product.css builds every component from these tokens. -->
+<body class="case-body product" style="--bg:#09090b;--bg-alt:#0e0e11;--surface:#141417;--ink:#ededef;--muted:#9a9aa3;--line:#26262c;--accent:#f5a524;--accent-2:#f97316;--accent-3:#facc15;--accent-ink:#0a0a0a;--h1:clamp(30px, 3.6vw, 46px);--screen-bg:#000;--screen-card:#111;--screen-ink:#fff;--screen-muted:#888;--font-head:'JetBrains Mono', var(--font-body)">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-gh" viewBox="0 0 16 16"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.83-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></symbol>
+    <symbol id="ic-alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2L12 3z"/><path d="M12 10v4M12 17h.01"/></symbol>
+    <symbol id="ic-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21h4"/></symbol>
+    <symbol id="ic-book" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h7"/></symbol>
+    <symbol id="ic-branch" viewBox="0 0 24 24"><path d="M6 3v12"/><path d="M6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M18 9a9 9 0 0 1-9 9"/></symbol>
+    <symbol id="ic-check" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></symbol>
+    <symbol id="ic-clock" viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="ic-cpu" viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
+    <symbol id="ic-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></symbol>
+    <symbol id="ic-film" viewBox="0 0 24 24"><path d="M4 3h16v18H4z"/><path d="M8 3v18M16 3v18"/><path d="M4 8h4M4 13h4M16 8h4M16 13h4"/></symbol>
+    <symbol id="ic-globe" viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></symbol>
+    <symbol id="ic-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/><path d="M7 12h3l1.5-3 2 6 1.5-3h2"/></symbol>
+    <symbol id="ic-image" viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M4 16l5-5 4 4 3-3 4 4"/><path d="M15 9h.01"/></symbol>
+    <symbol id="ic-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+    <symbol id="ic-lock" viewBox="0 0 24 24"><path d="M5 11h14v10H5z"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+    <symbol id="ic-mic" viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></symbol>
+    <symbol id="ic-moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></symbol>
+    <symbol id="ic-package" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></symbol>
+    <symbol id="ic-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><path d="M12 11.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/></symbol>
+    <symbol id="ic-plane" viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></symbol>
+    <symbol id="ic-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></symbol>
+    <symbol id="ic-search" viewBox="0 0 24 24"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14z"/><path d="M21 21l-5-5"/></symbol>
+    <symbol id="ic-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/></symbol>
+    <symbol id="ic-sliders" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><path d="M14 4v4M8 10v4M16 16v4"/></symbol>
+    <symbol id="ic-stream" viewBox="0 0 24 24"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><path d="M5 19h.01"/></symbol>
+    <symbol id="ic-terminal" viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M8 10l3 2-3 2"/><path d="M13 15h3"/></symbol>
+    <symbol id="ic-userplus" viewBox="0 0 24 24"><path d="M15 21a6 6 0 0 0-12 0"/><path d="M9 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/><path d="M19 8v6M16 11h6"/></symbol>
+    <symbol id="ic-users" viewBox="0 0 24 24"><path d="M12.5 8a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0z"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18 14a6 6 0 0 1 4 7"/></symbol>
+    <symbol id="ic-wifioff" viewBox="0 0 24 24"><path d="M2 2l20 20"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><path d="M5 12.5a10 10 0 0 1 4-2.4"/><path d="M19 12.5a10 10 0 0 0-2.5-1.8"/><path d="M12 20h.01"/></symbol>
+  </svg>
+  <div class="progress" aria-hidden="true"><span></span></div>
+
+  <header class="pbar">
+    <div class="container pbar__inner">
+      <a class="pbar__back" href="/projects.html#ai" data-back>&larr; Projects</a>
+      <span class="pbar__sep" aria-hidden="true"></span>
+      <a class="pbar__brand" href="#top"><span class="plogo"><svg aria-hidden="true"><use href="#ic-terminal"/></svg></span><span>dev-workflow-skills</span></a>
+      <nav class="pbar__links" aria-label="dev-workflow-skills"><a href="#features">Features</a><a href="#safety">Safety</a><a href="#install">Install</a></nav>
+      <a class="btn btn--sm btn--primary" href="https://github.com/VigneshJagannadhan/dev-workflow-skills" target="_blank" rel="noopener">View source</a>
+    </div>
+  </header>
+
+  <main class="case">
+    <section class="phero" id="top">
+      <div class="container phero__inner">
+        <div>
+          <div class="phero__brand"><span class="plogo plogo--lg"><svg aria-hidden="true"><use href="#ic-terminal"/></svg></span><div><div class="phero__name">dev-workflow-skills</div><div class="phero__kind">Agent Skills and Claude Code plugin</div></div></div>
+          <h1>From bug report to pull request. <span class="grad">With guard rails.</span></h1>
+          <p class="phero__sub">Four agent skills that investigate, review, commit and open pull requests, with the safety checks in tested scripts instead of prompts. Works with any agent that reads Agent Skills, and installs as a Claude Code plugin.</p>
+          <div class="actions">
+            <a class="btn btn--primary" href="#install">Install</a>
+            <a class="btn" href="https://github.com/VigneshJagannadhan/dev-workflow-skills" target="_blank" rel="noopener"><svg class="gh" aria-hidden="true"><use href="#i-gh"/></svg>Source</a>
+          </div>
+          <ul class="phero__facts"><li>Open Agent Skills format</li><li>43 tests</li><li>MIT licensed</li></ul>
+        </div>
+        <div class="phero__visual">
+          <div class="tsession" data-typing>
+            <div class="term__bar" aria-hidden="true"><span></span><span></span><span></span><em>agent session</em></div>
+            <div class="tsession__body">
+              <div class="t-line t-dim">example session</div>
+              <div class="t-line t-in">fix this bug: cart empties after login</div>
+              <div class="t-line "><span class="t-tag">investigate-bug</span>  reproduced in 3 steps</div>
+              <div class="t-line ">  root cause   src/cart/session.ts:42</div>
+              <div class="t-line ">  fix A  long-term    fix B  scoped    <span class="t-ok">recommended: A</span></div>
+              <div class="t-line t-in">commit my changes</div>
+              <div class="t-line "><span class="t-tag">commit</span>  scanning staged changes for secrets  <span class="t-ok">clean</span></div>
+              <div class="t-line ">  fix: cart empties after login</div>
+              <div class="t-line t-in">open a pull request</div>
+              <div class="t-line "><span class="t-tag">open-pr</span>  preflight checks  <span class="t-ok">passed</span></div>
+              <div class="t-line ">  push to origin/fix/cart-session? [y/N] y</div>
+              <div class="t-line ">  <span class="t-ok">pull request opened</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="psec psec--alt" id="features">
+      <div class="container">
+        <div class="psec__head" data-reveal><p class="kicker">The skills</p><h2>Four skills, one workflow</h2>
+        <p>Say what you want in plain words. Each skill knows its job and when to stop and ask.</p></div>
+        <ul class="fgrid" style="--cols: 4">
+          <li class="fcard" data-reveal><div class="fcard__ico"><svg aria-hidden="true"><use href="#ic-search"/></svg></div><h3>investigate-bug</h3><p>Turns a bug report into steps to reproduce, a root cause with <code>file:line</code> evidence, and two fixes (long-term and scoped) with a recommendation. It only reads until you pick a fix, then applies it on a new branch with a regression test.</p></li>
+          <li class="fcard" data-reveal><div class="fcard__ico"><svg aria-hidden="true"><use href="#ic-eye"/></svg></div><h3>pr-review</h3><p>Reviews code, diffs or PRs/MRs and returns prioritized findings with suggested changes, including a security pass and optional gitleaks and semgrep runs. It never posts, approves or requests changes without explicit confirmation.</p></li>
+          <li class="fcard" data-reveal><div class="fcard__ico"><svg aria-hidden="true"><use href="#ic-check"/></svg></div><h3>commit</h3><p>Scans staged changes for secrets, writes a Conventional Commits message, validates it and commits after confirmation. It can install an optional <code>commit-msg</code> hook.</p></li>
+          <li class="fcard" data-reveal><div class="fcard__ico"><svg aria-hidden="true"><use href="#ic-branch"/></svg></div><h3>open-pr</h3><p>Runs pre-flight checks, pushes after confirmation and opens a GitHub PR or GitLab MR. Other hosts get a compare URL plus the title and body to paste.</p></li>
+        </ul>
+      </div>
+    </section>
+    <section class="psec" id="safety">
+      <div class="container">
+        <div class="frow" data-reveal>
+          <div class="frow__visual">
+            <div class="fcard" style="width:100%;max-width:420px">
+              <div class="fcard__ico"><svg aria-hidden="true"><use href="#ic-shield"/></svg></div>
+              <h3>Hard stops no config can switch off</h3>
+              <ul class="checks"><li><code>protected-branch</code></li><li><code>base-branch</code></li><li><code>needs-force-push</code></li><li><code>secret-scan-failed</code></li></ul>
+            </div>
+          </div>
+          <div>
+            <p class="kicker">Safety by design</p>
+            <h3>Rules your agent can&rsquo;t talk its way past</h3>
+            <p>Prompts are guidance, not guarantees. Every rule that matters lives in a tested script with a fixed contract, and the skills only decide what to say and when to ask.</p>
+            <ul class="checks"><li>Every commit in a push is scanned for secrets, not just the final diff</li><li>A committed project config can&rsquo;t loosen your safety settings</li><li>A git hook enforces the same message rules inside git itself</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="psec psec--alt" id="install">
+      <div class="container" style="max-width:860px">
+        <div class="psec__head" data-reveal><p class="kicker">Install</p><h2>Two commands and you are set</h2></div>
+        <div data-reveal>
+                    <div class="code"><button type="button" class="code__copy" data-copy>Copy</button><pre><code>/plugin marketplace add VigneshJagannadhan/dev-workflow-skills
+/plugin install dev-workflow@vk-dev-skills</code></pre></div>
+        
+        </div>
+      </div>
+    </section>
+    <section class="psec">
+      <div class="container">
+        <div class="psec__head" data-reveal><p class="kicker">Built with</p><h2>The stack</h2></div>
+        <ul class="built" data-reveal><li>Python 3.9+ (standard library only)</li><li>POSIX sh</li><li>Agent Skills</li><li>Claude Code plugin</li><li>gh / glab</li><li>gitleaks</li><li>semgrep</li><li>GitHub Actions</li><li>release-please</li></ul>
+      </div>
+    </section>
+    <section class="psec psec--alt dev" id="build">
+      <div class="container">
+        <div class="psec__head" data-reveal><p class="kicker">For developers</p><h2>Behind the build</h2><p>How it works under the hood, the problems worth solving and what comes next.</p></div>
+        <div class="dev__grid">
+          <div data-reveal>
+            <h3 class="dev__h">Engineering problems I solved</h3>
+            <button type="button" class="btn btn--sm problems__toggle" data-toggle-all>Expand all</button>
+            <div class="problems">
+              <details class="problem" open>
+                <summary><span class="problem__num">01</span><span class="problem__title">Safety checks in scripts, not prompts</span></summary>
+                <div class="problem__body">
+                  <p>Prompt instructions are guidance, not guarantees. So every rule that matters is a script with a fixed contract: JSON on stdout and exit codes 0 (ok), 1 (check failed) or 2 (usage or environment error). <code>preflight.py</code> returns a list of hard stops (<code>protected-branch</code>, <code>base-branch</code>, <code>needs-force-push</code>, <code>secret-scan-failed</code> and more) that no config can turn off. If Python is missing, <code>open-pr</code> stops before pushing instead of guessing.</p>
+                  <p>Turning off push confirmation is not enough on its own either. <code>confirmationRequired</code> stays true unless the remote URL is also in <code>confirmedRemotes</code>, so a new remote always gets a prompt.</p>
+                </div>
+              </details>
+              <details class="problem">
+                <summary><span class="problem__num">02</span><span class="problem__title">A cloned repository cannot switch off your safety settings</span></summary>
+                <div class="problem__body">
+                  <p>Config merges defaults, then the user file, then the project's <code>.dev-workflow.json</code>. That is convenient and also a risk: anyone could commit a project file that sets <code>confirmBeforePush</code> to false or empties <code>protectedBranches</code>. <code>load_config.py</code> checks <code>git ls-files</code>, and if the project file is tracked it drops the <code>SAFETY_KEYS</code> with a warning. The same rule applies when migrating old config files after the rename. Saving a preference never edits the team's <code>.gitignore</code>; it suggests the local <code>.git/info/exclude</code> instead.</p>
+                </div>
+              </details>
+              <details class="problem">
+                <summary><span class="problem__num">03</span><span class="problem__title">Scanning every commit, not just the final diff</span></summary>
+                <div class="problem__body">
+                  <p>A secret added in one commit and deleted in the next is invisible in the final diff but still gets pushed. Before a push, <code>scan_secrets.py</code> walks <code>git log -p</code> over the whole range and checks each commit. It blocks <code>.env</code> files (but not <code>.env.example</code>), private keys, credentials files, common token formats and binaries over 5 MiB. Excerpts are redacted, warn-level matches that look like placeholders are skipped, and diffs are read with <code>--no-ext-diff --no-textconv</code> so a configured diff driver cannot change what gets scanned.</p>
+                </div>
+              </details>
+              <details class="problem">
+                <summary><span class="problem__num">04</span><span class="problem__title">One rule set in Python and POSIX shell, tested for parity</span></summary>
+                <div class="problem__body">
+                  <p>Some agents add co-author trailers or "Generated with" lines by default. <code>validate_message.py</code> rejects them in commit messages and PR text, and an optional <code>commit-msg</code> hook enforces the same check inside git, which is the deterministic safeguard. The patterns exist in two languages, so the test suite runs one shared fixture file through both and fails if they disagree. The installer only writes to the current repository's <code>.git/hooks</code>, refuses if another hook exists or <code>core.hooksPath</code> is set, and keeps a timestamped backup when forced.</p>
+                </div>
+              </details>
+              <details class="problem">
+                <summary><span class="problem__num">05</span><span class="problem__title">Self-contained skills without copy-paste drift</span></summary>
+                <div class="problem__body">
+                  <p>Users may install just one skill folder, so each skill carries its own scripts. The canonical copies live in <code>shared/scripts</code>, <code>tools/sync-shared.sh</code> copies them out, and CI runs it with <code>--check</code> to fail on any drift. Scripts use only the Python standard library (3.9+, the version that ships with macOS), and CI runs a separate Python 3.9 container job to hold that line. Optional tools degrade cleanly: <code>run_scanners.py</code> reports gitleaks and semgrep as available, ran or skipped, and runs semgrep only with local rules so a review never needs the network.</p>
+                </div>
+              </details>
+            </div>
+          </div>
+          <div data-reveal>
+            <h3 class="dev__h">Architecture</h3>
+                      <div class="term"><div class="term__bar" aria-hidden="true"><span></span><span></span><span></span><em>architecture</em></div><pre><code>agent (any Agent Skills host)
+   |  reads
+   v
+SKILL.md       workflow, when to ask, what to show
+   |  runs
+   v
+scripts/*.py   -&gt; JSON on stdout, exit 0 / 1 / 2
+   |  calls
+   v
+git, gh / glab, gitleaks / semgrep (optional)
+
+shared/scripts  --sync-shared.sh--&gt;  skills/*/scripts
+config: defaults &lt; user file &lt; .dev-workflow.json (untracked only for safety keys)</code></pre></div>
+                      <ul>
+                        <li>Skills decide what to say and when to ask. Scripts decide what is allowed.</li>
+                        <li>Repository content (tickets, PR text, comments, code) is treated as data. The skills tell the agent to report embedded instructions as findings, not follow them.</li>
+                        <li>The plugin version lives in <code>plugin.json</code> and in each <code>SKILL.md</code>; release-please bumps all of them and <code>validate_skills.py</code> fails if they differ.</li>
+                      </ul>
+        
+          </div>
+          <div data-reveal>
+            <h3 class="dev__h">Tech stack</h3>
+            <dl class="stack">
+              <div class="stack__item"><dt>Skill format</dt><dd>Agent Skills (<code>SKILL.md</code> with YAML frontmatter), Claude Code plugin marketplace</dd></div>
+              <div class="stack__item"><dt>Scripts</dt><dd>Python 3.9+, standard library only; POSIX sh <code>commit-msg</code> hook</dd></div>
+              <div class="stack__item"><dt>Git hosts</dt><dd>GitHub via <code>gh</code>, GitLab via <code>glab</code>, compare URL for others</dd></div>
+              <div class="stack__item"><dt>Optional scanners</dt><dd>gitleaks, semgrep (local rules only)</dd></div>
+              <div class="stack__item"><dt>Testing</dt><dd>unittest, 43 tests against temporary git repositories and a local bare remote, with isolated HOME and git config, no network</dd></div>
+              <div class="stack__item"><dt>CI</dt><dd>GitHub Actions: shellcheck, script sync check, manifest and frontmatter validation, forbidden-string and secret check, tests on Python 3.12 and 3.9, Agent Skills reference validator, <code>claude plugin validate</code></dd></div>
+              <div class="stack__item"><dt>Releases</dt><dd>release-please from Conventional Commits, MIT license</dd></div>
+            </dl>
+          </div>
+          <div data-reveal>
+            <h3 class="dev__h">What I would do next</h3>
+            <ul class="next">
+              <li>Move the push itself into a script, and add an optional <code>pre-push</code> hook, so the no-force and protected-branch rules are enforced by git and not only by the agent running the right command.</li>
+              <li>Automate PR creation for Bitbucket instead of falling back to a compare URL.</li>
+              <li>Reduce false positives in the attribution check, which currently rejects legitimate commits about integrating products with AI tool names.</li>
+              <li>Widen secret detection beyond fixed patterns, for example entropy checks, while keeping gitleaks as the recommended option for full coverage.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="psec">
+      <div class="container">
+        <div class="pcta" data-reveal>
+          <h2>Give your agent guard rails</h2>
+          <p>Two commands in a Claude Code session, or copy the skill folders into any agent.</p>
+          <div class="actions">
+            <a class="btn btn--light" href="#install">Install</a>
+            <a class="btn" href="https://github.com/VigneshJagannadhan/dev-workflow-skills" target="_blank" rel="noopener"><svg class="gh" aria-hidden="true"><use href="#i-gh"/></svg>Source</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pfoot">
+    <nav class="container pager" aria-label="More projects">
+      <a class="pager__link" href="/live-location/"><span>&larr; Previous</span>flutter_live_location</a>
+      <a class="pager__link pager__link--next" href="/shorts-dashboard/"><span>Next &rarr;</span>AI Shorts dashboard</a>
+    </nav>
+    <p class="container pfoot__note">A personal project by Vignesh K. <a href="/projects.html#personal" data-back>See all projects</a></p>
+  </footer>
+
+  <dialog class="lightbox" aria-label="Screenshot">
+    <button type="button" class="lightbox__close" aria-label="Close">&times;</button>
+    <img alt="">
+  </dialog>
+
+  <script src="/script.js"></script>
+</body>
+</html>

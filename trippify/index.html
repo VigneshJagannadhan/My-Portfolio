@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en" class="doc-page">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trippify - Vignesh K</title>
+  <meta name="description" content="A group travel app where every trip comes with its own chat room. Flutter, Firebase and Supabase, built solo.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Space+Grotesk:wght@500;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#0a1020">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/product.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<!-- Brand palette for this product; product.css builds every component from these tokens. -->
+<body class="case-body product" style="--bg:#0a1020;--bg-alt:#0f172a;--surface:#131c31;--ink:#f8fafc;--muted:#94a3b8;--line:#1e293b;--accent:#3B82F6;--accent-2:#8B5CF6;--accent-3:#FF6B35;--accent-ink:#ffffff;--screen-bg:#0f172a;--screen-card:#1e293b;--screen-ink:#f8fafc;--screen-muted:#94a3b8;--font-head:'DM Sans', var(--font-body)">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-gh" viewBox="0 0 16 16"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.83-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></symbol>
+    <symbol id="ic-alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2L12 3z"/><path d="M12 10v4M12 17h.01"/></symbol>
+    <symbol id="ic-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21h4"/></symbol>
+    <symbol id="ic-book" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h7"/></symbol>
+    <symbol id="ic-branch" viewBox="0 0 24 24"><path d="M6 3v12"/><path d="M6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M18 9a9 9 0 0 1-9 9"/></symbol>
+    <symbol id="ic-check" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></symbol>
+    <symbol id="ic-clock" viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="ic-cpu" viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
+    <symbol id="ic-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></symbol>
+    <symbol id="ic-film" viewBox="0 0 24 24"><path d="M4 3h16v18H4z"/><path d="M8 3v18M16 3v18"/><path d="M4 8h4M4 13h4M16 8h4M16 13h4"/></symbol>
+    <symbol id="ic-globe" viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></symbol>
+    <symbol id="ic-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/><path d="M7 12h3l1.5-3 2 6 1.5-3h2"/></symbol>
+    <symbol id="ic-image" viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M4 16l5-5 4 4 3-3 4 4"/><path d="M15 9h.01"/></symbol>
+    <symbol id="ic-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+    <symbol id="ic-lock" viewBox="0 0 24 24"><path d="M5 11h14v10H5z"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+    <symbol id="ic-mic" viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></symbol>
+    <symbol id="ic-moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></symbol>
+    <symbol id="ic-package" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></symbol>
+    <symbol id="ic-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><path d="M12 11.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/></symbol>
+    <symbol id="ic-plane" viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></symbol>
+    <symbol id="ic-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></symbol>
+    <symbol id="ic-search" viewBox="0 0 24 24"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14z"/><path d="M21 21l-5-5"/></symbol>
+    <symbol id="ic-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/></symbol>
+    <symbol id="ic-sliders" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><path d="M14 4v4M8 10v4M16 16v4"/></symbol>
+    <symbol id="ic-stream" viewBox="0 0 24 24"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><path d="M5 19h.01"/></symbol>
+    <symbol id="ic-terminal" viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M8 10l3 2-3 2"/><path d="M13 15h3"/></symbol>
+    <symbol id="ic-userplus" viewBox="0 0 24 24"><path d="M15 21a6 6 0 0 0-12 0"/><path d="M9 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/><path d="M19 8v6M16 11h6"/></symbol>
+    <symbol id="ic-users" viewBox="0 0 24 24"><path d="M12.5 8a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0z"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18 14a6 6 0 0 1 4 7"/></symbol>
+    <symbol id="ic-wifioff" viewBox="0 0 24 24"><path d="M2 2l20 20"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><path d="M5 12.5a10 10 0 0 1 4-2.4"/><path d="M19 12.5a10 10 0 0 0-2.5-1.8"/><path d="M12 20h.01"/></symbol>
+  </svg>
+  <div class="progress" aria-hidden="true"><span></span></div>
+
+  <header class="pbar">
+    <div class="container pbar__inner">
+      <a class="pbar__back" href="/projects.html#apps" data-back>&larr; Projects</a>
+      <span class="pbar__sep" aria-hidden="true"></span>
+      <a class="pbar__brand" href="#top"><span class="plogo"><svg aria-hidden="true"><use href="#ic-plane"/></svg></span><span>Trippify</span></a>
+      <nav class="pbar__links" aria-label="Trippify"><a href="#features">Features</a><a href="#how">How it works</a><a href="#build">Behind the build</a></nav>
+      <a class="btn btn--sm btn--primary" href="https://github.com/VigneshJagannadhan/trip-management-app" target="_blank" rel="noopener">View source</a>
+    </div>
+  </header>
+
+  <main class="case">
+    <section class="phero" id="top">
+      <div class="container phero__inner">
+        <div>
+          <div class="phero__brand"><span class="plogo plogo--lg"><svg aria-hidden="true"><use href="#ic-plane"/></svg></span><div><div class="phero__name">Trippify</div><div class="phero__kind">Group travel app for Android and iOS</div></div></div>
+          <h1>Plan the trip. <span class="grad">Bring the group chat.</span></h1>
+          <p class="phero__sub">Create a trip with a photo, a place and dates, invite your friends, and Trippify opens a live chat room for it automatically. In English, Spanish, German or Italian, in light or dark.</p>
+          <div class="actions">
+            <a class="btn btn--primary" href="https://github.com/VigneshJagannadhan/trip-management-app" target="_blank" rel="noopener"><svg class="gh" aria-hidden="true"><use href="#i-gh"/></svg>Source</a>
+            <a class="btn" href="#features">Explore features</a>
+          </div>
+          <ul class="phero__facts"><li>Android and iOS</li><li>Real-time chat</li><li>4 languages</li></ul>
+        </div>
+        <div class="phero__visual">
+          <button type="button" class="showcase" data-lightbox="/assets/images/projects/trippify.jpg" data-alt="Trippify screens: trip list, trip detail, create trip, friends, settings, language picker and plans" aria-label="Enlarge screenshot">
+            <img src="/assets/images/projects/trippify.jpg" alt="Trippify screens: trip list, trip detail, create trip, friends, settings, language picker and plans" width="1600" height="800">
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="psec" id="features">
+      <div class="container">
+        <div class="frow" data-reveal>
+          <div class="frow__visual">
+            <div class="phone"><div class="phone__screen">
+              <!-- placeholder mockup: replace the .mock div with <img src="/assets/images/projects/..." alt="..."> -->
+              <div class="mock"><div class="mock__top"><div><div class="mock__title">Manali Escape</div></div><div class="mock__avatar"></div></div><div class="mock__label">Yesterday</div><div class="mock__bubble"><small>Ananya</small>Booked the cab for 6am!</div><div class="mock__bubble"><small>Rahul</small>Who is carrying the speaker?</div><div class="mock__bubble me">Me. And snacks for the drive</div><div class="mock__label">Today</div><div class="mock__bubble"><small>Ananya</small>Snow forecast for Saturday</div><div class="mock__input">Type a message...</div></div>
+            </div></div>
+          </div>
+          <div>
+            <p class="kicker">Group chat</p>
+            <h3>Every trip gets its own chat room</h3>
+            <p>The moment you create a trip, Trippify opens a group chat for it. Messages arrive live, in the right order, with sender names and friendly timestamps.</p>
+            <ul class="checks"><li>Created automatically with the trip</li><li>Live messages, ordered by server time</li><li>"Yesterday" and "3 days ago" timestamps</li></ul>
+          </div>
+        </div>
+        <div class="frow frow--flip" data-reveal>
+          <div class="frow__visual">
+            <div class="phone"><div class="phone__screen">
+              <!-- placeholder mockup: replace the .mock div with <img src="/assets/images/projects/..." alt="..."> -->
+              <div class="mock"><div class="mock__top"><div><div class="mock__hello">Welcome back!</div><div class="mock__title">Your Trips</div></div><div class="mock__avatar"></div></div><div class="mock__input" style="margin:0">Search your trips...</div><div class="mock__card" style="--g1:#5b8def;--g2:#1e3a8a"><b>Matheran Diaries</b><small>Matheran, Maharashtra - 5 days</small></div><div class="mock__card" style="--g1:#8b5cf6;--g2:#312e81"><b>Manali Adventure Escape</b><small>Manali, Himachal Pradesh - 7 days</small></div><div class="mock__card" style="--g1:#ff6b35;--g2:#9a3412"><b>Serenity Shores</b><small>Pondicherry, India - 4 days</small></div><div class="mock__tabbar"><span class="on"></span><span></span><span></span><span></span></div></div>
+            </div></div>
+          </div>
+          <div>
+            <p class="kicker">Trips</p>
+            <h3>All your trips, at a glance</h3>
+            <p>Cover photos, places and dates on one screen. Search across names, locations and descriptions to find the one you want.</p>
+            <ul class="checks"><li>Cover photo, place and dates</li><li>Search as you type</li><li>Dates that make sense, always validated</li></ul>
+          </div>
+        </div>
+        <div class="frow" data-reveal>
+          <div class="frow__visual">
+            <div class="phone"><div class="phone__screen">
+              <!-- placeholder mockup: replace the .mock div with <img src="/assets/images/projects/..." alt="..."> -->
+              <div class="mock"><div class="mock__top"><div><div class="mock__title">Friends</div></div><div class="mock__avatar"></div></div><div class="mock__seg"><span class="on">My Friends</span><span>Requests</span></div><div class="mock__row"><span class="mock__avatar"></span><div><b>Ananya</b><small>Friends since March</small></div></div><div class="mock__row"><span class="mock__avatar"></span><div><b>Rahul</b><small>Invited to Manali Escape</small></div><span class="mock__chip">Invited</span></div><div class="mock__row"><span class="mock__avatar"></span><div><b>Meera</b><small>Sent you a request</small></div><span class="mock__chip">Accept</span></div><div class="mock__tabbar"><span class="on"></span><span></span><span></span><span></span></div></div>
+            </div></div>
+          </div>
+          <div>
+            <p class="kicker">Friends</p>
+            <h3>Bring your people along</h3>
+            <p>Find friends by email, send a request, and once they accept, invite them to any trip you created.</p>
+            <ul class="checks"><li>Search users by email</li><li>Friend requests with a pending counter</li><li>Invite friends to a trip</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="psec psec--alt" id="more">
+      <div class="container">
+        <div class="psec__head" data-reveal><p class="kicker">Also inside</p><h2>The little things that add up</h2></div>
+        <ul class="fgrid" style="--cols: 3">
+          <li class="fcard" data-reveal><div class="fcard__ico"><svg aria-hidden="true"><use href="#ic-globe"/></svg></div><h3>Four languages</h3><p>English, Spanish, German and Italian, switched instantly and remembered.</p></li>
+          <li class="fcard" data-reveal><div class="fcard__ico"><svg aria-hidden="true"><use href="#ic-moon"/></svg></div><h3>Light and dark</h3><p>Pick a theme once and Trippify remembers it.</p></li>
+          <li class="fcard" data-reveal><div class="fcard__ico"><svg aria-hidden="true"><use href="#ic-image"/></svg></div><h3>Trip photos</h3><p>Upload a cover image for every trip.</p></li>
+          <li class="fcard" data-reveal><div class="fcard__ico"><svg aria-hidden="true"><use href="#ic-alert"/></svg></div><h3>Clear errors</h3><p>Readable messages instead of raw backend errors.</p></li>
+          <li class="fcard" data-reveal><div class="fcard__ico"><svg aria-hidden="true"><use href="#ic-userplus"/></svg></div><h3>Profiles</h3><p>Edit your display name and phone number.</p></li>
+          <li class="fcard" data-reveal><div class="fcard__ico"><svg aria-hidden="true"><use href="#ic-eye"/></svg></div><h3>Premium plans</h3><p>A design preview of monthly and yearly plans. Payments are not wired up yet.</p></li>
+        </ul>
+      </div>
+    </section>
+    <section class="psec" id="how">
+      <div class="container">
+        <div class="psec__head" data-reveal><p class="kicker">How it works</p><h2>Three steps to a trip</h2></div>
+        <ol class="steps">
+          <li class="step" data-reveal><h3>Create a trip</h3><p>Add a cover photo, a place, dates and a description.</p></li>
+          <li class="step" data-reveal><h3>Invite friends</h3><p>Pick from your friends list. Only the trip creator can invite.</p></li>
+          <li class="step" data-reveal><h3>Plan in the chat</h3><p>Every member is in the trip&rsquo;s chat room from the start.</p></li>
+        </ol>
+      </div>
+    </section>
+    <section class="psec">
+      <div class="container">
+        <div class="psec__head" data-reveal><p class="kicker">Built with</p><h2>The stack</h2></div>
+        <ul class="built" data-reveal><li>Flutter</li><li>Provider</li><li>GetIt</li><li>Firebase Auth</li><li>Cloud Firestore</li><li>Supabase Storage</li><li>flutter_localizations</li><li>GitHub Actions</li></ul>
+      </div>
+    </section>
+    <section class="psec psec--alt dev" id="build">
+      <div class="container">
+        <div class="psec__head" data-reveal><p class="kicker">For developers</p><h2>Behind the build</h2><p>How it works under the hood, the problems worth solving and what comes next.</p></div>
+        <div class="dev__grid">
+          <div data-reveal>
+            <h3 class="dev__h">Engineering problems I solved</h3>
+            <button type="button" class="btn btn--sm problems__toggle" data-toggle-all>Expand all</button>
+            <div class="problems">
+              <details class="problem" open>
+                <summary><span class="problem__num">01</span><span class="problem__title">A chat room that follows the trip</span></summary>
+                <div class="problem__body">
+                  <p>When a trip is created, <code>createTrip</code> writes the trip document and then a <code>chatrooms</code> document linked by <code>tripId</code>, with the creator as admin and first member. Chat creation sits in its own <code>try</code>, so a chat failure is logged but never blocks the trip itself.</p>
+                  <p>When someone joins, <code>addUserToTrip</code> adds them to both the trip and its chat room with <code>FieldValue.arrayUnion</code>, so trip members and chat members stay in sync and a repeated join is harmless. The trade-off is that these are separate writes rather than one batch, which is the first thing I would tighten.</p>
+                </div>
+              </details>
+              <details class="problem">
+                <summary><span class="problem__num">02</span><span class="problem__title">Live chat on Firestore streams</span></summary>
+                <div class="problem__body">
+                  <p>Messages live in a top-level <code>messages</code> collection, queried by <code>chatroomId</code> and ordered by a server timestamp, so message order does not depend on each phone's clock. The repository exposes this as a <code>Stream&lt;List&lt;ChatMessageModel&gt;&gt;</code> that the chat screen renders with a <code>StreamBuilder</code>. Each send also writes <code>lastMessage</code> and <code>lastMessageTime</code> onto the chat room document.</p>
+                  <p>Messages only store a sender id, so the chat screen keeps a small in-memory cache of user profiles. Each sender is fetched once per session instead of once per message bubble.</p>
+                </div>
+              </details>
+              <details class="problem">
+                <summary><span class="problem__num">03</span><span class="problem__title">Typed errors from Firebase to the UI</span></summary>
+                <div class="problem__body">
+                  <p>I defined an <code>AppException</code> hierarchy (<code>BadRequestException</code>, <code>UnauthorisedException</code>, <code>InvalidInputException</code>, <code>FetchDataException</code>). Repositories translate Firebase error codes such as <code>weak-password</code> and <code>email-already-in-use</code> into these types with a readable message.</p>
+                  <p>Inside repository catch blocks, <code>if (e is AppException) rethrow</code> keeps a specific error intact while anything unknown is wrapped in a generic <code>FetchDataException</code>. Viewmodels catch <code>AppException</code> and show its message in a snackbar, so raw Firebase errors never reach the user.</p>
+                </div>
+              </details>
+              <details class="problem">
+                <summary><span class="problem__num">04</span><span class="problem__title">Language and theme switching without a restart</span></summary>
+                <div class="problem__body">
+                  <p><code>LanguageViewmodel</code> and <code>ThemeViewmodel</code> are provided at the root, and <code>MaterialApp</code> is built inside a <code>Consumer2</code> of both. Changing either one rebuilds the app with the new <code>locale</code> or <code>themeMode</code> straight away, and the choice is saved to SharedPreferences. Strings come from ARB files through <code>flutter gen-l10n</code>, which the CI pipeline also runs.</p>
+                </div>
+              </details>
+              <details class="problem">
+                <summary><span class="problem__num">05</span><span class="problem__title">Social rules in a database without joins</span></summary>
+                <div class="problem__body">
+                  <p>Friendships are stored as documents with a two-item <code>users</code> array and read with <code>arrayContains</code>. Before sending a request, the repository rejects requests to yourself, duplicate pending requests and existing friendships. Only the receiver can accept a request, and only the trip creator can invite, with checks for existing members and duplicate invitations.</p>
+                  <p>Firestore has no "starts with" query, so user search runs a range query on email from the typed text up to the same text plus a high Unicode character, which returns every email with that prefix. Results are limited to 10.</p>
+                </div>
+              </details>
+            </div>
+          </div>
+          <div data-reveal>
+            <h3 class="dev__h">Architecture</h3>
+                   <div class="term"><div class="term__bar" aria-hidden="true"><span></span><span></span><span></span><em>architecture</em></div><pre><code>Views (Consumer / StreamBuilder)
+-&gt; Viewmodels (ChangeNotifier, extend BaseViewmodel)
+   -&gt; Repositories (abstract interface + Firebase implementation, via GetIt)
+      -&gt; Firebase Auth, Cloud Firestore, Supabase Storage</code></pre></div>
+                   <ul>
+                     <li>MVVM with a repository layer. Each repository is an abstract class with one implementation, so the UI never talks to Firebase directly.</li>
+                     <li>GetIt registers the repositories, and Provider creates the viewmodels at the root with those repositories injected.</li>
+                     <li>Named routes in one <code>AppRouter</code>, which checks route arguments and shows an error screen instead of crashing when they are missing.</li>
+                     <li>Supabase keys are loaded from a <code>.env</code> file with flutter_dotenv rather than hardcoded.</li>
+                     <li>GitHub Actions builds a release APK on every push and pull request to <code>master</code>.</li>
+                   </ul>
+     
+          </div>
+          <div data-reveal>
+            <h3 class="dev__h">Tech stack</h3>
+            <dl class="stack">
+              <div class="stack__item"><dt>App</dt><dd>Flutter, Dart</dd></div>
+              <div class="stack__item"><dt>State management</dt><dd>Provider (<code>ChangeNotifier</code>)</dd></div>
+              <div class="stack__item"><dt>Dependency injection</dt><dd>GetIt</dd></div>
+              <div class="stack__item"><dt>Auth and data</dt><dd>Firebase Auth, Cloud Firestore (including real-time snapshots for chat)</dd></div>
+              <div class="stack__item"><dt>File storage</dt><dd>Supabase Storage for trip images, image_picker</dd></div>
+              <div class="stack__item"><dt>Localization</dt><dd>flutter_localizations, intl, ARB files (English, Spanish, German, Italian)</dd></div>
+              <div class="stack__item"><dt>UI</dt><dd>flutter_screenutil, google_fonts, flutter_svg, lottie</dd></div>
+              <div class="stack__item"><dt>Local storage</dt><dd>SharedPreferences (theme and language)</dd></div>
+              <div class="stack__item"><dt>CI</dt><dd>GitHub Actions (l10n generation, analyze, release APK build)</dd></div>
+            </dl>
+          </div>
+          <div data-reveal>
+            <h3 class="dev__h">What I would do next</h3>
+            <ul class="next">
+              <li>An invitations inbox. The logic to accept an invitation and join the trip and its chat already exists in the repository, but there is no screen for it yet.</li>
+              <li>Show only trips you are a member of, and add Firestore security rules so creator and member checks are enforced on the server, not only in the app.</li>
+              <li>Use batched writes or transactions for multi-document changes (trip plus chat room, accepting a friend request), and clean up the chat when a trip is deleted.</li>
+              <li>An edit trip screen (the repository and viewmodel methods are in place).</li>
+              <li>Translate the remaining screens; Home, Create Trip and Settings are localized so far.</li>
+              <li>Automated tests. Injecting the Firebase instances into the repositories would make them easy to test with fakes.</li>
+              <li>Push notifications for messages and invitations, then itinerary planning, expense splitting and map integration.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="psec">
+      <div class="container">
+        <div class="pcta" data-reveal>
+          <h2>Take a look under the hood</h2>
+          <p>Trippify is a solo project. The full source is on GitHub.</p>
+          <div class="actions">
+            <a class="btn btn--light" href="https://github.com/VigneshJagannadhan/trip-management-app" target="_blank" rel="noopener"><svg class="gh" aria-hidden="true"><use href="#i-gh"/></svg>View source</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pfoot">
+    <nav class="container pager" aria-label="More projects">
+      <a class="pager__link" href="/huddle/"><span>&larr; Previous</span>Huddle</a>
+      <a class="pager__link pager__link--next" href="/medibook/"><span>Next &rarr;</span>MediBook</a>
+    </nav>
+    <p class="container pfoot__note">A personal project by Vignesh K. <a href="/projects.html#personal" data-back>See all projects</a></p>
+  </footer>
+
+  <dialog class="lightbox" aria-label="Screenshot">
+    <button type="button" class="lightbox__close" aria-label="Close">&times;</button>
+    <img alt="">
+  </dialog>
+
+  <script src="/script.js"></script>
+</body>
+</html>
