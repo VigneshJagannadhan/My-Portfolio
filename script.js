@@ -51,6 +51,22 @@ if (tabs.length) {
   }
 }
 
+// "Back to projects" links (data-back): if the visitor came from the projects page,
+// go back in history instead of opening it again. A plain link would add a new history
+// entry on every round trip, so the browser back gesture had to replay every visit.
+// Opened directly (shared link, search result), it stays a normal link.
+document.querySelectorAll('[data-back]').forEach((a) => {
+  a.addEventListener('click', (e) => {
+    let ref;
+    try { ref = new URL(document.referrer); } catch (err) { return; }
+    // Cloudflare Pages serves /projects.html as /projects, so accept both
+    if (ref.origin === location.origin && /\/projects(\.html)?$/.test(ref.pathname) && history.length > 1) {
+      e.preventDefault();
+      history.back();
+    }
+  });
+});
+
 // Project case-study pages: progress bar, contents scroll-spy, reveal on scroll,
 // accordion "expand all", copy buttons and the screenshot lightbox.
 if (document.body.classList.contains('case-body')) {
