@@ -67,40 +67,59 @@ document.querySelectorAll('[data-back]').forEach((a) => {
   });
 });
 
-// Project case-study pages: progress bar, contents scroll-spy, reveal on scroll,
-// accordion "expand all", copy buttons and the screenshot lightbox.
+// Project pages: progress bar, contents scroll-spy, reveal on scroll, accordion
+// "expand all", copy buttons, typing terminal and the screenshot lightbox.
 if (document.body.classList.contains('case-body')) {
   const root = document.documentElement;
 
   // reading progress (CSS scales the bar by --p, 0 to 1)
   const bar = document.querySelector('.progress');
-  const setProgress = () => {
-    const max = root.scrollHeight - root.clientHeight;
-    bar.style.setProperty('--p', max > 0 ? String(root.scrollTop / max) : '0');
-  };
-  document.addEventListener('scroll', setProgress, { passive: true });
-  setProgress();
+  if (bar) {
+    const setProgress = () => {
+      const max = root.scrollHeight - root.clientHeight;
+      bar.style.setProperty('--p', max > 0 ? String(root.scrollTop / max) : '0');
+    };
+    document.addEventListener('scroll', setProgress, { passive: true });
+    setProgress();
+  }
 
+  // terminal sessions print their lines one by one the first time they are seen
+  const playTerminal = (el) => {
+    el.querySelectorAll('.t-line').forEach((line, i) => setTimeout(() => line.classList.add('is-on'), i * 420));
+  };
+
+  const revealables = [...document.querySelectorAll('[data-reveal], [data-typing]')];
   const sections = [...document.querySelectorAll('.case__section')];
   if ('IntersectionObserver' in window) {
-    // reveal each section once as it scrolls into view
+    // reveal each block once as it scrolls into view
     const reveal = new IntersectionObserver((entries) => {
-      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-visible'); reveal.unobserve(e.target); } });
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('is-visible');
+        if (e.target.hasAttribute('data-typing')) playTerminal(e.target);
+        reveal.unobserve(e.target);
+      });
     }, { rootMargin: '0px 0px -10% 0px' });
-    sections.forEach((s) => reveal.observe(s));
+    revealables.forEach((s) => reveal.observe(s));
 
     // highlight the contents link for the section in the upper part of the screen
     const links = new Map([...document.querySelectorAll('.toc a')].map((a) => [a.hash.slice(1), a]));
-    const spy = new IntersectionObserver((entries) => {
-      entries.forEach((e) => {
-        if (!e.isIntersecting) return;
-        links.forEach((a) => a.removeAttribute('aria-current'));
-        links.get(e.target.id)?.setAttribute('aria-current', 'true');
-      });
-    }, { rootMargin: '-20% 0px -70% 0px' });
-    sections.forEach((s) => spy.observe(s));
+    if (links.size) {
+      const spy = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          links.forEach((a) => a.removeAttribute('aria-current'));
+          links.get(e.target.id)?.setAttribute('aria-current', 'true');
+        });
+      }, { rootMargin: '-20% 0px -70% 0px' });
+      sections.forEach((s) => spy.observe(s));
+    }
   } else {
-    sections.forEach((s) => s.classList.add('is-visible'));
+    revealables.forEach((s) => s.classList.add('is-visible'));
+    document.querySelectorAll('.t-line').forEach((l) => l.classList.add('is-on'));
+  }
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('.t-line').forEach((l) => l.classList.add('is-on'));
   }
 
   // "Expand all" / "Collapse all" for the engineering problems accordion
@@ -131,13 +150,15 @@ if (document.body.classList.contains('case-body')) {
 
   // screenshot lightbox: click to open, click anywhere or Esc to close
   const box = document.querySelector('.lightbox');
-  document.querySelectorAll('[data-lightbox]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const img = box.querySelector('img');
-      img.src = btn.dataset.lightbox;
-      img.alt = btn.dataset.alt || '';
-      box.showModal();
+  if (box) {
+    document.querySelectorAll('[data-lightbox]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const img = box.querySelector('img');
+        img.src = btn.dataset.lightbox;
+        img.alt = btn.dataset.alt || '';
+        box.showModal();
+      });
     });
-  });
-  if (box) box.addEventListener('click', () => box.close());
+    box.addEventListener('click', () => box.close());
+  }
 }

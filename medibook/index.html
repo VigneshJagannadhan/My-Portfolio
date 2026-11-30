@@ -7,137 +7,197 @@
   <meta name="description" content="A doctor appointment app with a Clean Architecture and BLoC Flutter client and a TypeScript, Express and MongoDB API, built solo.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Noto+Sans+JP:wght@400;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-  <meta name="theme-color" content="#08080a">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Space+Grotesk:wght@500;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#ffffff">
   <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/product.css">
   <script>document.documentElement.classList.add('js');</script>
 </head>
-<!-- --accent gives this project its own colour; the rest of the palette is derived from it in styles.css -->
-<body class="case-body" style="--accent: #34d399">
+<!-- Brand palette for this product; product.css builds every component from these tokens. -->
+<body class="case-body product product--light" style="--bg:#ffffff;--bg-alt:#f7f4ff;--surface:#ffffff;--ink:#1a1033;--muted:#625b75;--line:#e9e4f4;--accent:#6200EE;--accent-2:#9d5cff;--accent-3:#03DAC6;--accent-ink:#ffffff;--screen-bg:#f5f5f5;--screen-card:#ffffff;--screen-ink:#1a1033;--screen-muted:#8a8499;--font-head:'Montserrat', var(--font-body)">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <symbol id="i-app" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></symbol>
-    <symbol id="i-pkg" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5V8z"/><path d="m3 8 9 5 9-5M12 13v8"/></symbol>
     <symbol id="i-gh" viewBox="0 0 16 16"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.83-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></symbol>
-    <symbol id="i-ai" viewBox="0 0 24 24"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="m19 15 .7 1.8 1.8.7-1.8.7L19 20l-.7-1.8-1.8-.7 1.8-.7z"/></symbol>
+    <symbol id="ic-alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2L12 3z"/><path d="M12 10v4M12 17h.01"/></symbol>
+    <symbol id="ic-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21h4"/></symbol>
+    <symbol id="ic-book" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h7"/></symbol>
+    <symbol id="ic-branch" viewBox="0 0 24 24"><path d="M6 3v12"/><path d="M6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M18 9a9 9 0 0 1-9 9"/></symbol>
+    <symbol id="ic-check" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></symbol>
+    <symbol id="ic-clock" viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="ic-cpu" viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
+    <symbol id="ic-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></symbol>
+    <symbol id="ic-film" viewBox="0 0 24 24"><path d="M4 3h16v18H4z"/><path d="M8 3v18M16 3v18"/><path d="M4 8h4M4 13h4M16 8h4M16 13h4"/></symbol>
+    <symbol id="ic-globe" viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></symbol>
+    <symbol id="ic-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/><path d="M7 12h3l1.5-3 2 6 1.5-3h2"/></symbol>
+    <symbol id="ic-image" viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M4 16l5-5 4 4 3-3 4 4"/><path d="M15 9h.01"/></symbol>
+    <symbol id="ic-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+    <symbol id="ic-lock" viewBox="0 0 24 24"><path d="M5 11h14v10H5z"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+    <symbol id="ic-mic" viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></symbol>
+    <symbol id="ic-moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></symbol>
+    <symbol id="ic-package" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></symbol>
+    <symbol id="ic-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><path d="M12 11.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/></symbol>
+    <symbol id="ic-plane" viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></symbol>
+    <symbol id="ic-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></symbol>
+    <symbol id="ic-search" viewBox="0 0 24 24"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14z"/><path d="M21 21l-5-5"/></symbol>
+    <symbol id="ic-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/></symbol>
+    <symbol id="ic-sliders" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><path d="M14 4v4M8 10v4M16 16v4"/></symbol>
+    <symbol id="ic-stream" viewBox="0 0 24 24"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><path d="M5 19h.01"/></symbol>
+    <symbol id="ic-terminal" viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M8 10l3 2-3 2"/><path d="M13 15h3"/></symbol>
+    <symbol id="ic-userplus" viewBox="0 0 24 24"><path d="M15 21a6 6 0 0 0-12 0"/><path d="M9 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/><path d="M19 8v6M16 11h6"/></symbol>
+    <symbol id="ic-users" viewBox="0 0 24 24"><path d="M12.5 8a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0z"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18 14a6 6 0 0 1 4 7"/></symbol>
+    <symbol id="ic-wifioff" viewBox="0 0 24 24"><path d="M2 2l20 20"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><path d="M5 12.5a10 10 0 0 1 4-2.4"/><path d="M19 12.5a10 10 0 0 0-2.5-1.8"/><path d="M12 20h.01"/></symbol>
   </svg>
   <div class="progress" aria-hidden="true"><span></span></div>
 
-  <header class="nav">
-    <div class="container nav__inner">
-      <a href="/index.html#about" class="nav__logo">VK</a>
-      <nav class="nav__links">
-        <a href="/index.html#about">About</a>
-        <a href="/index.html#experience">Experience</a>
-        <a href="/projects.html#personal" aria-current="page">Projects</a>
-        <a href="/index.html#contact">Contact</a>
-      </nav>
+  <header class="pbar">
+    <div class="container pbar__inner">
+      <a class="pbar__back" href="/projects.html#apps" data-back>&larr; Projects</a>
+      <span class="pbar__sep" aria-hidden="true"></span>
+      <a class="pbar__brand" href="#top"><span class="plogo"><svg aria-hidden="true"><use href="#ic-heart"/></svg></span><span>MediBook</span></a>
+      <nav class="pbar__links" aria-label="MediBook"><a href="#features">Features</a><a href="#how">How it works</a><a href="#build">Behind the build</a></nav>
+      <a class="btn btn--sm btn--primary" href="https://github.com/VigneshJagannadhan/slot_booking_app" target="_blank" rel="noopener">View source</a>
     </div>
   </header>
 
   <main class="case">
-    <section class="case-hero">
-      <div class="container case-hero__inner">
-        <div class="case-hero__text">
-          <a class="case-back" href="/projects.html#apps" data-back>&larr; Personal projects</a>
-          <p class="eyebrow">Flutter app</p>
-          <h1>MediBook</h1>
-          <p class="case-hero__lead"><strong>A doctor appointment app where patients find doctors and doctors manage their week.</strong> A Flutter app built with Clean Architecture and BLoC, backed by a TypeScript, Express and MongoDB API I also built.</p>
-          <ul class="facts">
-            <li><span>Role</span>Solo developer (app and backend)</li>
-            <li><span>Platform</span>Android and iOS (Flutter)</li>
-            <li><span>Status</span>In progress</li>
-          </ul>
-          <ul class="tags"><li>Flutter</li><li>BLoC</li><li>Clean Architecture</li><li>Node.js</li></ul>
+    <section class="phero" id="top">
+      <div class="container phero__inner">
+        <div>
+          <div class="phero__brand"><span class="plogo plogo--lg"><svg aria-hidden="true"><use href="#ic-heart"/></svg></span><div><div class="phero__name">MediBook</div><div class="phero__kind">Doctor appointment app for Android and iOS</div></div></div>
+          <p class="status">In development - online booking is next</p>
+    <h1>Find a doctor. <span class="grad">See when they&rsquo;re in.</span></h1>
+          <p class="phero__sub">MediBook connects patients with doctors. Browse doctors by name or hospital and check their weekly hours. Doctors set their week once and see their day at a glance.</p>
           <div class="actions">
-            <a class="btn btn--sm btn--primary" href="https://github.com/VigneshJagannadhan/slot_booking_app" target="_blank" rel="noopener"><svg class="gh" aria-hidden="true"><use href="#i-gh"/></svg>App source</a>
-            <span class="private">API source is private</span>
+            <a class="btn btn--primary" href="https://github.com/VigneshJagannadhan/slot_booking_app" target="_blank" rel="noopener"><svg class="gh" aria-hidden="true"><use href="#i-gh"/></svg>App source</a>
+            <a class="btn" href="#features">Explore features</a>
           </div>
+          <ul class="phero__facts"><li>Patients and doctors in one app</li><li>Android and iOS</li><li>App and API built solo</li></ul>
         </div>
-        <div class="case-hero__visual">
-          <div class="case-hero__icon" aria-hidden="true"><svg><use href="#i-app"/></svg></div>
+        <div class="phero__visual">
+          <div class="devices float">
+            <div class="phone"><div class="phone__screen">
+              <!-- placeholder mockup: replace the .mock div with <img src="/assets/images/projects/..." alt="..."> -->
+              <div class="mock"><div class="mock__top"><div><div class="mock__hello">Hello, patient</div><div class="mock__title">Find a doctor</div></div><div class="mock__avatar"></div></div><div class="mock__input" style="margin:0">Search by name...</div><div class="mock__seg"><span class="on">All hospitals</span><span>City Care</span></div><div class="mock__row"><span class="mock__ico">PN</span><div><b>Dr. Priya Nair</b><small>Cardiologist - City Care</small></div><span class="mock__chip">Mon-Fri</span></div><div class="mock__row"><span class="mock__ico mock__ico--2">AR</span><div><b>Dr. Arjun Rao</b><small>Dermatologist - Sunrise</small></div><span class="mock__chip">Tue, Thu</span></div><div class="mock__row"><span class="mock__ico mock__ico--3">ST</span><div><b>Dr. Sara Thomas</b><small>Pediatrician - City Care</small></div><span class="mock__chip">Sat</span></div><div class="mock__tabbar"><span class="on"></span><span></span><span></span><span></span></div></div>
+            </div></div>
+            <div class="phone"><div class="phone__screen">
+              <!-- placeholder mockup: replace the .mock div with <img src="/assets/images/projects/..." alt="..."> -->
+              <div class="mock"><div class="mock__top"><div><div class="mock__hello">Doctor dashboard</div><div class="mock__title">My week</div></div><div class="mock__avatar"></div></div><div class="mock__week"><span>M<i class="on"></i></span><span>T<i class="on"></i></span><span>W<i class="half"></i></span><span>T<i class="on"></i></span><span>F<i class="on"></i></span><span>S<i class="half"></i></span><span>S<i></i></span></div><div class="mock__label">Wednesday</div><div class="mock__slot"><span>09:00 - 12:00</span><span>Clinic</span></div><div class="mock__slot"><span>16:00 - 18:00</span><span>Clinic</span></div><div class="mock__label">Today</div><div class="mock__row"><span class="mock__ico">8</span><div><b>8 appointments</b><small>5 pending - 3 completed</small></div></div><div class="mock__tabbar"><span class="on"></span><span></span><span></span><span></span></div></div>
+            </div></div>
+          </div>
         </div>
       </div>
     </section>
 
-    <div class="container case-layout">
-      <nav class="toc" aria-label="On this page">
-        <p>On this page</p>
-        <ol>
-          <li><a href="#what-it-is">What it is</a></li>
-          <li><a href="#features">Features</a></li>
-          <li><a href="#interesting-engineering-problems">Interesting engineering problems</a></li>
-          <li><a href="#architecture">Architecture</a></li>
-          <li><a href="#tech-stack">Tech stack</a></li>
-          <li><a href="#what-i-would-do-next">What I would do next</a></li>
-        </ol>
-      </nav>
-      <div class="case-content">
-        <section id="what-it-is" class="case__section" data-reveal>
-          <h2>What it is</h2>
-          <p>MediBook has two kinds of users in one app. Patients sign up, browse a directory of doctors and see when each doctor works. Doctors sign up with their hospital and designation, publish a weekly schedule and see their appointments for the day.</p>
-          <p>I built both halves: the Flutter client and the REST API behind it. The focus so far has been the foundation that a booking flow sits on: accounts and roles, a clean data model for availability, and an app architecture that stays easy to test and extend. The booking flow itself is the next milestone.</p>
-        </section>
-        <section id="features" class="case__section" data-reveal>
-          <h2>Features</h2>
-          <ul class="features">
-            <li class="feature"><h3>Sign up and sign in</h3><p>One form with a patient / doctor switch. Hospital and designation fields appear only for doctors and are required by the API only for doctors.</p></li>
-            <li class="feature"><h3>Persistent session</h3><p>The JWT is kept in secure storage, and the splash screen sends returning users straight to their home screen.</p></li>
-            <li class="feature"><h3>Role-based home</h3><p>Patients land on a doctor directory, doctors land on a dashboard with a shortcut to their appointments.</p></li>
-            <li class="feature"><h3>Doctor directory</h3><p>Paginated API with name search and a hospital filter, sorted by name.</p></li>
-            <li class="feature"><h3>Weekly availability</h3><p>Doctors set time ranges per weekday, and a public endpoint exposes a doctor's schedule for booking.</p></li>
-            <li class="feature"><h3>Doctor appointments</h3><p>Paginated list filtered by status and date, plus counts of today's total, pending and completed appointments.</p></li>
-            <li class="feature"><h3>Offline and error states</h3><p>A connectivity check before every request, readable error messages and retry buttons instead of blank screens.</p></li>
-            <li class="feature"><h3>API hardening</h3><p>Request validation, rate limiting, security headers, a CORS allowlist and input sanitization.</p></li>
-          </ul>
-        </section>
-        <section id="interesting-engineering-problems" class="case__section" data-reveal>
-          <h2>Interesting engineering problems</h2>
-          <button type="button" class="btn btn--sm problems__toggle" data-toggle-all>Expand all</button>
-          <div class="problems">
-            <details class="problem" open>
-              <summary><span class="problem__num">01</span><span class="problem__title">Modelling a weekly schedule that cannot overlap</span></summary>
-              <div class="problem__body">
-                <p>Each doctor has one <code>DoctorAvailability</code> document with a <code>weeklySchedule</code> of seven days, each holding an <code>isAvailable</code> flag and a list of <code>HH:mm</code> time ranges. To reject bad schedules, each time is converted to minutes since midnight, the ranges are sorted by start time, and each range's end is compared with the next range's start. Sorting first turns an all-pairs check into a single pass.</p>
-                <p>The rule is enforced at three levels: Joi checks the format, the route checks ordering and overlaps, and a Mongoose <code>pre('save')</code> hook checks again, so no future write path can store an invalid schedule. A doctor who has never set a schedule gets an all-days-off default on first read, so neither the app nor the public endpoint has to handle "no schedule" as a special case.</p>
-              </div>
-            </details>
-            <details class="problem">
-              <summary><span class="problem__num">02</span><span class="problem__title">One user model, two roles</span></summary>
-              <div class="problem__body">
-                <p>Patients and doctors share a single <code>User</code> model with an <code>isDoctor</code> flag rather than two collections. Signup validation uses Joi's <code>.when('isDoctor')</code> so doctor-only fields are required only when they apply. Doctor routes sit behind a small <code>ensureDoctor</code> middleware that returns 403 for patients.</p>
-                <p>The doctor directory uses a Mongoose projection to strip email, phone, date of birth and address, so patients only ever receive a doctor's professional details. On the app side, <code>HomeScreen</code> loads the profile once and renders either <code>DoctorHomeScreen</code> or <code>UserHomeScreen</code>.</p>
-              </div>
-            </details>
-            <details class="problem">
-              <summary><span class="problem__num">03</span><span class="problem__title">Token handling on both ends</span></summary>
-              <div class="problem__body">
-                <p>The app stores the JWT in <code>flutter_secure_storage</code> (Keychain on iOS, Keystore-backed on Android) rather than SharedPreferences, and the <code>ApiClient</code> reads it for each request. The splash screen only checks that a token exists. The profile request on the home screen then acts as the real check: if it fails, the user is sent back to the login screen.</p>
-                <p>On the server, the auth middleware does not trust the token alone. It loads the user on every request and rejects deactivated accounts, so blocking a user takes effect immediately instead of waiting up to seven days for the token to expire.</p>
-              </div>
-            </details>
-            <details class="problem">
-              <summary><span class="problem__num">04</span><span class="problem__title">Errors as values, not exceptions</span></summary>
-              <div class="problem__body">
-                <p>Every repository call in the app goes through one helper, <code>NetworkHelper.handleRepositoryApiCall</code>. It checks connectivity first (a Wi-Fi connection does not guarantee internet, so it also does a DNS lookup), runs the request, and maps Dio errors by status code and timeout type to typed failures such as <code>NetworkFailure</code>, <code>UnauthorizedFailure</code> and <code>ServerFailure</code>. It returns an <code>Either&lt;Failure, T&gt;</code> from fpdart, so BLoCs <code>fold</code> the result and never need try/catch.</p>
-                <p>The API mirrors this with an <code>AppError</code> class hierarchy, where each subclass carries its HTTP status, and a single global error handler that turns any thrown error into a consistent JSON response.</p>
-              </div>
-            </details>
-            <details class="problem">
-              <summary><span class="problem__num">05</span><span class="problem__title">Small, deliberate details</span></summary>
-              <div class="problem__body">
-                <ul>
-                  <li>Two rate limit tiers: 100 requests per 15 minutes in general, but only 5 per 15 minutes on sign up and sign in, to slow down password guessing.</li>
-                  <li>Compound MongoDB indexes on appointments (<code>doctorId</code> with date and status) to match the doctor dashboard's queries.</li>
-                  <li>In get_it, data sources, repositories and use cases are lazy singletons, while BLoCs are factories, so each BLoC starts with fresh state.</li>
-                  <li>The API ships as a multi-stage Docker image that runs as a non-root user.</li>
-                </ul>
-              </div>
-            </details>
+    <section class="psec" id="features">
+      <div class="container">
+        <div class="frow" data-reveal>
+          <div class="frow__visual">
+            <div class="phone"><div class="phone__screen">
+              <!-- placeholder mockup: replace the .mock div with <img src="/assets/images/projects/..." alt="..."> -->
+              <div class="mock"><div class="mock__top"><div><div class="mock__hello">Hello, patient</div><div class="mock__title">Find a doctor</div></div><div class="mock__avatar"></div></div><div class="mock__input" style="margin:0">Search by name...</div><div class="mock__seg"><span class="on">All hospitals</span><span>City Care</span></div><div class="mock__row"><span class="mock__ico">PN</span><div><b>Dr. Priya Nair</b><small>Cardiologist - City Care</small></div><span class="mock__chip">Mon-Fri</span></div><div class="mock__row"><span class="mock__ico mock__ico--2">AR</span><div><b>Dr. Arjun Rao</b><small>Dermatologist - Sunrise</small></div><span class="mock__chip">Tue, Thu</span></div><div class="mock__row"><span class="mock__ico mock__ico--3">ST</span><div><b>Dr. Sara Thomas</b><small>Pediatrician - City Care</small></div><span class="mock__chip">Sat</span></div><div class="mock__tabbar"><span class="on"></span><span></span><span></span><span></span></div></div>
+            </div></div>
           </div>
-        </section>
-        <section id="architecture" class="case__section" data-reveal>
-          <h2>Architecture</h2>
-          <div class="term"><div class="term__bar" aria-hidden="true"><span></span><span></span><span></span><em>architecture</em></div><pre><code>Flutter app (feature folders: auth, home, appointments)
+          <div>
+            <p class="kicker">For patients</p>
+            <h3>The right doctor, faster</h3>
+            <p>Search the directory by name, filter by hospital and see each doctor&rsquo;s weekly hours before you go.</p>
+            <ul class="checks"><li>Search and hospital filter</li><li>Weekly hours for every doctor</li><li>Doctors&rsquo; personal contact details stay private</li></ul>
+          </div>
+        </div>
+        <div class="frow frow--flip" data-reveal>
+          <div class="frow__visual">
+            <div class="phone"><div class="phone__screen">
+              <!-- placeholder mockup: replace the .mock div with <img src="/assets/images/projects/..." alt="..."> -->
+              <div class="mock"><div class="mock__top"><div><div class="mock__hello">Doctor dashboard</div><div class="mock__title">My week</div></div><div class="mock__avatar"></div></div><div class="mock__week"><span>M<i class="on"></i></span><span>T<i class="on"></i></span><span>W<i class="half"></i></span><span>T<i class="on"></i></span><span>F<i class="on"></i></span><span>S<i class="half"></i></span><span>S<i></i></span></div><div class="mock__label">Wednesday</div><div class="mock__slot"><span>09:00 - 12:00</span><span>Clinic</span></div><div class="mock__slot"><span>16:00 - 18:00</span><span>Clinic</span></div><div class="mock__label">Today</div><div class="mock__row"><span class="mock__ico">8</span><div><b>8 appointments</b><small>5 pending - 3 completed</small></div></div><div class="mock__tabbar"><span class="on"></span><span></span><span></span><span></span></div></div>
+            </div></div>
+          </div>
+          <div>
+            <p class="kicker">For doctors</p>
+            <h3>Set your week once</h3>
+            <p>Doctors add time ranges for each weekday. Overlapping ranges are rejected, so the hours patients see are always valid. The dashboard shows today&rsquo;s appointments.</p>
+            <ul class="checks"><li>Time ranges per weekday</li><li>Overlaps caught before they are saved</li><li>Today&rsquo;s totals at a glance</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="psec psec--alt" id="more">
+      <div class="container">
+        <div class="psec__head" data-reveal><p class="kicker">Also inside</p><h2>The little things that add up</h2></div>
+        <ul class="fgrid" style="--cols: 4">
+          <li class="fcard" data-reveal><div class="fcard__ico"><svg aria-hidden="true"><use href="#ic-lock"/></svg></div><h3>Secure sign-in</h3><p>Sessions are kept in the phone&rsquo;s secure storage, not plain preferences.</p></li>
+          <li class="fcard" data-reveal><div class="fcard__ico"><svg aria-hidden="true"><use href="#ic-users"/></svg></div><h3>One app, two roles</h3><p>Patients and doctors each land on a home screen built for them.</p></li>
+          <li class="fcard" data-reveal><div class="fcard__ico"><svg aria-hidden="true"><use href="#ic-wifioff"/></svg></div><h3>Built for bad connections</h3><p>A connectivity check before every request, readable errors and retry buttons.</p></li>
+          <li class="fcard" data-reveal><div class="fcard__ico"><svg aria-hidden="true"><use href="#ic-shield"/></svg></div><h3>Hardened API</h3><p>Validation, rate limits on sign-in, security headers and a CORS allowlist.</p></li>
+        </ul>
+      </div>
+    </section>
+    <section class="psec" id="how">
+      <div class="container">
+        <div class="psec__head" data-reveal><p class="kicker">How it works</p><h2>How it works for patients</h2></div>
+        <ol class="steps">
+          <li class="step" data-reveal><h3>Find a doctor</h3><p>Search by name or filter by hospital.</p></li>
+          <li class="step" data-reveal><h3>Check their hours</h3><p>See the days and times each doctor works.</p></li>
+          <li class="step soon" data-reveal><h3>Book a slot</h3><p>Pick a free slot and confirm in a tap.</p></li>
+        </ol>
+      </div>
+    </section>
+    <section class="psec">
+      <div class="container">
+        <div class="psec__head" data-reveal><p class="kicker">Built with</p><h2>The stack</h2></div>
+        <ul class="built" data-reveal><li>Flutter</li><li>BLoC</li><li>Clean Architecture</li><li>get_it</li><li>fpdart</li><li>Dio</li><li>Node.js</li><li>Express</li><li>TypeScript</li><li>MongoDB</li><li>Docker</li></ul>
+      </div>
+    </section>
+    <section class="psec psec--alt dev" id="build">
+      <div class="container">
+        <div class="psec__head" data-reveal><p class="kicker">For developers</p><h2>Behind the build</h2><p>How it works under the hood, the problems worth solving and what comes next.</p></div>
+        <div class="dev__grid">
+          <div data-reveal>
+            <h3 class="dev__h">Engineering problems I solved</h3>
+            <button type="button" class="btn btn--sm problems__toggle" data-toggle-all>Expand all</button>
+            <div class="problems">
+              <details class="problem" open>
+                <summary><span class="problem__num">01</span><span class="problem__title">Modelling a weekly schedule that cannot overlap</span></summary>
+                <div class="problem__body">
+                  <p>Each doctor has one <code>DoctorAvailability</code> document with a <code>weeklySchedule</code> of seven days, each holding an <code>isAvailable</code> flag and a list of <code>HH:mm</code> time ranges. To reject bad schedules, each time is converted to minutes since midnight, the ranges are sorted by start time, and each range's end is compared with the next range's start. Sorting first turns an all-pairs check into a single pass.</p>
+                  <p>The rule is enforced at three levels: Joi checks the format, the route checks ordering and overlaps, and a Mongoose <code>pre('save')</code> hook checks again, so no future write path can store an invalid schedule. A doctor who has never set a schedule gets an all-days-off default on first read, so neither the app nor the public endpoint has to handle "no schedule" as a special case.</p>
+                </div>
+              </details>
+              <details class="problem">
+                <summary><span class="problem__num">02</span><span class="problem__title">One user model, two roles</span></summary>
+                <div class="problem__body">
+                  <p>Patients and doctors share a single <code>User</code> model with an <code>isDoctor</code> flag rather than two collections. Signup validation uses Joi's <code>.when('isDoctor')</code> so doctor-only fields are required only when they apply. Doctor routes sit behind a small <code>ensureDoctor</code> middleware that returns 403 for patients.</p>
+                  <p>The doctor directory uses a Mongoose projection to strip email, phone, date of birth and address, so patients only ever receive a doctor's professional details. On the app side, <code>HomeScreen</code> loads the profile once and renders either <code>DoctorHomeScreen</code> or <code>UserHomeScreen</code>.</p>
+                </div>
+              </details>
+              <details class="problem">
+                <summary><span class="problem__num">03</span><span class="problem__title">Token handling on both ends</span></summary>
+                <div class="problem__body">
+                  <p>The app stores the JWT in <code>flutter_secure_storage</code> (Keychain on iOS, Keystore-backed on Android) rather than SharedPreferences, and the <code>ApiClient</code> reads it for each request. The splash screen only checks that a token exists. The profile request on the home screen then acts as the real check: if it fails, the user is sent back to the login screen.</p>
+                  <p>On the server, the auth middleware does not trust the token alone. It loads the user on every request and rejects deactivated accounts, so blocking a user takes effect immediately instead of waiting up to seven days for the token to expire.</p>
+                </div>
+              </details>
+              <details class="problem">
+                <summary><span class="problem__num">04</span><span class="problem__title">Errors as values, not exceptions</span></summary>
+                <div class="problem__body">
+                  <p>Every repository call in the app goes through one helper, <code>NetworkHelper.handleRepositoryApiCall</code>. It checks connectivity first (a Wi-Fi connection does not guarantee internet, so it also does a DNS lookup), runs the request, and maps Dio errors by status code and timeout type to typed failures such as <code>NetworkFailure</code>, <code>UnauthorizedFailure</code> and <code>ServerFailure</code>. It returns an <code>Either&lt;Failure, T&gt;</code> from fpdart, so BLoCs <code>fold</code> the result and never need try/catch.</p>
+                  <p>The API mirrors this with an <code>AppError</code> class hierarchy, where each subclass carries its HTTP status, and a single global error handler that turns any thrown error into a consistent JSON response.</p>
+                </div>
+              </details>
+              <details class="problem">
+                <summary><span class="problem__num">05</span><span class="problem__title">Small, deliberate details</span></summary>
+                <div class="problem__body">
+                  <ul>
+                    <li>Two rate limit tiers: 100 requests per 15 minutes in general, but only 5 per 15 minutes on sign up and sign in, to slow down password guessing.</li>
+                    <li>Compound MongoDB indexes on appointments (<code>doctorId</code> with date and status) to match the doctor dashboard's queries.</li>
+                    <li>In get_it, data sources, repositories and use cases are lazy singletons, while BLoCs are factories, so each BLoC starts with fresh state.</li>
+                    <li>The API ships as a multi-stage Docker image that runs as a non-root user.</li>
+                  </ul>
+                </div>
+              </details>
+            </div>
+          </div>
+          <div data-reveal>
+            <h3 class="dev__h">Architecture</h3>
+                      <div class="term"><div class="term__bar" aria-hidden="true"><span></span><span></span><span></span><em>architecture</em></div><pre><code>Flutter app (feature folders: auth, home, appointments)
   Screens and widgets
     -&gt; BLoC (events in, states out)
       -&gt; Use cases
@@ -153,49 +213,65 @@ Express API (TypeScript)
       -&gt; Mongoose models (User, DoctorAvailability, Appointment)
         -&gt; MongoDB
   any error -&gt; global error handler -&gt; JSON response</code></pre></div>
-          <ul>
-            <li>Each app feature has its own <code>data</code>, <code>domain</code> and <code>presentation</code> layers. The domain layer has no Flutter or Dio imports.</li>
-            <li>Models in the data layer convert to domain entities with <code>toDomain()</code>, so API shape changes stay out of the UI.</li>
-            <li>Dependencies are wired in one place with get_it, and BLoCs are provided at the app root.</li>
-            <li>On the server, cross-cutting concerns (auth, roles, validation, rate limits, errors) live in reusable middleware, so each route declares what it needs in one line.</li>
-          </ul>
-        </section>
-        <section id="tech-stack" class="case__section" data-reveal>
-          <h2>Tech stack</h2>
-          <dl class="stack">
-            <div class="stack__item"><dt>App</dt><dd>Flutter, Dart</dd></div>
-            <div class="stack__item"><dt>State management</dt><dd>flutter_bloc, equatable</dd></div>
-            <div class="stack__item"><dt>Architecture</dt><dd>Clean Architecture, get_it for dependency injection, fpdart (<code>Either</code>)</dd></div>
-            <div class="stack__item"><dt>Networking</dt><dd>Dio, connectivity_plus</dd></div>
-            <div class="stack__item"><dt>Local storage</dt><dd>flutter_secure_storage (token), SharedPreferences</dd></div>
-            <div class="stack__item"><dt>UI</dt><dd>flutter_screenutil, google_fonts, lottie</dd></div>
-            <div class="stack__item"><dt>Backend</dt><dd>Node.js, Express, TypeScript, MongoDB (Mongoose)</dd></div>
-            <div class="stack__item"><dt>Auth and security</dt><dd>JWT, bcrypt, Joi, helmet, express-rate-limit, CORS allowlist</dd></div>
-            <div class="stack__item"><dt>Logging</dt><dd>Winston, Morgan</dd></div>
-            <div class="stack__item"><dt>Testing</dt><dd>Jest and Supertest for the API's auth, profile and health routes</dd></div>
-            <div class="stack__item"><dt>CI/CD</dt><dd>GitHub Actions: lint, type check, format check and tests against a MongoDB service for the API, and an obfuscated release APK build for the app</dd></div>
-            <div class="stack__item"><dt>DevOps</dt><dd>Docker (multi-stage, non-root), Docker Compose</dd></div>
-          </dl>
-        </section>
-        <section id="what-i-would-do-next" class="case__section" data-reveal>
-          <h2>What I would do next</h2>
-          <ul class="next">
-            <li>Patient booking: generate bookable slots from a doctor's weekly ranges and existing appointments, and add a booking endpoint.</li>
-            <li>Prevent double booking at the database level with a unique index on doctor, date and slot start, so two patients cannot take the same slot even under concurrent requests.</li>
-            <li>Connect the doctor dashboard and appointment list in the app to the stats and appointments endpoints that already exist, and add a screen for editing availability.</li>
-            <li>Wire the directory search bar and infinite scroll to the paginated search API.</li>
-            <li>Refresh tokens: store and rotate them server-side so sessions can be shorter than seven days.</li>
-            <li>Unit tests for BLoCs and repositories in the app (mockito is already set up), and API tests for availability and appointments.</li>
-          </ul>
-        </section>
+                      <ul>
+                        <li>Each app feature has its own <code>data</code>, <code>domain</code> and <code>presentation</code> layers. The domain layer has no Flutter or Dio imports.</li>
+                        <li>Models in the data layer convert to domain entities with <code>toDomain()</code>, so API shape changes stay out of the UI.</li>
+                        <li>Dependencies are wired in one place with get_it, and BLoCs are provided at the app root.</li>
+                        <li>On the server, cross-cutting concerns (auth, roles, validation, rate limits, errors) live in reusable middleware, so each route declares what it needs in one line.</li>
+                      </ul>
+        
+          </div>
+          <div data-reveal>
+            <h3 class="dev__h">Tech stack</h3>
+            <dl class="stack">
+              <div class="stack__item"><dt>App</dt><dd>Flutter, Dart</dd></div>
+              <div class="stack__item"><dt>State management</dt><dd>flutter_bloc, equatable</dd></div>
+              <div class="stack__item"><dt>Architecture</dt><dd>Clean Architecture, get_it for dependency injection, fpdart (<code>Either</code>)</dd></div>
+              <div class="stack__item"><dt>Networking</dt><dd>Dio, connectivity_plus</dd></div>
+              <div class="stack__item"><dt>Local storage</dt><dd>flutter_secure_storage (token), SharedPreferences</dd></div>
+              <div class="stack__item"><dt>UI</dt><dd>flutter_screenutil, google_fonts, lottie</dd></div>
+              <div class="stack__item"><dt>Backend</dt><dd>Node.js, Express, TypeScript, MongoDB (Mongoose)</dd></div>
+              <div class="stack__item"><dt>Auth and security</dt><dd>JWT, bcrypt, Joi, helmet, express-rate-limit, CORS allowlist</dd></div>
+              <div class="stack__item"><dt>Logging</dt><dd>Winston, Morgan</dd></div>
+              <div class="stack__item"><dt>Testing</dt><dd>Jest and Supertest for the API's auth, profile and health routes</dd></div>
+              <div class="stack__item"><dt>CI/CD</dt><dd>GitHub Actions: lint, type check, format check and tests against a MongoDB service for the API, and an obfuscated release APK build for the app</dd></div>
+              <div class="stack__item"><dt>DevOps</dt><dd>Docker (multi-stage, non-root), Docker Compose</dd></div>
+            </dl>
+          </div>
+          <div data-reveal>
+            <h3 class="dev__h">What I would do next</h3>
+            <ul class="next">
+              <li>Patient booking: generate bookable slots from a doctor's weekly ranges and existing appointments, and add a booking endpoint.</li>
+              <li>Prevent double booking at the database level with a unique index on doctor, date and slot start, so two patients cannot take the same slot even under concurrent requests.</li>
+              <li>Connect the doctor dashboard and appointment list in the app to the stats and appointments endpoints that already exist, and add a screen for editing availability.</li>
+              <li>Wire the directory search bar and infinite scroll to the paginated search API.</li>
+              <li>Refresh tokens: store and rotate them server-side so sessions can be shorter than seven days.</li>
+              <li>Unit tests for BLoCs and repositories in the app (mockito is already set up), and API tests for availability and appointments.</li>
+            </ul>
+          </div>
+        </div>
       </div>
-    </div>
+    </section>
+    <section class="psec">
+      <div class="container">
+        <div class="pcta" data-reveal>
+          <h2>Follow the build</h2>
+          <p>Booking is the next milestone. The app source is on GitHub; the API is private.</p>
+          <div class="actions">
+            <a class="btn btn--light" href="https://github.com/VigneshJagannadhan/slot_booking_app" target="_blank" rel="noopener"><svg class="gh" aria-hidden="true"><use href="#i-gh"/></svg>App source</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
 
+  <footer class="pfoot">
     <nav class="container pager" aria-label="More projects">
       <a class="pager__link" href="/trippify/"><span>&larr; Previous</span>Trippify</a>
       <a class="pager__link pager__link--next" href="/live-location/"><span>Next &rarr;</span>flutter_live_location</a>
     </nav>
-  </main>
+    <p class="container pfoot__note">A personal project by Vignesh K. <a href="/projects.html#personal" data-back>See all projects</a></p>
+  </footer>
 
   <dialog class="lightbox" aria-label="Screenshot">
     <button type="button" class="lightbox__close" aria-label="Close">&times;</button>
