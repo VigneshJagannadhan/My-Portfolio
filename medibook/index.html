@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en" class="doc-page">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MediBook - Vignesh K</title>
+  <meta name="description" content="A doctor appointment app with a Clean Architecture and BLoC Flutter client and a TypeScript, Express and MongoDB API, built solo.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Noto+Sans+JP:wght@400;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#08080a">
+  <link rel="stylesheet" href="/styles.css">
+  <script>
+    try { var t = localStorage.getItem('accent'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-gh" viewBox="0 0 16 16"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.83-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></symbol>
+  </svg>
+
+  <header class="nav">
+    <div class="container nav__inner">
+      <a href="/index.html#about" class="nav__logo">VK</a>
+      <nav class="nav__links">
+        <a href="/index.html#about">About</a>
+        <a href="/index.html#experience">Experience</a>
+        <a href="/projects.html#personal" aria-current="page">Projects</a>
+        <a href="/index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="doc">
+    <p class="meta"><a href="/projects.html#apps">&larr; Personal projects</a></p>
+    <h1>MediBook</h1>
+    <p><strong>A doctor appointment app where patients find doctors and doctors manage their week.</strong> A Flutter app built with Clean Architecture and BLoC, backed by a TypeScript, Express and MongoDB API I also built.</p>
+    <p class="meta">Role: solo developer (app and backend) - Platform: Android and iOS (Flutter)</p>
+    <div class="actions">
+      <a class="btn btn--sm" href="https://github.com/VigneshJagannadhan/slot_booking_app" target="_blank" rel="noopener"><svg class="gh" aria-hidden="true"><use href="#i-gh"/></svg>App source</a>
+      <span class="private">API source is private</span>
+    </div>
+
+    <h2>What it is</h2>
+    <p>MediBook has two kinds of users in one app. Patients sign up, browse a directory of doctors and see when each doctor works. Doctors sign up with their hospital and designation, publish a weekly schedule and see their appointments for the day.</p>
+    <p>I built both halves: the Flutter client and the REST API behind it. The focus so far has been the foundation that a booking flow sits on: accounts and roles, a clean data model for availability, and an app architecture that stays easy to test and extend. The booking flow itself is the next milestone.</p>
+
+    <h2>Features</h2>
+    <ul>
+      <li><strong>Sign up and sign in:</strong> one form with a patient / doctor switch. Hospital and designation fields appear only for doctors and are required by the API only for doctors.</li>
+      <li><strong>Persistent session:</strong> the JWT is kept in secure storage, and the splash screen sends returning users straight to their home screen.</li>
+      <li><strong>Role-based home:</strong> patients land on a doctor directory, doctors land on a dashboard with a shortcut to their appointments.</li>
+      <li><strong>Doctor directory:</strong> paginated API with name search and a hospital filter, sorted by name.</li>
+      <li><strong>Weekly availability:</strong> doctors set time ranges per weekday, and a public endpoint exposes a doctor's schedule for booking.</li>
+      <li><strong>Doctor appointments:</strong> paginated list filtered by status and date, plus counts of today's total, pending and completed appointments.</li>
+      <li><strong>Offline and error states:</strong> a connectivity check before every request, readable error messages and retry buttons instead of blank screens.</li>
+      <li><strong>API hardening:</strong> request validation, rate limiting, security headers, a CORS allowlist and input sanitization.</li>
+    </ul>
+
+    <h2>Interesting engineering problems</h2>
+
+    <h3>1. Modelling a weekly schedule that cannot overlap</h3>
+    <p>Each doctor has one <code>DoctorAvailability</code> document with a <code>weeklySchedule</code> of seven days, each holding an <code>isAvailable</code> flag and a list of <code>HH:mm</code> time ranges. To reject bad schedules, each time is converted to minutes since midnight, the ranges are sorted by start time, and each range's end is compared with the next range's start. Sorting first turns an all-pairs check into a single pass.</p>
+    <p>The rule is enforced at three levels: Joi checks the format, the route checks ordering and overlaps, and a Mongoose <code>pre('save')</code> hook checks again, so no future write path can store an invalid schedule. A doctor who has never set a schedule gets an all-days-off default on first read, so neither the app nor the public endpoint has to handle "no schedule" as a special case.</p>
+
+    <h3>2. One user model, two roles</h3>
+    <p>Patients and doctors share a single <code>User</code> model with an <code>isDoctor</code> flag rather than two collections. Signup validation uses Joi's <code>.when('isDoctor')</code> so doctor-only fields are required only when they apply. Doctor routes sit behind a small <code>ensureDoctor</code> middleware that returns 403 for patients.</p>
+    <p>The doctor directory uses a Mongoose projection to strip email, phone, date of birth and address, so patients only ever receive a doctor's professional details. On the app side, <code>HomeScreen</code> loads the profile once and renders either <code>DoctorHomeScreen</code> or <code>UserHomeScreen</code>.</p>
+
+    <h3>3. Token handling on both ends</h3>
+    <p>The app stores the JWT in <code>flutter_secure_storage</code> (Keychain on iOS, Keystore-backed on Android) rather than SharedPreferences, and the <code>ApiClient</code> reads it for each request. The splash screen only checks that a token exists. The profile request on the home screen then acts as the real check: if it fails, the user is sent back to the login screen.</p>
+    <p>On the server, the auth middleware does not trust the token alone. It loads the user on every request and rejects deactivated accounts, so blocking a user takes effect immediately instead of waiting up to seven days for the token to expire.</p>
+
+    <h3>4. Errors as values, not exceptions</h3>
+    <p>Every repository call in the app goes through one helper, <code>NetworkHelper.handleRepositoryApiCall</code>. It checks connectivity first (a Wi-Fi connection does not guarantee internet, so it also does a DNS lookup), runs the request, and maps Dio errors by status code and timeout type to typed failures such as <code>NetworkFailure</code>, <code>UnauthorizedFailure</code> and <code>ServerFailure</code>. It returns an <code>Either&lt;Failure, T&gt;</code> from fpdart, so BLoCs <code>fold</code> the result and never need try/catch.</p>
+    <p>The API mirrors this with an <code>AppError</code> class hierarchy, where each subclass carries its HTTP status, and a single global error handler that turns any thrown error into a consistent JSON response.</p>
+
+    <h3>5. Small, deliberate details</h3>
+    <ul>
+      <li>Two rate limit tiers: 100 requests per 15 minutes in general, but only 5 per 15 minutes on sign up and sign in, to slow down password guessing.</li>
+      <li>Compound MongoDB indexes on appointments (<code>doctorId</code> with date and status) to match the doctor dashboard's queries.</li>
+      <li>In get_it, data sources, repositories and use cases are lazy singletons, while BLoCs are factories, so each BLoC starts with fresh state.</li>
+      <li>The API ships as a multi-stage Docker image that runs as a non-root user.</li>
+    </ul>
+
+    <h2>Architecture</h2>
+    <pre><code>Flutter app (feature folders: auth, home, appointments)
+      Screens and widgets
+        -&gt; BLoC (events in, states out)
+          -&gt; Use cases
+            -&gt; Repository interface (domain)
+              -&gt; Repository impl (data): connectivity check, Either&lt;Failure, T&gt;
+                -&gt; Remote data source -&gt; ApiClient (Dio + JWT header)
+                     |
+                     |  HTTPS / JSON
+                     v
+    Express API (TypeScript)
+      helmet -&gt; rate limit -&gt; CORS -&gt; sanitize -&gt; router
+        -&gt; auth (JWT) -&gt; ensureDoctor -&gt; Joi validation -&gt; handler
+          -&gt; Mongoose models (User, DoctorAvailability, Appointment)
+            -&gt; MongoDB
+      any error -&gt; global error handler -&gt; JSON response</code></pre>
+    <ul>
+      <li>Each app feature has its own <code>data</code>, <code>domain</code> and <code>presentation</code> layers. The domain layer has no Flutter or Dio imports.</li>
+      <li>Models in the data layer convert to domain entities with <code>toDomain()</code>, so API shape changes stay out of the UI.</li>
+      <li>Dependencies are wired in one place with get_it, and BLoCs are provided at the app root.</li>
+      <li>On the server, cross-cutting concerns (auth, roles, validation, rate limits, errors) live in reusable middleware, so each route declares what it needs in one line.</li>
+    </ul>
+
+    <h2>Tech stack</h2>
+    <table>
+      <tbody>
+        <tr><th scope="row">App</th><td>Flutter, Dart</td></tr>
+        <tr><th scope="row">State management</th><td>flutter_bloc, equatable</td></tr>
+        <tr><th scope="row">Architecture</th><td>Clean Architecture, get_it for dependency injection, fpdart (<code>Either</code>)</td></tr>
+        <tr><th scope="row">Networking</th><td>Dio, connectivity_plus</td></tr>
+        <tr><th scope="row">Local storage</th><td>flutter_secure_storage (token), SharedPreferences</td></tr>
+        <tr><th scope="row">UI</th><td>flutter_screenutil, google_fonts, lottie</td></tr>
+        <tr><th scope="row">Backend</th><td>Node.js, Express, TypeScript, MongoDB (Mongoose)</td></tr>
+        <tr><th scope="row">Auth and security</th><td>JWT, bcrypt, Joi, helmet, express-rate-limit, CORS allowlist</td></tr>
+        <tr><th scope="row">Logging</th><td>Winston, Morgan</td></tr>
+        <tr><th scope="row">Testing</th><td>Jest and Supertest for the API's auth, profile and health routes</td></tr>
+        <tr><th scope="row">CI/CD</th><td>GitHub Actions: lint, type check, format check and tests against a MongoDB service for the API, and an obfuscated release APK build for the app</td></tr>
+        <tr><th scope="row">DevOps</th><td>Docker (multi-stage, non-root), Docker Compose</td></tr>
+      </tbody>
+    </table>
+
+    <h2>What I would do next</h2>
+    <ul>
+      <li>Patient booking: generate bookable slots from a doctor's weekly ranges and existing appointments, and add a booking endpoint.</li>
+      <li>Prevent double booking at the database level with a unique index on doctor, date and slot start, so two patients cannot take the same slot even under concurrent requests.</li>
+      <li>Connect the doctor dashboard and appointment list in the app to the stats and appointments endpoints that already exist, and add a screen for editing availability.</li>
+      <li>Wire the directory search bar and infinite scroll to the paginated search API.</li>
+      <li>Refresh tokens: store and rotate them server-side so sessions can be shorter than seven days.</li>
+      <li>Unit tests for BLoCs and repositories in the app (mockito is already set up), and API tests for availability and appointments.</li>
+    </ul>
+  </main>
+
+  <script src="/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en" class="doc-page">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trippify - Vignesh K</title>
+  <meta name="description" content="A group travel app where every trip comes with its own chat room. Flutter, Firebase and Supabase, built solo.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Noto+Sans+JP:wght@400;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#08080a">
+  <link rel="stylesheet" href="/styles.css">
+  <script>
+    try { var t = localStorage.getItem('accent'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-gh" viewBox="0 0 16 16"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.83-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></symbol>
+  </svg>
+
+  <header class="nav">
+    <div class="container nav__inner">
+      <a href="/index.html#about" class="nav__logo">VK</a>
+      <nav class="nav__links">
+        <a href="/index.html#about">About</a>
+        <a href="/index.html#experience">Experience</a>
+        <a href="/projects.html#personal" aria-current="page">Projects</a>
+        <a href="/index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="doc">
+    <p class="meta"><a href="/projects.html#apps">&larr; Personal projects</a></p>
+    <h1>Trippify</h1>
+    <p><strong>A group travel app where every trip comes with its own chat room.</strong> Built with Flutter, Firebase Auth and Cloud Firestore, with trip photos stored in Supabase Storage.</p>
+    <p class="meta">Role: solo developer - Platform: Android and iOS (Flutter)</p>
+    <div class="actions">
+      <a class="btn btn--sm" href="https://github.com/VigneshJagannadhan/trip-management-app" target="_blank" rel="noopener"><svg class="gh" aria-hidden="true"><use href="#i-gh"/></svg>Source</a>
+    </div>
+
+    <h2>What it is</h2>
+    <p>Planning a trip with friends usually means a shared note for the details and a separate group chat for everything else. Trippify keeps both in one place.</p>
+    <p>You create a trip with a cover photo, location and dates, invite friends to it, and the trip gets a group chat automatically. A small social layer (friend requests and user search) decides who you can invite.</p>
+
+    <h2>Features</h2>
+    <ul>
+      <li><strong>Accounts:</strong> email and password sign-up and login with Firebase Auth, a Firestore profile created on sign-up, and a splash screen that routes based on the saved session.</li>
+      <li><strong>Trips:</strong> create a trip with a cover image, location, dates and description, with validation for a missing image or an end date before the start date.</li>
+      <li><strong>Trip list and detail:</strong> search trips by name, location or description, view members on the detail page, and delete trips you created.</li>
+      <li><strong>Group chat:</strong> one chat room per trip with live messages, sender names and relative timestamps (time, "Yesterday", "N days ago").</li>
+      <li><strong>Friends:</strong> search users by email, send, accept and reject friend requests, a pending request counter, and remove friends.</li>
+      <li><strong>Trip invitations:</strong> the trip creator can invite friends from the trip detail screen.</li>
+      <li><strong>Profile:</strong> edit display name and phone number.</li>
+      <li><strong>Settings:</strong> light and dark mode, and English, Spanish, German or Italian, both switchable at runtime and remembered between launches.</li>
+      <li><strong>Subscription screen:</strong> monthly and yearly plan selection (UI only, no payment yet).</li>
+    </ul>
+
+    <h2>Interesting engineering problems</h2>
+
+    <h3>1. A chat room that follows the trip</h3>
+    <p>When a trip is created, <code>createTrip</code> writes the trip document and then a <code>chatrooms</code> document linked by <code>tripId</code>, with the creator as admin and first member. Chat creation sits in its own <code>try</code>, so a chat failure is logged but never blocks the trip itself.</p>
+    <p>When someone joins, <code>addUserToTrip</code> adds them to both the trip and its chat room with <code>FieldValue.arrayUnion</code>, so trip members and chat members stay in sync and a repeated join is harmless. The trade-off is that these are separate writes rather than one batch, which is the first thing I would tighten.</p>
+
+    <h3>2. Live chat on Firestore streams</h3>
+    <p>Messages live in a top-level <code>messages</code> collection, queried by <code>chatroomId</code> and ordered by a server timestamp, so message order does not depend on each phone's clock. The repository exposes this as a <code>Stream&lt;List&lt;ChatMessageModel&gt;&gt;</code> that the chat screen renders with a <code>StreamBuilder</code>. Each send also writes <code>lastMessage</code> and <code>lastMessageTime</code> onto the chat room document.</p>
+    <p>Messages only store a sender id, so the chat screen keeps a small in-memory cache of user profiles. Each sender is fetched once per session instead of once per message bubble.</p>
+
+    <h3>3. Typed errors from Firebase to the UI</h3>
+    <p>I defined an <code>AppException</code> hierarchy (<code>BadRequestException</code>, <code>UnauthorisedException</code>, <code>InvalidInputException</code>, <code>FetchDataException</code>). Repositories translate Firebase error codes such as <code>weak-password</code> and <code>email-already-in-use</code> into these types with a readable message.</p>
+    <p>Inside repository catch blocks, <code>if (e is AppException) rethrow</code> keeps a specific error intact while anything unknown is wrapped in a generic <code>FetchDataException</code>. Viewmodels catch <code>AppException</code> and show its message in a snackbar, so raw Firebase errors never reach the user.</p>
+
+    <h3>4. Language and theme switching without a restart</h3>
+    <p><code>LanguageViewmodel</code> and <code>ThemeViewmodel</code> are provided at the root, and <code>MaterialApp</code> is built inside a <code>Consumer2</code> of both. Changing either one rebuilds the app with the new <code>locale</code> or <code>themeMode</code> straight away, and the choice is saved to SharedPreferences. Strings come from ARB files through <code>flutter gen-l10n</code>, which the CI pipeline also runs.</p>
+
+    <h3>5. Social rules in a database without joins</h3>
+    <p>Friendships are stored as documents with a two-item <code>users</code> array and read with <code>arrayContains</code>. Before sending a request, the repository rejects requests to yourself, duplicate pending requests and existing friendships. Only the receiver can accept a request, and only the trip creator can invite, with checks for existing members and duplicate invitations.</p>
+    <p>Firestore has no "starts with" query, so user search runs a range query on email from the typed text up to the same text plus a high Unicode character, which returns every email with that prefix. Results are limited to 10.</p>
+
+    <h2>Architecture</h2>
+    <pre><code>Views (Consumer / StreamBuilder)
+       -&gt; Viewmodels (ChangeNotifier, extend BaseViewmodel)
+          -&gt; Repositories (abstract interface + Firebase implementation, via GetIt)
+             -&gt; Firebase Auth, Cloud Firestore, Supabase Storage</code></pre>
+    <ul>
+      <li>MVVM with a repository layer. Each repository is an abstract class with one implementation, so the UI never talks to Firebase directly.</li>
+      <li>GetIt registers the repositories, and Provider creates the viewmodels at the root with those repositories injected.</li>
+      <li>Named routes in one <code>AppRouter</code>, which checks route arguments and shows an error screen instead of crashing when they are missing.</li>
+      <li>Supabase keys are loaded from a <code>.env</code> file with flutter_dotenv rather than hardcoded.</li>
+      <li>GitHub Actions builds a release APK on every push and pull request to <code>master</code>.</li>
+    </ul>
+
+    <h2>Tech stack</h2>
+    <table>
+      <tbody>
+        <tr><th scope="row">App</th><td>Flutter, Dart</td></tr>
+        <tr><th scope="row">State management</th><td>Provider (<code>ChangeNotifier</code>)</td></tr>
+        <tr><th scope="row">Dependency injection</th><td>GetIt</td></tr>
+        <tr><th scope="row">Auth and data</th><td>Firebase Auth, Cloud Firestore (including real-time snapshots for chat)</td></tr>
+        <tr><th scope="row">File storage</th><td>Supabase Storage for trip images, image_picker</td></tr>
+        <tr><th scope="row">Localization</th><td>flutter_localizations, intl, ARB files (English, Spanish, German, Italian)</td></tr>
+        <tr><th scope="row">UI</th><td>flutter_screenutil, google_fonts, flutter_svg, lottie</td></tr>
+        <tr><th scope="row">Local storage</th><td>SharedPreferences (theme and language)</td></tr>
+        <tr><th scope="row">CI</th><td>GitHub Actions (l10n generation, analyze, release APK build)</td></tr>
+      </tbody>
+    </table>
+
+    <h2>What I would do next</h2>
+    <ul>
+      <li>An invitations inbox. The logic to accept an invitation and join the trip and its chat already exists in the repository, but there is no screen for it yet.</li>
+      <li>Show only trips you are a member of, and add Firestore security rules so creator and member checks are enforced on the server, not only in the app.</li>
+      <li>Use batched writes or transactions for multi-document changes (trip plus chat room, accepting a friend request), and clean up the chat when a trip is deleted.</li>
+      <li>An edit trip screen (the repository and viewmodel methods are in place).</li>
+      <li>Translate the remaining screens; Home, Create Trip and Settings are localized so far.</li>
+      <li>Automated tests. Injecting the Firebase instances into the repositories would make them easy to test with fakes.</li>
+      <li>Push notifications for messages and invitations, then itinerary planning, expense splitting and map integration.</li>
+    </ul>
+  </main>
+
+  <script src="/script.js"></script>
+</body>
+</html>

@@ -115,7 +115,7 @@
         </div>
       </div>
 
-      <!-- PERSONAL: grouped by type. Each card's .pcard__media is a placeholder;
+      <!-- PERSONAL: grouped by type. Each card's .pcard__media is a placeholder link to its detail page;
            to add a screenshot, replace the <svg> and <span> inside it with
            <img src="assets/images/<name>.webp" alt="..."> (16:9 crops best). -->
       <section id="personal" class="panel personal" data-panel="personal" aria-label="Personal projects" hidden>
@@ -138,40 +138,42 @@
             <h2 id="apps-title" class="section__label">Flutter apps</h2>
             <div class="grid">
               <article class="pcard">
-                <div class="pcard__media ph" aria-hidden="true"><svg><use href="#i-app"/></svg><span>Huddle</span></div>
+                <a class="pcard__media ph" href="huddle/" tabindex="-1" aria-hidden="true"><svg><use href="#i-app"/></svg><span>Huddle</span></a>
                 <div class="pcard__body">
                   <h3>Huddle</h3>
-                  <p class="meta">Android - Solo developer (design, app, backend, release)</p>
-                  <p>Tasks, shared expenses and a private journal, built around groups. An offline-first app with a write queue that coalesces edits and syncs when you reconnect, backed by a Node.js API I also built.</p>
-                  <ul class="tags"><li>Flutter</li><li>Provider</li><li>Hive</li><li>Dio</li><li>Node.js</li><li>MongoDB</li><li>GitHub Actions</li></ul>
+                  <p class="meta">Android - Solo developer</p>
+                  <p>Tasks, shared expenses and a journal for groups, offline-first.</p>
+                  <ul class="tags"><li>Flutter</li><li>Provider</li><li>Hive</li><li>Node.js</li></ul>
                   <div class="actions">
-                    <a class="btn btn--sm btn--primary" href="huddle/">Case study</a>
+                    <a class="btn btn--sm btn--primary" href="huddle/">Details</a>
                     <a class="btn btn--sm" href="https://github.com/VigneshJagannadhan/manage_app_flutter" target="_blank" rel="noopener" aria-label="Huddle app source on GitHub"><svg class="gh" aria-hidden="true"><use href="#i-gh"/></svg>App</a>
                     <a class="btn btn--sm" href="https://github.com/VigneshJagannadhan/manage_app_api" target="_blank" rel="noopener" aria-label="Huddle API source on GitHub"><svg class="gh" aria-hidden="true"><use href="#i-gh"/></svg>API</a>
                   </div>
                 </div>
               </article>
               <article class="pcard">
-                <div class="pcard__media ph" aria-hidden="true"><svg><use href="#i-app"/></svg><span>Trippify</span></div>
+                <a class="pcard__media ph" href="trippify/" tabindex="-1" aria-hidden="true"><svg><use href="#i-app"/></svg><span>Trippify</span></a>
                 <div class="pcard__body">
                   <h3>Trippify</h3>
                   <p class="meta">Android and iOS - Solo developer</p>
-                  <p>Plan trips with friends. Each trip gets an auto-created real-time group chat, with a friend system, trip invites, light and dark themes and runtime switching between four languages.</p>
-                  <ul class="tags"><li>Flutter</li><li>Provider</li><li>GetIt</li><li>Firebase</li><li>Supabase</li><li>i18n</li></ul>
+                  <p>Plan trips with friends, with a real-time group chat per trip.</p>
+                  <ul class="tags"><li>Flutter</li><li>Provider</li><li>Firebase</li><li>Supabase</li></ul>
                   <div class="actions">
-                    <a class="btn btn--sm btn--primary" href="https://github.com/VigneshJagannadhan/trip-management-app" target="_blank" rel="noopener"><svg class="gh" aria-hidden="true"><use href="#i-gh"/></svg>Source</a>
+                    <a class="btn btn--sm btn--primary" href="trippify/">Details</a>
+                    <a class="btn btn--sm" href="https://github.com/VigneshJagannadhan/trip-management-app" target="_blank" rel="noopener"><svg class="gh" aria-hidden="true"><use href="#i-gh"/></svg>Source</a>
                   </div>
                 </div>
               </article>
               <article class="pcard">
-                <div class="pcard__media ph" aria-hidden="true"><svg><use href="#i-app"/></svg><span>MediBook</span></div>
+                <a class="pcard__media ph" href="medibook/" tabindex="-1" aria-hidden="true"><svg><use href="#i-app"/></svg><span>MediBook</span></a>
                 <div class="pcard__body">
                   <h3>MediBook</h3>
-                  <p class="meta">Android and iOS - Solo developer (app and backend)</p>
-                  <p>Doctor appointment booking with separate patient and doctor roles. Doctors publish weekly availability and patients book slots against it. Clean Architecture and BLoC, on a TypeScript and Express API I also built.</p>
-                  <ul class="tags"><li>Flutter</li><li>BLoC</li><li>Clean Architecture</li><li>Dio</li><li>Node.js</li><li>MongoDB</li></ul>
+                  <p class="meta">Android and iOS - App and backend - In progress</p>
+                  <p>A doctor directory and weekly schedules. Booking is next.</p>
+                  <ul class="tags"><li>Flutter</li><li>BLoC</li><li>Clean Architecture</li><li>Node.js</li></ul>
                   <div class="actions">
-                    <a class="btn btn--sm btn--primary" href="https://github.com/VigneshJagannadhan/slot_booking_app" target="_blank" rel="noopener"><svg class="gh" aria-hidden="true"><use href="#i-gh"/></svg>Source</a>
+                    <a class="btn btn--sm btn--primary" href="medibook/">Details</a>
+                    <a class="btn btn--sm" href="https://github.com/VigneshJagannadhan/slot_booking_app" target="_blank" rel="noopener"><svg class="gh" aria-hidden="true"><use href="#i-gh"/></svg>Source</a>
                   </div>
                 </div>
               </article>
@@ -183,14 +185,16 @@
             <h2 id="packages-title" class="section__label">Packages and plugins</h2>
             <div class="grid">
               <article class="pcard">
-                <div class="pcard__media ph" aria-hidden="true"><svg><use href="#i-pkg"/></svg><span>live_location</span></div>
+                <a class="pcard__media ph" href="live-location/" tabindex="-1" aria-hidden="true"><svg><use href="#i-pkg"/></svg><span>flutter_live_location</span></a>
                 <div class="pcard__body">
-                  <h3>live_location</h3>
+                  <h3>flutter_live_location</h3>
                   <p class="meta">Flutter plugin - Android and iOS</p>
-                  <p>Real-time location tracking with separate foreground and background streams, configurable update intervals and distance filters. Native Kotlin and Swift implementations, including an Android foreground service and iOS background location mode.</p>
-                  <ul class="tags"><li>Flutter</li><li>Dart</li><li>Kotlin</li><li>Swift</li><li>Platform channels</li></ul>
+                  <p>Foreground and background location streams for Flutter, on pub.dev.</p>
+                  <ul class="tags"><li>Flutter</li><li>Kotlin</li><li>Swift</li><li>Platform channels</li></ul>
                   <div class="actions">
-                    <a class="btn btn--sm btn--primary" href="https://github.com/VigneshJagannadhan/flutter_live_location" target="_blank" rel="noopener"><svg class="gh" aria-hidden="true"><use href="#i-gh"/></svg>Source</a>
+                    <a class="btn btn--sm btn--primary" href="live-location/">Details</a>
+                    <a class="btn btn--sm" href="https://github.com/VigneshJagannadhan/flutter_live_location" target="_blank" rel="noopener"><svg class="gh" aria-hidden="true"><use href="#i-gh"/></svg>Source</a>
+                    <a class="btn btn--sm" href="https://pub.dev/packages/flutter_live_location" target="_blank" rel="noopener">pub.dev</a>
                   </div>
                 </div>
               </article>
@@ -202,25 +206,27 @@
             <h2 id="ai-title" class="section__label">AI tools and automation</h2>
             <div class="grid">
               <article class="pcard">
-                <div class="pcard__media ph" aria-hidden="true"><svg><use href="#i-ai"/></svg><span>dev-workflow-skills</span></div>
+                <a class="pcard__media ph" href="dev-workflow-skills/" tabindex="-1" aria-hidden="true"><svg><use href="#i-ai"/></svg><span>dev-workflow-skills</span></a>
                 <div class="pcard__body">
                   <h3>dev-workflow-skills</h3>
                   <p class="meta">Agent Skills - Claude Code plugin</p>
-                  <p>Agent-neutral skills that take a bug from report to pull request: root-cause investigation, code review with a security pass, secret-scanned Conventional Commits and PR creation. The safety checks run as scripts, so they do not depend on the agent behaving well.</p>
-                  <ul class="tags"><li>Python</li><li>Agent Skills</li><li>Git</li><li>GitHub Actions</li></ul>
+                  <p>AI agent skills that take a bug from report to pull request, with script-enforced safety checks.</p>
+                  <ul class="tags"><li>Python</li><li>Agent Skills</li><li>Claude Code</li><li>GitHub Actions</li></ul>
                   <div class="actions">
-                    <a class="btn btn--sm btn--primary" href="https://github.com/VigneshJagannadhan/dev-workflow-skills" target="_blank" rel="noopener"><svg class="gh" aria-hidden="true"><use href="#i-gh"/></svg>Source</a>
+                    <a class="btn btn--sm btn--primary" href="dev-workflow-skills/">Details</a>
+                    <a class="btn btn--sm" href="https://github.com/VigneshJagannadhan/dev-workflow-skills" target="_blank" rel="noopener"><svg class="gh" aria-hidden="true"><use href="#i-gh"/></svg>Source</a>
                   </div>
                 </div>
               </article>
               <article class="pcard">
-                <div class="pcard__media ph" aria-hidden="true"><svg><use href="#i-ai"/></svg><span>Shorts dashboard</span></div>
+                <a class="pcard__media ph" href="shorts-dashboard/" tabindex="-1" aria-hidden="true"><svg><use href="#i-ai"/></svg><span>Shorts dashboard</span></a>
                 <div class="pcard__body">
                   <h3>AI Shorts dashboard</h3>
                   <p class="meta">Self-hosted web app - Solo developer</p>
-                  <p>A control panel for my AI short-video pipeline running on a home Linux GPU machine. Queue and follow generation runs, and keep a library of storyboards that are validated before rendering.</p>
-                  <ul class="tags"><li>FastAPI</li><li>SQLAlchemy</li><li>React</li><li>Vite</li><li>Tailwind</li><li>Linux</li></ul>
+                  <p>A self-hosted control panel for my AI short-video pipeline.</p>
+                  <ul class="tags"><li>FastAPI</li><li>React</li><li>SQLAlchemy</li><li>Linux</li></ul>
                   <div class="actions">
+                    <a class="btn btn--sm btn--primary" href="shorts-dashboard/">Details</a>
                     <span class="private">Private repository</span>
                   </div>
                 </div>
