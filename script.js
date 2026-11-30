@@ -40,5 +40,13 @@ function showTab(name) {
 
 if (tabs.length) {
   tabs.forEach((t) => t.addEventListener('click', () => showTab(t.dataset.tab)));
-  if (location.hash === '#personal') showTab('personal');
+  // #personal, or a link to a group inside it (e.g. #packages), opens the Personal tab
+  const target = location.hash && document.getElementById(location.hash.slice(1));
+  if (target && target.closest('[data-panel="personal"]')) {
+    showTab('personal');
+    if (target.id !== 'personal') {
+      history.replaceState(null, '', location.pathname + '#' + target.id);
+      target.scrollIntoView();
+    }
+  }
 }
