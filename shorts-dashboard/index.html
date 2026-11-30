@@ -10,14 +10,17 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Noto+Sans+JP:wght@400;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
   <meta name="theme-color" content="#08080a">
   <link rel="stylesheet" href="/styles.css">
-  <script>
-    try { var t = localStorage.getItem('accent'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
-  </script>
+  <script>document.documentElement.classList.add('js');</script>
 </head>
-<body>
+<!-- --accent gives this project its own colour; the rest of the palette is derived from it in styles.css -->
+<body class="case-body" style="--accent: #fb7185">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-app" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></symbol>
+    <symbol id="i-pkg" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5V8z"/><path d="m3 8 9 5 9-5M12 13v8"/></symbol>
     <symbol id="i-gh" viewBox="0 0 16 16"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.83-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></symbol>
+    <symbol id="i-ai" viewBox="0 0 24 24"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="m19 15 .7 1.8 1.8.7-1.8.7L19 20l-.7-1.8-1.8-.7 1.8-.7z"/></symbol>
   </svg>
+  <div class="progress" aria-hidden="true"><span></span></div>
 
   <header class="nav">
     <div class="container nav__inner">
@@ -31,93 +34,156 @@
     </div>
   </header>
 
-  <main class="doc">
-    <p class="meta"><a href="/projects.html#ai">&larr; Personal projects</a></p>
-    <h1>AI Shorts dashboard</h1>
-    <p><strong>A self-hosted control panel that turns my AI short-video scripts into a job queue I can drive from my phone.</strong> I write a storyboard, push it to the dashboard, and the home machine renders it while I watch the logs live.</p>
-    <p class="meta">Role: solo developer - Platform: self-hosted web app (FastAPI and React)</p>
-    <div class="actions">
-      <span class="private">Private repository</span>
+  <main class="case">
+    <section class="case-hero">
+      <div class="container case-hero__inner">
+        <div class="case-hero__text">
+          <a class="case-back" href="/projects.html#ai">&larr; Personal projects</a>
+          <p class="eyebrow">AI tool</p>
+          <h1>AI Shorts dashboard</h1>
+          <p class="case-hero__lead"><strong>A self-hosted control panel that turns my AI short-video scripts into a job queue I can drive from my phone.</strong> I write a storyboard, push it to the dashboard, and the home machine renders it while I watch the logs live.</p>
+          <ul class="facts">
+            <li><span>Role</span>Solo developer</li>
+            <li><span>Platform</span>self-hosted web app (FastAPI and React)</li>
+          </ul>
+          <ul class="tags"><li>FastAPI</li><li>React</li><li>SQLAlchemy</li><li>Linux</li></ul>
+          <div class="actions">
+            <span class="private">Private repository</span>
+          </div>
+        </div>
+        <div class="case-hero__visual">
+          <div class="case-hero__icon" aria-hidden="true"><svg><use href="#i-ai"/></svg></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container case-layout">
+      <nav class="toc" aria-label="On this page">
+        <p>On this page</p>
+        <ol>
+          <li><a href="#what-it-is">What it is</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#interesting-engineering-problems">Interesting engineering problems</a></li>
+          <li><a href="#architecture">Architecture</a></li>
+          <li><a href="#tech-stack">Tech stack</a></li>
+          <li><a href="#what-i-would-do-next">What I would do next</a></li>
+        </ol>
+      </nav>
+      <div class="case-content">
+        <section id="what-it-is" class="case__section" data-reveal>
+          <h2>What it is</h2>
+          <p>I generate YouTube Shorts with a Python pipeline (text to speech, generated images, ffmpeg) that runs on a home Linux machine with a consumer GPU. Before this project, every video meant opening an SSH session, running the script by hand, watching the terminal for 5 to 10 minutes and copying the file off the machine. Two runs with the same title on the same day silently overwrote each other, and closing the terminal could leave an orphaned ffmpeg process behind.</p>
+          <p>Now the scripts sit behind a small web app. I paste or push a storyboard JSON, it is validated, queued and rendered by a separate worker, and the finished video appears in a library I can play, download and mark as uploaded. It is private, password protected and only reachable over a private VPN.</p>
+        </section>
+        <section id="features" class="case__section" data-reveal>
+          <h2>Features</h2>
+          <ul class="features">
+            <li class="feature"><h3>Job queue</h3><p>Submit, cancel and retry generations, with queue position, status, exit code and a readable failure reason.</p></li>
+            <li class="feature"><h3>Live logs</h3><p>Stdout and stderr from the generator shown as it runs, with dashboard events inline and a full log download.</p></li>
+            <li class="feature"><h3>Storyboard library</h3><p>Storyboards grouped by series and part, with a state for each (ready, queued, generating, generated, failed, uploaded) and one-tap generate from the phone.</p></li>
+            <li class="feature"><h3>Validation before rendering</h3><p>A JSON editor with inline lint, plus server-side checks that reject a storyboard the generator would fail on before it takes a slot in the queue.</p></li>
+            <li class="feature"><h3>Video library</h3><p>In-browser playback with seeking, thumbnails, cover image and the generated publishing metadata.</p></li>
+            <li class="feature"><h3>Voice picker</h3><p>Audio previews of the text-to-speech voices, writing the chosen voice back into the storyboard.</p></li>
+            <li class="feature"><h3>System panel</h3><p>CPU, memory, disk and GPU usage, and whether the worker is online.</p></li>
+            <li class="feature"><h3>Settings</h3><p>The generation command, timeout and output rules are editable in the UI, with a preview of the exact command that will run.</p></li>
+          </ul>
+        </section>
+        <section id="interesting-engineering-problems" class="case__section" data-reveal>
+          <h2>Interesting engineering problems</h2>
+          <button type="button" class="btn btn--sm problems__toggle" data-toggle-all>Expand all</button>
+          <div class="problems">
+            <details class="problem" open>
+              <summary><span class="problem__num">01</span><span class="problem__title">Cancelling a render without leaving orphans</span></summary>
+              <div class="problem__body">
+                <p>The generator spawns ffmpeg as a child, so killing only the Python process would leave ffmpeg burning CPU. Each job starts in its own session, which makes it the leader of a new process group. Cancel, timeout and shutdown all go through one routine: SIGTERM to the whole group, wait for a configurable grace period, then SIGKILL whatever is left. After the main process exits I also check the group once more so no child outlives the job.</p>
+                <p>Tests use a mock generator that spawns a child, or ignores SIGTERM, to prove both the group kill and the SIGKILL escalation.</p>
+              </div>
+            </details>
+            <details class="problem">
+              <summary><span class="problem__num">02</span><span class="problem__title">One render at a time, enforced by the database</span></summary>
+              <div class="problem__body">
+                <p>The queue is just rows in a table. The worker claims work with a single atomic UPDATE that picks the oldest queued job and only succeeds if no other job is running, so there is never a window where two renders compete for the GPU. A non-blocking file lock stops a second worker from starting at all. Cancelling a queued job uses the same conditional UPDATE, so a cancel that races the worker's claim falls through cleanly to "cancel the running job" instead.</p>
+              </div>
+            </details>
+            <details class="problem">
+              <summary><span class="problem__num">03</span><span class="problem__title">Surviving restarts and deploys</span></summary>
+              <div class="problem__body">
+                <p>The web API and the worker are separate systemd units, so deploying or restarting the API never touches a running render. The worker writes a heartbeat file the API reads to show online or offline. On startup the worker finds any job still marked running, stops a leftover process group only if its command line references that job (a guard against PID reuse), and marks it interrupted. It never re-runs anything automatically. The deploy script defers the worker restart if a job is in progress.</p>
+              </div>
+            </details>
+            <details class="problem">
+              <summary><span class="problem__num">04</span><span class="problem__title">Logs that can be polled and resumed</span></summary>
+              <div class="problem__body">
+                <p>Two reader threads pump stdout and stderr, split on both newlines and carriage returns (so progress bars become lines), strip ANSI codes and redact secret environment values. Everything is appended to one JSON-lines file. The browser asks for new lines by byte offset and only receives complete records, so it can refresh, lose the connection or open the job later from another device without missing or duplicating output.</p>
+              </div>
+            </details>
+            <details class="problem">
+              <summary><span class="problem__num">05</span><span class="problem__title">Safe, verifiable output</span></summary>
+              <div class="problem__body">
+                <p>Each job renders into its own output folder. A job is only marked completed if the exit code is 0, exactly one video matches the configured pattern, and ffprobe confirms a playable stream. The result is then moved into the videos folder under a unique name, which fixed the old overwrite bug. The generation command is split into arguments and run without a shell, and placeholders are filled only with paths the dashboard creates, so storyboard content can never be injected into the command.</p>
+              </div>
+            </details>
+          </div>
+        </section>
+        <section id="architecture" class="case__section" data-reveal>
+          <h2>Architecture</h2>
+          <div class="term"><div class="term__bar" aria-hidden="true"><span></span><span></span><span></span><em>architecture</em></div><pre><code>Laptop / phone browser
+   |  HTTPS over private VPN, polling
+   v
+FastAPI app (systemd unit) -&gt; serves the React build
+   |  auth, jobs, logs, videos, storyboards, settings
+   v
+SQLite (WAL) &lt;- atomic claim, one job at a time
+   ^
+   |
+Worker (separate systemd unit)
+   |  own process group per job, SIGTERM then SIGKILL
+   v
+Generator script -&gt; per-job output folder -&gt; videos library
+
+Laptop: check_storyboard.py -&gt; push_storyboards.py -&gt; Storyboards API</code></pre></div>
+          <ul>
+            <li>The API and worker share only the database and the filesystem; there is no message broker to run.</li>
+            <li>Storyboards are written and checked on my laptop, then pushed by slug. Re-pushing an unchanged file is a no-op, changing one that is rendering is refused, and replacing one already generated needs an explicit force flag.</li>
+            <li>Auth uses Argon2id password hashes, opaque session tokens stored only as SHA-256 hashes, HttpOnly SameSite=Strict cookies, a login rate limiter and a dummy hash check so unknown usernames cannot be detected by timing.</li>
+            <li>Releases are versioned folders behind a symlink. Each deploy backs up the database, runs Alembic migrations and switches the symlink atomically, with a one-command rollback and a daily backup timer.</li>
+          </ul>
+        </section>
+        <section id="tech-stack" class="case__section" data-reveal>
+          <h2>Tech stack</h2>
+          <dl class="stack">
+            <div class="stack__item"><dt>Backend</dt><dd>Python, FastAPI, Pydantic, Uvicorn</dd></div>
+            <div class="stack__item"><dt>Data</dt><dd>SQLite in WAL mode, SQLAlchemy 2, Alembic migrations</dd></div>
+            <div class="stack__item"><dt>Jobs</dt><dd>subprocess with process groups, psutil, ffmpeg and ffprobe</dd></div>
+            <div class="stack__item"><dt>Security</dt><dd>argon2-cffi, hashed session tokens, CSRF header check, strict CSP</dd></div>
+            <div class="stack__item"><dt>Frontend</dt><dd>React 18, TypeScript, Vite, Tailwind CSS, TanStack Query, React Router, CodeMirror</dd></div>
+            <div class="stack__item"><dt>Ops</dt><dd>systemd user units and timer, Bash deploy and control scripts, private VPN</dd></div>
+            <div class="stack__item"><dt>Testing</dt><dd>pytest with a mock generator covering queueing, cancel, timeout, recovery and storyboards</dd></div>
+          </dl>
+        </section>
+        <section id="what-i-would-do-next" class="case__section" data-reveal>
+          <h2>What I would do next</h2>
+          <ul class="next">
+            <li>Stream logs and status with server-sent events instead of polling.</li>
+            <li>Share one storyboard schema between the laptop checker, the server validator and the generator, instead of keeping three rule sets in sync by hand.</li>
+            <li>Upload finished videos to YouTube from the dashboard instead of marking them uploaded manually.</li>
+            <li>Make rollback safe across migrations without restoring a backup by hand.</li>
+            <li>Run the test suite in CI on every push.</li>
+          </ul>
+        </section>
+      </div>
     </div>
 
-    <h2>What it is</h2>
-    <p>I generate YouTube Shorts with a Python pipeline (text to speech, generated images, ffmpeg) that runs on a home Linux machine with a consumer GPU. Before this project, every video meant opening an SSH session, running the script by hand, watching the terminal for 5 to 10 minutes and copying the file off the machine. Two runs with the same title on the same day silently overwrote each other, and closing the terminal could leave an orphaned ffmpeg process behind.</p>
-    <p>Now the scripts sit behind a small web app. I paste or push a storyboard JSON, it is validated, queued and rendered by a separate worker, and the finished video appears in a library I can play, download and mark as uploaded. It is private, password protected and only reachable over a private VPN.</p>
-
-    <h2>Features</h2>
-    <ul>
-      <li><strong>Job queue:</strong> submit, cancel and retry generations, with queue position, status, exit code and a readable failure reason.</li>
-      <li><strong>Live logs:</strong> stdout and stderr from the generator shown as it runs, with dashboard events inline and a full log download.</li>
-      <li><strong>Storyboard library:</strong> storyboards grouped by series and part, with a state for each (ready, queued, generating, generated, failed, uploaded) and one-tap generate from the phone.</li>
-      <li><strong>Validation before rendering:</strong> a JSON editor with inline lint, plus server-side checks that reject a storyboard the generator would fail on before it takes a slot in the queue.</li>
-      <li><strong>Video library:</strong> in-browser playback with seeking, thumbnails, cover image and the generated publishing metadata.</li>
-      <li><strong>Voice picker:</strong> audio previews of the text-to-speech voices, writing the chosen voice back into the storyboard.</li>
-      <li><strong>System panel:</strong> CPU, memory, disk and GPU usage, and whether the worker is online.</li>
-      <li><strong>Settings:</strong> the generation command, timeout and output rules are editable in the UI, with a preview of the exact command that will run.</li>
-    </ul>
-
-    <h2>Interesting engineering problems</h2>
-    <h3>1. Cancelling a render without leaving orphans</h3>
-    <p>The generator spawns ffmpeg as a child, so killing only the Python process would leave ffmpeg burning CPU. Each job starts in its own session, which makes it the leader of a new process group. Cancel, timeout and shutdown all go through one routine: SIGTERM to the whole group, wait for a configurable grace period, then SIGKILL whatever is left. After the main process exits I also check the group once more so no child outlives the job.</p>
-    <p>Tests use a mock generator that spawns a child, or ignores SIGTERM, to prove both the group kill and the SIGKILL escalation.</p>
-
-    <h3>2. One render at a time, enforced by the database</h3>
-    <p>The queue is just rows in a table. The worker claims work with a single atomic UPDATE that picks the oldest queued job and only succeeds if no other job is running, so there is never a window where two renders compete for the GPU. A non-blocking file lock stops a second worker from starting at all. Cancelling a queued job uses the same conditional UPDATE, so a cancel that races the worker's claim falls through cleanly to "cancel the running job" instead.</p>
-
-    <h3>3. Surviving restarts and deploys</h3>
-    <p>The web API and the worker are separate systemd units, so deploying or restarting the API never touches a running render. The worker writes a heartbeat file the API reads to show online or offline. On startup the worker finds any job still marked running, stops a leftover process group only if its command line references that job (a guard against PID reuse), and marks it interrupted. It never re-runs anything automatically. The deploy script defers the worker restart if a job is in progress.</p>
-
-    <h3>4. Logs that can be polled and resumed</h3>
-    <p>Two reader threads pump stdout and stderr, split on both newlines and carriage returns (so progress bars become lines), strip ANSI codes and redact secret environment values. Everything is appended to one JSON-lines file. The browser asks for new lines by byte offset and only receives complete records, so it can refresh, lose the connection or open the job later from another device without missing or duplicating output.</p>
-
-    <h3>5. Safe, verifiable output</h3>
-    <p>Each job renders into its own output folder. A job is only marked completed if the exit code is 0, exactly one video matches the configured pattern, and ffprobe confirms a playable stream. The result is then moved into the videos folder under a unique name, which fixed the old overwrite bug. The generation command is split into arguments and run without a shell, and placeholders are filled only with paths the dashboard creates, so storyboard content can never be injected into the command.</p>
-
-    <h2>Architecture</h2>
-    <pre><code>Laptop / phone browser
-       |  HTTPS over private VPN, polling
-       v
-    FastAPI app (systemd unit) -&gt; serves the React build
-       |  auth, jobs, logs, videos, storyboards, settings
-       v
-    SQLite (WAL) &lt;- atomic claim, one job at a time
-       ^
-       |
-    Worker (separate systemd unit)
-       |  own process group per job, SIGTERM then SIGKILL
-       v
-    Generator script -&gt; per-job output folder -&gt; videos library
-
-    Laptop: check_storyboard.py -&gt; push_storyboards.py -&gt; Storyboards API</code></pre>
-    <ul>
-      <li>The API and worker share only the database and the filesystem; there is no message broker to run.</li>
-      <li>Storyboards are written and checked on my laptop, then pushed by slug. Re-pushing an unchanged file is a no-op, changing one that is rendering is refused, and replacing one already generated needs an explicit force flag.</li>
-      <li>Auth uses Argon2id password hashes, opaque session tokens stored only as SHA-256 hashes, HttpOnly SameSite=Strict cookies, a login rate limiter and a dummy hash check so unknown usernames cannot be detected by timing.</li>
-      <li>Releases are versioned folders behind a symlink. Each deploy backs up the database, runs Alembic migrations and switches the symlink atomically, with a one-command rollback and a daily backup timer.</li>
-    </ul>
-
-    <h2>Tech stack</h2>
-    <table>
-      <tbody>
-        <tr><th scope="row">Backend</th><td>Python, FastAPI, Pydantic, Uvicorn</td></tr>
-        <tr><th scope="row">Data</th><td>SQLite in WAL mode, SQLAlchemy 2, Alembic migrations</td></tr>
-        <tr><th scope="row">Jobs</th><td>subprocess with process groups, psutil, ffmpeg and ffprobe</td></tr>
-        <tr><th scope="row">Security</th><td>argon2-cffi, hashed session tokens, CSRF header check, strict CSP</td></tr>
-        <tr><th scope="row">Frontend</th><td>React 18, TypeScript, Vite, Tailwind CSS, TanStack Query, React Router, CodeMirror</td></tr>
-        <tr><th scope="row">Ops</th><td>systemd user units and timer, Bash deploy and control scripts, private VPN</td></tr>
-        <tr><th scope="row">Testing</th><td>pytest with a mock generator covering queueing, cancel, timeout, recovery and storyboards</td></tr>
-      </tbody>
-    </table>
-
-    <h2>What I would do next</h2>
-    <ul>
-      <li>Stream logs and status with server-sent events instead of polling.</li>
-      <li>Share one storyboard schema between the laptop checker, the server validator and the generator, instead of keeping three rule sets in sync by hand.</li>
-      <li>Upload finished videos to YouTube from the dashboard instead of marking them uploaded manually.</li>
-      <li>Make rollback safe across migrations without restoring a backup by hand.</li>
-      <li>Run the test suite in CI on every push.</li>
-    </ul>
+    <nav class="container pager" aria-label="More projects">
+      <a class="pager__link" href="/dev-workflow-skills/"><span>&larr; Previous</span>dev-workflow-skills</a>
+      <a class="pager__link pager__link--next" href="/huddle/"><span>Next &rarr;</span>Huddle</a>
+    </nav>
   </main>
+
+  <dialog class="lightbox" aria-label="Screenshot">
+    <button type="button" class="lightbox__close" aria-label="Close">&times;</button>
+    <img alt="">
+  </dialog>
 
   <script src="/script.js"></script>
 </body>

@@ -10,14 +10,17 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Noto+Sans+JP:wght@400;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
   <meta name="theme-color" content="#08080a">
   <link rel="stylesheet" href="/styles.css">
-  <script>
-    try { var t = localStorage.getItem('accent'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
-  </script>
+  <script>document.documentElement.classList.add('js');</script>
 </head>
-<body>
+<!-- --accent gives this project its own colour; the rest of the palette is derived from it in styles.css -->
+<body class="case-body" style="--accent: #22d3ee">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-app" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></symbol>
+    <symbol id="i-pkg" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5V8z"/><path d="m3 8 9 5 9-5M12 13v8"/></symbol>
     <symbol id="i-gh" viewBox="0 0 16 16"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.83-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></symbol>
+    <symbol id="i-ai" viewBox="0 0 24 24"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="m19 15 .7 1.8 1.8.7-1.8.7L19 20l-.7-1.8-1.8-.7 1.8-.7z"/></symbol>
   </svg>
+  <div class="progress" aria-hidden="true"><span></span></div>
 
   <header class="nav">
     <div class="container nav__inner">
@@ -31,113 +34,177 @@
     </div>
   </header>
 
-  <main class="doc">
-    <p class="meta"><a href="/projects.html#packages">&larr; Personal projects</a></p>
-    <h1>flutter_live_location</h1>
-    <p><strong>A Flutter plugin that streams live GPS updates on Android and iOS, in the foreground and in the background.</strong> Published on pub.dev, with a small API that replaces most of the setup location tracking usually needs.</p>
-    <p class="meta">Role: author and maintainer - Platform: Flutter plugin for Android and iOS</p>
-    <div class="actions">
-      <a class="btn btn--sm" href="https://github.com/VigneshJagannadhan/flutter_live_location" target="_blank" rel="noopener"><svg class="gh" aria-hidden="true"><use href="#i-gh"/></svg>Source</a>
-      <a class="btn btn--sm" href="https://pub.dev/packages/flutter_live_location" target="_blank" rel="noopener">pub.dev</a>
+  <main class="case">
+    <section class="case-hero">
+      <div class="container case-hero__inner">
+        <div class="case-hero__text">
+          <a class="case-back" href="/projects.html#packages">&larr; Personal projects</a>
+          <p class="eyebrow">Flutter plugin</p>
+          <h1>flutter_<wbr>live_<wbr>location</h1>
+          <p class="case-hero__lead"><strong>A Flutter plugin that streams live GPS updates on Android and iOS, in the foreground and in the background.</strong> Published on pub.dev, with a small API that replaces most of the setup location tracking usually needs.</p>
+          <ul class="facts">
+            <li><span>Role</span>Author and maintainer</li>
+            <li><span>Platform</span>Flutter plugin for Android and iOS</li>
+          </ul>
+          <ul class="tags"><li>Flutter</li><li>Kotlin</li><li>Swift</li><li>Platform channels</li></ul>
+          <div class="actions">
+            <a class="btn btn--sm btn--primary" href="https://github.com/VigneshJagannadhan/flutter_live_location" target="_blank" rel="noopener"><svg class="gh" aria-hidden="true"><use href="#i-gh"/></svg>Source</a>
+            <a class="btn btn--sm" href="https://pub.dev/packages/flutter_live_location" target="_blank" rel="noopener">pub.dev</a>
+          </div>
+        </div>
+        <div class="case-hero__visual">
+          <div class="case-hero__icon" aria-hidden="true"><svg><use href="#i-pkg"/></svg></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container case-layout">
+      <nav class="toc" aria-label="On this page">
+        <p>On this page</p>
+        <ol>
+          <li><a href="#what-it-is">What it is</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#usage">Usage</a></li>
+          <li><a href="#interesting-engineering-problems">Interesting engineering problems</a></li>
+          <li><a href="#architecture">Architecture</a></li>
+          <li><a href="#tech-stack">Tech stack</a></li>
+          <li><a href="#what-i-would-do-next">What I would do next</a></li>
+        </ol>
+      </nav>
+      <div class="case-content">
+        <section id="what-it-is" class="case__section" data-reveal>
+          <h2>What it is</h2>
+          <p>Continuous location tracking is one of the places where Flutter has to hand over to the platform. Android needs a foreground service and a notification to keep receiving fixes in the background, iOS needs the right <code>CLLocationManager</code> flags and a background mode, and both have their own permission models. I wanted all of that behind a small Dart API: initialize once with a config, listen to streams, start and stop.</p>
+          <p>The result is a plugin, published on pub.dev as <code>flutter_live_location</code>, with a Dart API on top of a platform interface, a method channel implementation, and native code written in Kotlin and Swift.</p>
+        </section>
+        <section id="features" class="case__section" data-reveal>
+          <h2>Features</h2>
+          <ul class="features">
+            <li class="feature"><h3>Two location streams</h3><p>Separate broadcast streams for foreground and background updates, so the app can treat them differently.</p></li>
+            <li class="feature"><h3>Error stream</h3><p>Native failures during a session (permission revoked, location unavailable) arrive as typed exceptions on <code>locationErrorStream</code>.</p></li>
+            <li class="feature"><h3>Configurable tracking</h3><p>Time interval, five accuracy levels, an optional distance filter and a background toggle in one immutable <code>LocationConfig</code>.</p></li>
+            <li class="feature"><h3>Timed sessions</h3><p><code>startLocationUpdates(duration)</code> stops tracking automatically when the duration ends; calling it again extends the session.</p></li>
+            <li class="feature"><h3>Built-in permissions</h3><p><code>checkPermission</code>, <code>requestPermission</code> and <code>checkLocationServiceEnabled</code> without needing <code>permission_handler</code>.</p></li>
+            <li class="feature"><h3>State and helpers</h3><p><code>isTracking</code>, a cached <code>lastKnownLocation</code> and a Haversine <code>distanceTo()</code> on every update.</p></li>
+            <li class="feature"><h3>Typed exceptions</h3><p>Every plugin error extends <code>LocationException</code>, so callers can catch exactly what they care about.</p></li>
+            <li class="feature"><h3>Small footprint</h3><p>No Dart dependencies beyond Flutter and <code>plugin_platform_interface</code>.</p></li>
+          </ul>
+        </section>
+        <section id="usage" class="case__section" data-reveal>
+          <h2>Usage</h2>
+          <div class="code"><button type="button" class="code__copy" data-copy>Copy</button><pre><code>await LiveLocation.initialize(
+  config: const LocationConfig(
+    timeIntervalSeconds: 2,
+    accuracy: LocationAccuracy.high,
+    enableBackground: true,
+    distanceFilterMeters: 5,
+  ),
+);
+
+final live = LiveLocation.instance;
+live.foregroundLocationStream.listen((loc) =&gt; print('FG ${loc.latitude}, ${loc.longitude}'));
+live.backgroundLocationStream.listen((loc) =&gt; print('BG ${loc.latitude}, ${loc.longitude}'));
+live.locationErrorStream.listen((error) =&gt; print('Error: $error'));
+
+if (await live.requestPermission() == LocationPermissionStatus.granted) {
+  await live.startLocationUpdates(const Duration(minutes: 10));
+}</code></pre></div>
+        </section>
+        <section id="interesting-engineering-problems" class="case__section" data-reveal>
+          <h2>Interesting engineering problems</h2>
+          <button type="button" class="btn btn--sm problems__toggle" data-toggle-all>Expand all</button>
+          <div class="problems">
+            <details class="problem" open>
+              <summary><span class="problem__num">01</span><span class="problem__title">One native subscription, two Dart streams</span></summary>
+              <div class="problem__body">
+                <p>I wanted foreground and background updates on separate streams, but I did not want two location requests running on the device. Each platform keeps a single subscription (<code>FusedLocationProviderClient</code> on Android, <code>CLLocationManager</code> on iOS) and routes every fix to exactly one of two event channels based on app state. Android tracks that state with a <code>ProcessLifecycleOwner</code> observer; iOS listens for the <code>didEnterBackground</code> and <code>willEnterForeground</code> notifications. Background fixes are only forwarded when <code>enableBackground</code> is on.</p>
+              </div>
+            </details>
+            <details class="problem">
+              <summary><span class="problem__num">02</span><span class="problem__title">Removing a main-thread deadlock risk on iOS</span></summary>
+              <div class="problem__body">
+                <p>The first iOS version checked the app state from inside the location callback with <code>DispatchQueue.main.sync</code>. If that callback ever ran while the main thread was waiting on it, the app would hang. I replaced it with a cached <code>isInBackground</code> flag that the lifecycle notifications write on the main thread and the callback reads under an <code>NSLock</code>, so the callback never blocks on the main thread.</p>
+              </div>
+            </details>
+            <details class="problem">
+              <summary><span class="problem__num">03</span><span class="problem__title">Staying alive in the background on Android</span></summary>
+              <div class="problem__body">
+                <p>Android does not allow silent background location, so when background tracking is enabled the plugin starts its own <code>LocationService</code> with <code>startForegroundService</code>. It is declared with <code>foregroundServiceType="location"</code>, shows an ongoing notification on a low-importance channel, and holds a partial wake lock with a 10 minute timeout so the CPU does not sleep mid-session. If the location request fails after the service has started, the service is stopped again so the user is not left with a stray notification. On iOS the equivalent is <code>allowsBackgroundLocationUpdates</code> with automatic pausing turned off.</p>
+              </div>
+            </details>
+            <details class="problem">
+              <summary><span class="problem__num">04</span><span class="problem__title">Filtering in the OS, not in Dart</span></summary>
+              <div class="problem__body">
+                <p>Dropping unwanted fixes in Dart still costs a native callback and a channel message for every one of them. The distance filter is passed straight to the platform (<code>setMinUpdateDistanceMeters</code> on Android, <code>distanceFilter</code> on iOS) so the OS suppresses updates when the device has not moved. Android also takes the time interval natively through <code>LocationRequest</code>. <code>CLLocationManager</code> has no time interval setting, so on iOS I gate emissions in Swift against the time of the last emitted fix.</p>
+              </div>
+            </details>
+            <details class="problem">
+              <summary><span class="problem__num">05</span><span class="problem__title">Permissions and errors without extra packages</span></summary>
+              <div class="problem__body">
+                <p>Requesting permission is asynchronous on both platforms, so the plugin keeps the pending method channel result and completes it from the system callback. On Android I use <code>shouldShowRequestPermissionRationale</code> after a denial to tell "denied" apart from "denied forever". On iOS a dedicated <code>CLLocationManager</code> handles the prompt and both the iOS 14+ and older authorization callbacks are implemented. Errors that happen mid-session are pushed back up the method channel as <code>onError</code> calls and mapped to typed Dart exceptions. Starting without permission throws <code>LocationPermissionException</code> instead of silently succeeding.</p>
+              </div>
+            </details>
+          </div>
+        </section>
+        <section id="architecture" class="case__section" data-reveal>
+          <h2>Architecture</h2>
+          <div class="term"><div class="term__bar" aria-hidden="true"><span></span><span></span><span></span><em>architecture</em></div><pre><code>Flutter app
+  |
+LiveLocation                     public singleton: 3 broadcast streams,
+  |                              auto-stop timer, lastKnownLocation
+LiveLocationPlatform             platform interface with upward callbacks
+  |
+MethodChannelLiveLocation
+  |  MethodChannel  com.flutter_live_location/methods      (calls down, onError up)
+  |  EventChannel   com.flutter_live_location/foreground_locations
+  |  EventChannel   com.flutter_live_location/background_locations
+  |
+  +-- Android (Kotlin)                      +-- iOS (Swift)
+      LiveLocationPlugin                        LiveLocationPlugin
+      LocationManager                           LocationManager
+        FusedLocationProviderClient               CLLocationManager
+        ProcessLifecycleOwner                     UIApplication notifications
+      LocationService (foreground service)      Background Modes: location</code></pre></div>
+          <ul>
+            <li>The platform interface exposes <code>onForegroundLocation</code>, <code>onBackgroundLocation</code> and <code>onError</code> callbacks that the public API sets, so the channel layer never imports the public singleton. This removed a circular dependency from an earlier version.</li>
+            <li>Because the native side sits behind <code>LiveLocationPlatform</code>, the Dart tests swap in mock platforms and cover streams, tracking state, permission denial and the error stream without a device.</li>
+            <li>Configuration is immutable for the lifetime of an instance; changing it means <code>dispose()</code> and <code>initialize()</code> again, which keeps native state predictable.</li>
+          </ul>
+        </section>
+        <section id="tech-stack" class="case__section" data-reveal>
+          <h2>Tech stack</h2>
+          <dl class="stack">
+            <div class="stack__item"><dt>Dart API</dt><dd>Flutter, <code>plugin_platform_interface</code>, broadcast <code>StreamController</code>s</dd></div>
+            <div class="stack__item"><dt>Android</dt><dd>Kotlin, Google Play services location (<code>FusedLocationProviderClient</code>), AndroidX lifecycle, foreground service; minSdk 21</dd></div>
+            <div class="stack__item"><dt>iOS</dt><dd>Swift, CoreLocation (<code>CLLocationManager</code>), Background Modes; iOS 11+</dd></div>
+            <div class="stack__item"><dt>Channels</dt><dd>One <code>MethodChannel</code> for commands and native errors, two <code>EventChannel</code>s for location data</dd></div>
+            <div class="stack__item"><dt>Testing</dt><dd><code>flutter_test</code> unit tests with mock platforms and mocked channels, plus an example app with an integration test</dd></div>
+            <div class="stack__item"><dt>CI/CD</dt><dd>GitHub Actions: commitlint, format, analyze, tests, Android APK and iOS no-codesign builds on every PR; automated version bump, changelog, tag and pub.dev publish from Conventional Commits on merge</dd></div>
+          </dl>
+        </section>
+        <section id="what-i-would-do-next" class="case__section" data-reveal>
+          <h2>What I would do next</h2>
+          <ul class="next">
+            <li>Add a Dart-side mock location path so location features can be tested in the iOS Simulator; today I test iOS on a physical device.</li>
+            <li>Request background access from the plugin itself ("Always" on iOS, <code>ACCESS_BACKGROUND_LOCATION</code> and <code>POST_NOTIFICATIONS</code> on Android). The current API requests foreground access only and leaves the rest to the app.</li>
+            <li>Add a fallback for Android versions below 9 in the location services check, to match the declared minSdk of 21.</li>
+            <li>Make the foreground service notification text and icon configurable, and revisit the 10 minute wake lock cap for longer sessions.</li>
+            <li>Add <code>LocationConfig.copyWith()</code> and run the integration test on real emulators in CI, not just the Dart unit tests.</li>
+          </ul>
+        </section>
+      </div>
     </div>
 
-    <h2>What it is</h2>
-    <p>Continuous location tracking is one of the places where Flutter has to hand over to the platform. Android needs a foreground service and a notification to keep receiving fixes in the background, iOS needs the right <code>CLLocationManager</code> flags and a background mode, and both have their own permission models. I wanted all of that behind a small Dart API: initialize once with a config, listen to streams, start and stop.</p>
-    <p>The result is a plugin, published on pub.dev as <code>flutter_live_location</code>, with a Dart API on top of a platform interface, a method channel implementation, and native code written in Kotlin and Swift.</p>
-
-    <h2>Features</h2>
-    <ul>
-      <li><strong>Two location streams:</strong> separate broadcast streams for foreground and background updates, so the app can treat them differently.</li>
-      <li><strong>Error stream:</strong> native failures during a session (permission revoked, location unavailable) arrive as typed exceptions on <code>locationErrorStream</code>.</li>
-      <li><strong>Configurable tracking:</strong> time interval, five accuracy levels, an optional distance filter and a background toggle in one immutable <code>LocationConfig</code>.</li>
-      <li><strong>Timed sessions:</strong> <code>startLocationUpdates(duration)</code> stops tracking automatically when the duration ends; calling it again extends the session.</li>
-      <li><strong>Built-in permissions:</strong> <code>checkPermission</code>, <code>requestPermission</code> and <code>checkLocationServiceEnabled</code> without needing <code>permission_handler</code>.</li>
-      <li><strong>State and helpers:</strong> <code>isTracking</code>, a cached <code>lastKnownLocation</code> and a Haversine <code>distanceTo()</code> on every update.</li>
-      <li><strong>Typed exceptions:</strong> every plugin error extends <code>LocationException</code>, so callers can catch exactly what they care about.</li>
-      <li><strong>Small footprint:</strong> no Dart dependencies beyond Flutter and <code>plugin_platform_interface</code>.</li>
-    </ul>
-
-    <h2>Usage</h2>
-    <pre><code>await LiveLocation.initialize(
-      config: const LocationConfig(
-        timeIntervalSeconds: 2,
-        accuracy: LocationAccuracy.high,
-        enableBackground: true,
-        distanceFilterMeters: 5,
-      ),
-    );
-
-    final live = LiveLocation.instance;
-    live.foregroundLocationStream.listen((loc) =&gt; print('FG ${loc.latitude}, ${loc.longitude}'));
-    live.backgroundLocationStream.listen((loc) =&gt; print('BG ${loc.latitude}, ${loc.longitude}'));
-    live.locationErrorStream.listen((error) =&gt; print('Error: $error'));
-
-    if (await live.requestPermission() == LocationPermissionStatus.granted) {
-      await live.startLocationUpdates(const Duration(minutes: 10));
-    }</code></pre>
-
-    <h2>Interesting engineering problems</h2>
-
-    <h3>1. One native subscription, two Dart streams</h3>
-    <p>I wanted foreground and background updates on separate streams, but I did not want two location requests running on the device. Each platform keeps a single subscription (<code>FusedLocationProviderClient</code> on Android, <code>CLLocationManager</code> on iOS) and routes every fix to exactly one of two event channels based on app state. Android tracks that state with a <code>ProcessLifecycleOwner</code> observer; iOS listens for the <code>didEnterBackground</code> and <code>willEnterForeground</code> notifications. Background fixes are only forwarded when <code>enableBackground</code> is on.</p>
-
-    <h3>2. Removing a main-thread deadlock risk on iOS</h3>
-    <p>The first iOS version checked the app state from inside the location callback with <code>DispatchQueue.main.sync</code>. If that callback ever ran while the main thread was waiting on it, the app would hang. I replaced it with a cached <code>isInBackground</code> flag that the lifecycle notifications write on the main thread and the callback reads under an <code>NSLock</code>, so the callback never blocks on the main thread.</p>
-
-    <h3>3. Staying alive in the background on Android</h3>
-    <p>Android does not allow silent background location, so when background tracking is enabled the plugin starts its own <code>LocationService</code> with <code>startForegroundService</code>. It is declared with <code>foregroundServiceType="location"</code>, shows an ongoing notification on a low-importance channel, and holds a partial wake lock with a 10 minute timeout so the CPU does not sleep mid-session. If the location request fails after the service has started, the service is stopped again so the user is not left with a stray notification. On iOS the equivalent is <code>allowsBackgroundLocationUpdates</code> with automatic pausing turned off.</p>
-
-    <h3>4. Filtering in the OS, not in Dart</h3>
-    <p>Dropping unwanted fixes in Dart still costs a native callback and a channel message for every one of them. The distance filter is passed straight to the platform (<code>setMinUpdateDistanceMeters</code> on Android, <code>distanceFilter</code> on iOS) so the OS suppresses updates when the device has not moved. Android also takes the time interval natively through <code>LocationRequest</code>. <code>CLLocationManager</code> has no time interval setting, so on iOS I gate emissions in Swift against the time of the last emitted fix.</p>
-
-    <h3>5. Permissions and errors without extra packages</h3>
-    <p>Requesting permission is asynchronous on both platforms, so the plugin keeps the pending method channel result and completes it from the system callback. On Android I use <code>shouldShowRequestPermissionRationale</code> after a denial to tell "denied" apart from "denied forever". On iOS a dedicated <code>CLLocationManager</code> handles the prompt and both the iOS 14+ and older authorization callbacks are implemented. Errors that happen mid-session are pushed back up the method channel as <code>onError</code> calls and mapped to typed Dart exceptions. Starting without permission throws <code>LocationPermissionException</code> instead of silently succeeding.</p>
-
-    <h2>Architecture</h2>
-    <pre><code>Flutter app
-      |
-    LiveLocation                     public singleton: 3 broadcast streams,
-      |                              auto-stop timer, lastKnownLocation
-    LiveLocationPlatform             platform interface with upward callbacks
-      |
-    MethodChannelLiveLocation
-      |  MethodChannel  com.flutter_live_location/methods      (calls down, onError up)
-      |  EventChannel   com.flutter_live_location/foreground_locations
-      |  EventChannel   com.flutter_live_location/background_locations
-      |
-      +-- Android (Kotlin)                      +-- iOS (Swift)
-          LiveLocationPlugin                        LiveLocationPlugin
-          LocationManager                           LocationManager
-            FusedLocationProviderClient               CLLocationManager
-            ProcessLifecycleOwner                     UIApplication notifications
-          LocationService (foreground service)      Background Modes: location</code></pre>
-    <ul>
-      <li>The platform interface exposes <code>onForegroundLocation</code>, <code>onBackgroundLocation</code> and <code>onError</code> callbacks that the public API sets, so the channel layer never imports the public singleton. This removed a circular dependency from an earlier version.</li>
-      <li>Because the native side sits behind <code>LiveLocationPlatform</code>, the Dart tests swap in mock platforms and cover streams, tracking state, permission denial and the error stream without a device.</li>
-      <li>Configuration is immutable for the lifetime of an instance; changing it means <code>dispose()</code> and <code>initialize()</code> again, which keeps native state predictable.</li>
-    </ul>
-
-    <h2>Tech stack</h2>
-    <table>
-      <tbody>
-        <tr><th scope="row">Dart API</th><td>Flutter, <code>plugin_platform_interface</code>, broadcast <code>StreamController</code>s</td></tr>
-        <tr><th scope="row">Android</th><td>Kotlin, Google Play services location (<code>FusedLocationProviderClient</code>), AndroidX lifecycle, foreground service; minSdk 21</td></tr>
-        <tr><th scope="row">iOS</th><td>Swift, CoreLocation (<code>CLLocationManager</code>), Background Modes; iOS 11+</td></tr>
-        <tr><th scope="row">Channels</th><td>One <code>MethodChannel</code> for commands and native errors, two <code>EventChannel</code>s for location data</td></tr>
-        <tr><th scope="row">Testing</th><td><code>flutter_test</code> unit tests with mock platforms and mocked channels, plus an example app with an integration test</td></tr>
-        <tr><th scope="row">CI/CD</th><td>GitHub Actions: commitlint, format, analyze, tests, Android APK and iOS no-codesign builds on every PR; automated version bump, changelog, tag and pub.dev publish from Conventional Commits on merge</td></tr>
-      </tbody>
-    </table>
-
-    <h2>What I would do next</h2>
-    <ul>
-      <li>Add a Dart-side mock location path so location features can be tested in the iOS Simulator; today I test iOS on a physical device.</li>
-      <li>Request background access from the plugin itself ("Always" on iOS, <code>ACCESS_BACKGROUND_LOCATION</code> and <code>POST_NOTIFICATIONS</code> on Android). The current API requests foreground access only and leaves the rest to the app.</li>
-      <li>Add a fallback for Android versions below 9 in the location services check, to match the declared minSdk of 21.</li>
-      <li>Make the foreground service notification text and icon configurable, and revisit the 10 minute wake lock cap for longer sessions.</li>
-      <li>Add <code>LocationConfig.copyWith()</code> and run the integration test on real emulators in CI, not just the Dart unit tests.</li>
-    </ul>
+    <nav class="container pager" aria-label="More projects">
+      <a class="pager__link" href="/medibook/"><span>&larr; Previous</span>MediBook</a>
+      <a class="pager__link pager__link--next" href="/dev-workflow-skills/"><span>Next &rarr;</span>dev-workflow-skills</a>
+    </nav>
   </main>
+
+  <dialog class="lightbox" aria-label="Screenshot">
+    <button type="button" class="lightbox__close" aria-label="Close">&times;</button>
+    <img alt="">
+  </dialog>
 
   <script src="/script.js"></script>
 </body>

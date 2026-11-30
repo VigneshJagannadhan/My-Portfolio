@@ -10,14 +10,17 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Noto+Sans+JP:wght@400;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
   <meta name="theme-color" content="#08080a">
   <link rel="stylesheet" href="/styles.css">
-  <script>
-    try { var t = localStorage.getItem('accent'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
-  </script>
+  <script>document.documentElement.classList.add('js');</script>
 </head>
-<body>
+<!-- --accent gives this project its own colour; the rest of the palette is derived from it in styles.css -->
+<body class="case-body" style="--accent: #f5a524">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-app" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></symbol>
+    <symbol id="i-pkg" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5V8z"/><path d="m3 8 9 5 9-5M12 13v8"/></symbol>
     <symbol id="i-gh" viewBox="0 0 16 16"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.83-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></symbol>
+    <symbol id="i-ai" viewBox="0 0 24 24"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="m19 15 .7 1.8 1.8.7-1.8.7L19 20l-.7-1.8-1.8-.7 1.8-.7z"/></symbol>
   </svg>
+  <div class="progress" aria-hidden="true"><span></span></div>
 
   <header class="nav">
     <div class="container nav__inner">
@@ -31,90 +34,154 @@
     </div>
   </header>
 
-  <main class="doc">
-    <p class="meta"><a href="/projects.html#ai">&larr; Personal projects</a></p>
-    <h1>dev-workflow-skills</h1>
-    <p><strong>Agent skills that take a bug from report to pull request: find the root cause, fix it, review it, commit it, and open the PR.</strong> The safety checks live in tested scripts and a git hook, so they hold even when the agent does not behave well.</p>
-    <p class="meta">Role: author and maintainer - Platform: any agent that supports Agent Skills, plus a Claude Code plugin</p>
-    <div class="actions">
-      <a class="btn btn--sm" href="https://github.com/VigneshJagannadhan/dev-workflow-skills" target="_blank" rel="noopener"><svg class="gh" aria-hidden="true"><use href="#i-gh"/></svg>Source</a>
+  <main class="case">
+    <section class="case-hero">
+      <div class="container case-hero__inner">
+        <div class="case-hero__text">
+          <a class="case-back" href="/projects.html#ai">&larr; Personal projects</a>
+          <p class="eyebrow">AI tool</p>
+          <h1>dev-workflow-skills</h1>
+          <p class="case-hero__lead"><strong>Agent skills that take a bug from report to pull request: find the root cause, fix it, review it, commit it, and open the PR.</strong> The safety checks live in tested scripts and a git hook, so they hold even when the agent does not behave well.</p>
+          <ul class="facts">
+            <li><span>Role</span>Author and maintainer</li>
+            <li><span>Platform</span>any agent that supports Agent Skills, plus a Claude Code plugin</li>
+          </ul>
+          <ul class="tags"><li>Python</li><li>Agent Skills</li><li>Claude Code</li><li>GitHub Actions</li></ul>
+          <div class="actions">
+            <a class="btn btn--sm btn--primary" href="https://github.com/VigneshJagannadhan/dev-workflow-skills" target="_blank" rel="noopener"><svg class="gh" aria-hidden="true"><use href="#i-gh"/></svg>Source</a>
+          </div>
+        </div>
+        <div class="case-hero__visual">
+          <div class="case-hero__icon" aria-hidden="true"><svg><use href="#i-ai"/></svg></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container case-layout">
+      <nav class="toc" aria-label="On this page">
+        <p>On this page</p>
+        <ol>
+          <li><a href="#what-it-is">What it is</a></li>
+          <li><a href="#the-skills">The skills</a></li>
+          <li><a href="#install">Install</a></li>
+          <li><a href="#interesting-engineering-problems">Interesting engineering problems</a></li>
+          <li><a href="#architecture">Architecture</a></li>
+          <li><a href="#tech-stack">Tech stack</a></li>
+          <li><a href="#what-i-would-do-next">What I would do next</a></li>
+        </ol>
+      </nav>
+      <div class="case-content">
+        <section id="what-it-is" class="case__section" data-reveal>
+          <h2>What it is</h2>
+          <p>Four skills in the open Agent Skills format. Each one is a <code>SKILL.md</code> with the workflow for the agent, plus a folder of Python scripts that do the checks that must not be left to judgement: secret scanning, message validation, pre-push checks and config handling. The same repository is a Claude Code plugin marketplace, and any agent that reads skill folders can use them by copying the folders in.</p>
+          <p>I built it because coding agents are good at writing a commit or opening a PR and bad at stopping. Without guard rails they push to the wrong branch, commit a <code>.env</code> file, or add attribution lines nobody asked for.</p>
+        </section>
+        <section id="the-skills" class="case__section" data-reveal>
+          <h2>The skills</h2>
+          <ul class="features">
+            <li class="feature"><h3>investigate-bug</h3><p>Turns a bug report into steps to reproduce, a root cause with <code>file:line</code> evidence, and two fixes (long-term and scoped) with a recommendation. It only reads until you pick a fix, then applies it on a new branch with a regression test.</p></li>
+            <li class="feature"><h3>pr-review</h3><p>Reviews code, diffs or PRs/MRs and returns prioritized findings with suggested changes, including a security pass and optional gitleaks and semgrep runs. It never posts, approves or requests changes without explicit confirmation.</p></li>
+            <li class="feature"><h3>commit</h3><p>Scans staged changes for secrets, writes a Conventional Commits message, validates it and commits after confirmation. It can install an optional <code>commit-msg</code> hook.</p></li>
+            <li class="feature"><h3>open-pr</h3><p>Runs pre-flight checks, pushes after confirmation and opens a GitHub PR or GitLab MR. Other hosts get a compare URL plus the title and body to paste.</p></li>
+          </ul>
+        </section>
+        <section id="install" class="case__section" data-reveal>
+          <h2>Install</h2>
+          <div class="code"><button type="button" class="code__copy" data-copy>Copy</button><pre><code>/plugin marketplace add VigneshJagannadhan/dev-workflow-skills
+/plugin install dev-workflow@vk-dev-skills</code></pre></div>
+        </section>
+        <section id="interesting-engineering-problems" class="case__section" data-reveal>
+          <h2>Interesting engineering problems</h2>
+          <button type="button" class="btn btn--sm problems__toggle" data-toggle-all>Expand all</button>
+          <div class="problems">
+            <details class="problem" open>
+              <summary><span class="problem__num">01</span><span class="problem__title">Safety checks in scripts, not prompts</span></summary>
+              <div class="problem__body">
+                <p>Prompt instructions are guidance, not guarantees. So every rule that matters is a script with a fixed contract: JSON on stdout and exit codes 0 (ok), 1 (check failed) or 2 (usage or environment error). <code>preflight.py</code> returns a list of hard stops (<code>protected-branch</code>, <code>base-branch</code>, <code>needs-force-push</code>, <code>secret-scan-failed</code> and more) that no config can turn off. If Python is missing, <code>open-pr</code> stops before pushing instead of guessing.</p>
+                <p>Turning off push confirmation is not enough on its own either. <code>confirmationRequired</code> stays true unless the remote URL is also in <code>confirmedRemotes</code>, so a new remote always gets a prompt.</p>
+              </div>
+            </details>
+            <details class="problem">
+              <summary><span class="problem__num">02</span><span class="problem__title">A cloned repository cannot switch off your safety settings</span></summary>
+              <div class="problem__body">
+                <p>Config merges defaults, then the user file, then the project's <code>.dev-workflow.json</code>. That is convenient and also a risk: anyone could commit a project file that sets <code>confirmBeforePush</code> to false or empties <code>protectedBranches</code>. <code>load_config.py</code> checks <code>git ls-files</code>, and if the project file is tracked it drops the <code>SAFETY_KEYS</code> with a warning. The same rule applies when migrating old config files after the rename. Saving a preference never edits the team's <code>.gitignore</code>; it suggests the local <code>.git/info/exclude</code> instead.</p>
+              </div>
+            </details>
+            <details class="problem">
+              <summary><span class="problem__num">03</span><span class="problem__title">Scanning every commit, not just the final diff</span></summary>
+              <div class="problem__body">
+                <p>A secret added in one commit and deleted in the next is invisible in the final diff but still gets pushed. Before a push, <code>scan_secrets.py</code> walks <code>git log -p</code> over the whole range and checks each commit. It blocks <code>.env</code> files (but not <code>.env.example</code>), private keys, credentials files, common token formats and binaries over 5 MiB. Excerpts are redacted, warn-level matches that look like placeholders are skipped, and diffs are read with <code>--no-ext-diff --no-textconv</code> so a configured diff driver cannot change what gets scanned.</p>
+              </div>
+            </details>
+            <details class="problem">
+              <summary><span class="problem__num">04</span><span class="problem__title">One rule set in Python and POSIX shell, tested for parity</span></summary>
+              <div class="problem__body">
+                <p>Some agents add co-author trailers or "Generated with" lines by default. <code>validate_message.py</code> rejects them in commit messages and PR text, and an optional <code>commit-msg</code> hook enforces the same check inside git, which is the deterministic safeguard. The patterns exist in two languages, so the test suite runs one shared fixture file through both and fails if they disagree. The installer only writes to the current repository's <code>.git/hooks</code>, refuses if another hook exists or <code>core.hooksPath</code> is set, and keeps a timestamped backup when forced.</p>
+              </div>
+            </details>
+            <details class="problem">
+              <summary><span class="problem__num">05</span><span class="problem__title">Self-contained skills without copy-paste drift</span></summary>
+              <div class="problem__body">
+                <p>Users may install just one skill folder, so each skill carries its own scripts. The canonical copies live in <code>shared/scripts</code>, <code>tools/sync-shared.sh</code> copies them out, and CI runs it with <code>--check</code> to fail on any drift. Scripts use only the Python standard library (3.9+, the version that ships with macOS), and CI runs a separate Python 3.9 container job to hold that line. Optional tools degrade cleanly: <code>run_scanners.py</code> reports gitleaks and semgrep as available, ran or skipped, and runs semgrep only with local rules so a review never needs the network.</p>
+              </div>
+            </details>
+          </div>
+        </section>
+        <section id="architecture" class="case__section" data-reveal>
+          <h2>Architecture</h2>
+          <div class="term"><div class="term__bar" aria-hidden="true"><span></span><span></span><span></span><em>architecture</em></div><pre><code>agent (any Agent Skills host)
+   |  reads
+   v
+SKILL.md       workflow, when to ask, what to show
+   |  runs
+   v
+scripts/*.py   -&gt; JSON on stdout, exit 0 / 1 / 2
+   |  calls
+   v
+git, gh / glab, gitleaks / semgrep (optional)
+
+shared/scripts  --sync-shared.sh--&gt;  skills/*/scripts
+config: defaults &lt; user file &lt; .dev-workflow.json (untracked only for safety keys)</code></pre></div>
+          <ul>
+            <li>Skills decide what to say and when to ask. Scripts decide what is allowed.</li>
+            <li>Repository content (tickets, PR text, comments, code) is treated as data. The skills tell the agent to report embedded instructions as findings, not follow them.</li>
+            <li>The plugin version lives in <code>plugin.json</code> and in each <code>SKILL.md</code>; release-please bumps all of them and <code>validate_skills.py</code> fails if they differ.</li>
+          </ul>
+        </section>
+        <section id="tech-stack" class="case__section" data-reveal>
+          <h2>Tech stack</h2>
+          <dl class="stack">
+            <div class="stack__item"><dt>Skill format</dt><dd>Agent Skills (<code>SKILL.md</code> with YAML frontmatter), Claude Code plugin marketplace</dd></div>
+            <div class="stack__item"><dt>Scripts</dt><dd>Python 3.9+, standard library only; POSIX sh <code>commit-msg</code> hook</dd></div>
+            <div class="stack__item"><dt>Git hosts</dt><dd>GitHub via <code>gh</code>, GitLab via <code>glab</code>, compare URL for others</dd></div>
+            <div class="stack__item"><dt>Optional scanners</dt><dd>gitleaks, semgrep (local rules only)</dd></div>
+            <div class="stack__item"><dt>Testing</dt><dd>unittest, 43 tests against temporary git repositories and a local bare remote, with isolated HOME and git config, no network</dd></div>
+            <div class="stack__item"><dt>CI</dt><dd>GitHub Actions: shellcheck, script sync check, manifest and frontmatter validation, forbidden-string and secret check, tests on Python 3.12 and 3.9, Agent Skills reference validator, <code>claude plugin validate</code></dd></div>
+            <div class="stack__item"><dt>Releases</dt><dd>release-please from Conventional Commits, MIT license</dd></div>
+          </dl>
+        </section>
+        <section id="what-i-would-do-next" class="case__section" data-reveal>
+          <h2>What I would do next</h2>
+          <ul class="next">
+            <li>Move the push itself into a script, and add an optional <code>pre-push</code> hook, so the no-force and protected-branch rules are enforced by git and not only by the agent running the right command.</li>
+            <li>Automate PR creation for Bitbucket instead of falling back to a compare URL.</li>
+            <li>Reduce false positives in the attribution check, which currently rejects legitimate commits about integrating products with AI tool names.</li>
+            <li>Widen secret detection beyond fixed patterns, for example entropy checks, while keeping gitleaks as the recommended option for full coverage.</li>
+          </ul>
+        </section>
+      </div>
     </div>
 
-    <h2>What it is</h2>
-    <p>Four skills in the open Agent Skills format. Each one is a <code>SKILL.md</code> with the workflow for the agent, plus a folder of Python scripts that do the checks that must not be left to judgement: secret scanning, message validation, pre-push checks and config handling. The same repository is a Claude Code plugin marketplace, and any agent that reads skill folders can use them by copying the folders in.</p>
-    <p>I built it because coding agents are good at writing a commit or opening a PR and bad at stopping. Without guard rails they push to the wrong branch, commit a <code>.env</code> file, or add attribution lines nobody asked for.</p>
-
-    <h2>The skills</h2>
-    <ul>
-      <li><strong>investigate-bug:</strong> turns a bug report into steps to reproduce, a root cause with <code>file:line</code> evidence, and two fixes (long-term and scoped) with a recommendation. It only reads until you pick a fix, then applies it on a new branch with a regression test.</li>
-      <li><strong>pr-review:</strong> reviews code, diffs or PRs/MRs and returns prioritized findings with suggested changes, including a security pass and optional gitleaks and semgrep runs. It never posts, approves or requests changes without explicit confirmation.</li>
-      <li><strong>commit:</strong> scans staged changes for secrets, writes a Conventional Commits message, validates it and commits after confirmation. It can install an optional <code>commit-msg</code> hook.</li>
-      <li><strong>open-pr:</strong> runs pre-flight checks, pushes after confirmation and opens a GitHub PR or GitLab MR. Other hosts get a compare URL plus the title and body to paste.</li>
-    </ul>
-
-    <h2>Install</h2>
-    <pre><code>/plugin marketplace add VigneshJagannadhan/dev-workflow-skills
-    /plugin install dev-workflow@vk-dev-skills</code></pre>
-
-    <h2>Interesting engineering problems</h2>
-
-    <h3>1. Safety checks in scripts, not prompts</h3>
-    <p>Prompt instructions are guidance, not guarantees. So every rule that matters is a script with a fixed contract: JSON on stdout and exit codes 0 (ok), 1 (check failed) or 2 (usage or environment error). <code>preflight.py</code> returns a list of hard stops (<code>protected-branch</code>, <code>base-branch</code>, <code>needs-force-push</code>, <code>secret-scan-failed</code> and more) that no config can turn off. If Python is missing, <code>open-pr</code> stops before pushing instead of guessing.</p>
-    <p>Turning off push confirmation is not enough on its own either. <code>confirmationRequired</code> stays true unless the remote URL is also in <code>confirmedRemotes</code>, so a new remote always gets a prompt.</p>
-
-    <h3>2. A cloned repository cannot switch off your safety settings</h3>
-    <p>Config merges defaults, then the user file, then the project's <code>.dev-workflow.json</code>. That is convenient and also a risk: anyone could commit a project file that sets <code>confirmBeforePush</code> to false or empties <code>protectedBranches</code>. <code>load_config.py</code> checks <code>git ls-files</code>, and if the project file is tracked it drops the <code>SAFETY_KEYS</code> with a warning. The same rule applies when migrating old config files after the rename. Saving a preference never edits the team's <code>.gitignore</code>; it suggests the local <code>.git/info/exclude</code> instead.</p>
-
-    <h3>3. Scanning every commit, not just the final diff</h3>
-    <p>A secret added in one commit and deleted in the next is invisible in the final diff but still gets pushed. Before a push, <code>scan_secrets.py</code> walks <code>git log -p</code> over the whole range and checks each commit. It blocks <code>.env</code> files (but not <code>.env.example</code>), private keys, credentials files, common token formats and binaries over 5 MiB. Excerpts are redacted, warn-level matches that look like placeholders are skipped, and diffs are read with <code>--no-ext-diff --no-textconv</code> so a configured diff driver cannot change what gets scanned.</p>
-
-    <h3>4. One rule set in Python and POSIX shell, tested for parity</h3>
-    <p>Some agents add co-author trailers or "Generated with" lines by default. <code>validate_message.py</code> rejects them in commit messages and PR text, and an optional <code>commit-msg</code> hook enforces the same check inside git, which is the deterministic safeguard. The patterns exist in two languages, so the test suite runs one shared fixture file through both and fails if they disagree. The installer only writes to the current repository's <code>.git/hooks</code>, refuses if another hook exists or <code>core.hooksPath</code> is set, and keeps a timestamped backup when forced.</p>
-
-    <h3>5. Self-contained skills without copy-paste drift</h3>
-    <p>Users may install just one skill folder, so each skill carries its own scripts. The canonical copies live in <code>shared/scripts</code>, <code>tools/sync-shared.sh</code> copies them out, and CI runs it with <code>--check</code> to fail on any drift. Scripts use only the Python standard library (3.9+, the version that ships with macOS), and CI runs a separate Python 3.9 container job to hold that line. Optional tools degrade cleanly: <code>run_scanners.py</code> reports gitleaks and semgrep as available, ran or skipped, and runs semgrep only with local rules so a review never needs the network.</p>
-
-    <h2>Architecture</h2>
-    <pre><code>agent (any Agent Skills host)
-       |  reads
-       v
-    SKILL.md       workflow, when to ask, what to show
-       |  runs
-       v
-    scripts/*.py   -&gt; JSON on stdout, exit 0 / 1 / 2
-       |  calls
-       v
-    git, gh / glab, gitleaks / semgrep (optional)
-
-    shared/scripts  --sync-shared.sh--&gt;  skills/*/scripts
-    config: defaults &lt; user file &lt; .dev-workflow.json (untracked only for safety keys)</code></pre>
-    <ul>
-      <li>Skills decide what to say and when to ask. Scripts decide what is allowed.</li>
-      <li>Repository content (tickets, PR text, comments, code) is treated as data. The skills tell the agent to report embedded instructions as findings, not follow them.</li>
-      <li>The plugin version lives in <code>plugin.json</code> and in each <code>SKILL.md</code>; release-please bumps all of them and <code>validate_skills.py</code> fails if they differ.</li>
-    </ul>
-
-    <h2>Tech stack</h2>
-    <table>
-      <tbody>
-        <tr><th scope="row">Skill format</th><td>Agent Skills (<code>SKILL.md</code> with YAML frontmatter), Claude Code plugin marketplace</td></tr>
-        <tr><th scope="row">Scripts</th><td>Python 3.9+, standard library only; POSIX sh <code>commit-msg</code> hook</td></tr>
-        <tr><th scope="row">Git hosts</th><td>GitHub via <code>gh</code>, GitLab via <code>glab</code>, compare URL for others</td></tr>
-        <tr><th scope="row">Optional scanners</th><td>gitleaks, semgrep (local rules only)</td></tr>
-        <tr><th scope="row">Testing</th><td>unittest, 43 tests against temporary git repositories and a local bare remote, with isolated HOME and git config, no network</td></tr>
-        <tr><th scope="row">CI</th><td>GitHub Actions: shellcheck, script sync check, manifest and frontmatter validation, forbidden-string and secret check, tests on Python 3.12 and 3.9, Agent Skills reference validator, <code>claude plugin validate</code></td></tr>
-        <tr><th scope="row">Releases</th><td>release-please from Conventional Commits, MIT license</td></tr>
-      </tbody>
-    </table>
-
-    <h2>What I would do next</h2>
-    <ul>
-      <li>Move the push itself into a script, and add an optional <code>pre-push</code> hook, so the no-force and protected-branch rules are enforced by git and not only by the agent running the right command.</li>
-      <li>Automate PR creation for Bitbucket instead of falling back to a compare URL.</li>
-      <li>Reduce false positives in the attribution check, which currently rejects legitimate commits about integrating products with AI tool names.</li>
-      <li>Widen secret detection beyond fixed patterns, for example entropy checks, while keeping gitleaks as the recommended option for full coverage.</li>
-    </ul>
+    <nav class="container pager" aria-label="More projects">
+      <a class="pager__link" href="/live-location/"><span>&larr; Previous</span>flutter_live_location</a>
+      <a class="pager__link pager__link--next" href="/shorts-dashboard/"><span>Next &rarr;</span>AI Shorts dashboard</a>
+    </nav>
   </main>
+
+  <dialog class="lightbox" aria-label="Screenshot">
+    <button type="button" class="lightbox__close" aria-label="Close">&times;</button>
+    <img alt="">
+  </dialog>
 
   <script src="/script.js"></script>
 </body>
