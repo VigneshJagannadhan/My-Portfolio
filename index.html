@@ -1,31 +1,47 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="home">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Vignesh K - Flutter Developer</title>
+  <meta name="description" content="Vignesh K, Flutter developer in Bengaluru. 4.5 years building and releasing iOS and Android apps.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Noto+Sans+JP:wght@400;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+JP:wght@400;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
   <meta name="theme-color" content="#08080a">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="home.css">
   <script>
+    document.documentElement.classList.add('js');
     try { var t = localStorage.getItem('accent'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
   </script>
 </head>
 <body>
 
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-gh" viewBox="0 0 16 16"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.83-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></symbol>
+    <symbol id="i-in" viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zm1.78 13.02H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></symbol>
+    <symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></symbol>
+    <symbol id="i-branch" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="8" r="2"/><path d="M6 7v10M18 10c0 4-6 3-11.5 7.5"/></symbol>
+  </svg>
+
   <!-- NAV -->
   <header class="nav">
     <div class="container nav__inner">
-      <a href="#about" class="nav__logo">VK</a>
+      <a href="#about" class="nav__logo" aria-label="Vignesh K, back to top">vk<span class="caret" aria-hidden="true">_</span></a>
       <div class="nav__right">
-        <nav class="nav__links">
+        <nav class="nav__links" aria-label="Sections">
           <a href="#about">About</a>
           <a href="#experience">Experience</a>
           <a href="projects.html">Projects</a>
           <a href="#contact">Contact</a>
         </nav>
+        <a class="nav__icon" href="https://github.com/VigneshJagannadhan" target="_blank" rel="noopener" aria-label="GitHub profile"><svg aria-hidden="true"><use href="#i-gh"/></svg></a>
+        <a class="nav__icon" href="https://www.linkedin.com/in/vignesh-jagannadhan/" target="_blank" rel="noopener" aria-label="LinkedIn profile"><svg aria-hidden="true"><use href="#i-in"/></svg></a>
+        <button type="button" class="kbar-btn" data-kbar-open aria-label="Open command menu" aria-keyshortcuts="Meta+K Control+K">
+          <kbd data-mod>Ctrl</kbd><kbd>K</kbd>
+        </button>
         <div class="swatches" role="group" aria-label="Accent colour">
           <button type="button" class="swatch" data-theme="amber" style="--c:#f5a524" aria-label="Amber" aria-pressed="true"></button>
           <button type="button" class="swatch" data-theme="emerald" style="--c:#34d399" aria-label="Emerald" aria-pressed="false"></button>
@@ -39,170 +55,300 @@
 
   <main>
 
-    <!-- ABOUT -->
-    <section id="about" class="section">
-      <div class="container about">
-        <div class="about__photo">
-          <img src="assets/images/vignesh.JPG" alt="Portrait of Vignesh K" width="1703" height="1704" fetchpriority="high">
-        </div>
-        <div class="about__text">
-          <p class="eyebrow">Hi, I am</p>
-          <h1>Vignesh K</h1>
-          <p class="subtitle">Flutter Developer - Currently at Crescentic</p>
-          <p class="meta">Based in Bengaluru, India</p>
-          <p>
-            Flutter developer with 4.5 years of experience building and releasing
-            iOS and Android apps. Currently on Pro2Col Health, Herbalife's health
-            and wellness app, as part of a 10+ developer team across the US and EU.
-            Before that, I delivered five apps at Stunntech, from first commit to
-            App Store and Play Store release.
-          </p>
-          <div class="actions">
-            <a class="btn btn--primary" href="assets/resume/vignesh_resume_flutter.pdf" download="Vignesh_K_Resume.pdf">Download Resume</a>
-            <a class="btn" href="#contact">Contact Me</a>
+    <!-- HERO -->
+    <section id="about" class="hero">
+      <div class="hero__grid" aria-hidden="true"></div>
+      <div class="container hero__inner">
+        <div class="hero__text">
+          <p class="status"><span class="status__dot" aria-hidden="true"></span>Building Pro2Col Health at Crescentic</p>
+
+          <div class="hero__id">
+            <img class="avatar" src="assets/images/vignesh.JPG" alt="Portrait of Vignesh K" width="1703" height="1704" fetchpriority="high">
+            <div>
+              <p class="prompt" aria-hidden="true">$ whoami</p>
+              <h1>Vignesh K</h1>
+            </div>
           </div>
+
+          <p class="hero__role">Flutter Developer <span aria-hidden="true">/</span> Bengaluru, India</p>
+          <p class="hero__bio">
+            I build and release iOS and Android apps with Flutter. For 4.5 years
+            I have taken apps from first commit to the App Store and Play Store.
+            Right now I am on Pro2Col Health, Herbalife's health and wellness app,
+            with a 10+ developer team across the US and EU.
+          </p>
+
+          <div class="actions">
+            <a class="btn btn--primary btn--ico" href="assets/resume/vignesh_resume_flutter.pdf" download="Vignesh_K_Resume.pdf"><svg aria-hidden="true"><use href="#i-dl"/></svg>Resume</a>
+            <a class="btn" href="#contact">Contact me</a>
+            <a class="btn btn--round" href="https://github.com/VigneshJagannadhan" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg class="fill" aria-hidden="true"><use href="#i-gh"/></svg></a>
+            <a class="btn btn--round" href="https://www.linkedin.com/in/vignesh-jagannadhan/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg class="fill" aria-hidden="true"><use href="#i-in"/></svg></a>
+          </div>
+
+          <dl class="stats">
+            <div><dt>years with Flutter</dt><dd><span data-count="4.5" data-decimals="1">4.5</span>+</dd></div>
+            <div><dt>Flutter apps built</dt><dd><span data-count="10">10</span>+</dd></div>
+            <div><dt>shipped to App Store and Play Store</dt><dd><span data-count="6">6</span></dd></div>
+          </dl>
+        </div>
+
+        <!-- decorative: the same facts as the text, written as Dart -->
+        <div class="editor" aria-hidden="true">
+          <div class="editor__bar">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="editor__tab is-active">vignesh.dart</span>
+            <span class="editor__tab">pubspec.yaml</span>
+          </div>
+<div class="editor__body">
+<pre class="editor__gutter">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19</pre>
+<pre class="editor__code" data-type><code><span class="c">// lib/about/vignesh.dart</span>
+<span class="k">class</span> <span class="t">Vignesh</span> <span class="k">extends</span> <span class="t">Developer</span> {
+  <span class="k">final</span> role = <span class="s">'Flutter Developer'</span>;
+  <span class="k">final</span> basedIn = <span class="s">'Bengaluru, India'</span>;
+  <span class="k">final</span> years = <span class="n">4.5</span>;
+  <span class="k">final</span> workingOn = <span class="s">'Pro2Col Health'</span>;
+
+  <span class="k">final</span> stack = [
+    <span class="s">'Flutter'</span>, <span class="s">'Dart'</span>, <span class="s">'GetX'</span>,
+    <span class="s">'Provider'</span>, <span class="s">'Firebase'</span>,
+  ];
+
+  <span class="a">@override</span>
+  <span class="t">Future</span>&lt;<span class="t">void</span>&gt; <span class="f">ship</span>() <span class="k">async</span> {
+    <span class="k">await</span> <span class="f">build</span>(platforms: [iOS, android]);
+    <span class="k">await</span> <span class="f">test</span>();
+    <span class="k">await</span> <span class="f">release</span>(to: [appStore, playStore]);
+  }
+}</code></pre>
+</div>
+          <div class="editor__term">
+            <p><span class="p">$</span> flutter analyze</p>
+            <p class="ok">No issues found!</p>
+          </div>
+          <div class="editor__status">
+            <span><svg aria-hidden="true"><use href="#i-branch"/></svg>main</span>
+            <span>Dart</span>
+            <span>UTF-8</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="stackbar" aria-label="Tech I work with">
+        <div class="stackbar__track">
+          <ul>
+            <li>Flutter</li><li>Dart</li><li>GetX</li><li>Provider</li><li>Firebase</li><li>Socket.IO</li><li>Hive</li><li>Dio</li><li>JWT</li><li>MVVM</li><li>Node.js</li><li>Express</li><li>TypeScript</li><li>MongoDB</li><li>GitHub Actions</li><li>Python</li>
+          </ul>
+          <ul aria-hidden="true">
+            <li>Flutter</li><li>Dart</li><li>GetX</li><li>Provider</li><li>Firebase</li><li>Socket.IO</li><li>Hive</li><li>Dio</li><li>JWT</li><li>MVVM</li><li>Node.js</li><li>Express</li><li>TypeScript</li><li>MongoDB</li><li>GitHub Actions</li><li>Python</li>
+          </ul>
         </div>
       </div>
     </section>
 
     <!-- EXPERIENCE -->
-    <section id="experience" class="section section--alt">
+    <section id="experience" class="hsec">
       <div class="container">
-        <p class="section__label">Current Work</p>
-        <article class="job">
-            <div class="job__side">
-              <p class="job__dates">Feb 2026 - Present</p>
-              <div class="job__company">
-                <img class="job__logo" src="assets/images/crescentic_logo.jpeg" alt="Crescentic logo" width="100" height="100">
-                <p class="job__place">Crescentic</p>
-              </div>
-            </div>
-            <div class="job__body">
-              <h3>Flutter Developer</h3>
+        <header class="hsec__head" data-in>
+          <p class="hsec__label"><span>01</span>experience</p>
+          <h2>Where I have worked</h2>
+          <p class="hsec__cmd" aria-hidden="true">$ git log --oneline career</p>
+        </header>
+
+        <ol class="log">
+          <li class="commit is-head" data-in>
+            <span class="commit__node" aria-hidden="true"></span>
+            <p class="commit__meta"><span class="ref">HEAD</span><span class="ref ref--branch">crescentic</span><span class="when">Feb 2026 - present</span></p>
+            <article class="commit__card">
+              <header class="commit__title">
+                <img class="commit__logo" src="assets/images/crescentic_logo.jpeg" alt="" width="100" height="100">
+                <div>
+                  <h3>Flutter Developer</h3>
+                  <p class="commit__org">Crescentic</p>
+                </div>
+              </header>
               <p>Part of a 10+ developer team across the US and EU on Pro2Col Health, Herbalife's production health and wellness app.</p>
-              <ul>
+              <ul class="diff">
                 <li>Built a region-aware privacy consent system for EU, Canada and Quebec, with banners, dialogs, and SMS, marketing and coach consent. Integrated with Adobe MobileCore to block analytics until consent is given.</li>
                 <li>Designed a QA automation ID system (800+ IDs) with two custom lint rules that fail the build on hardcoded or duplicate IDs. Fixed locale-dependent IDs so UI automation stays stable across all supported languages.</li>
                 <li>Built the smart water bottle settings flow (firmware updates, device management, reset/disconnect, buzz reminders) with widget tests.</li>
                 <li>Contributed to the nutrition tracking rebrand: food search and add/edit screens, recipes, barcode scanner and press-and-hold voice input.</li>
-                <li>Tech used: Flutter, Dart, GetX</li>
               </ul>
-            </div>
-          </article>
-      </div>
-    </section>
+              <ul class="chips" aria-label="Tech used"><li>Flutter</li><li>Dart</li><li>GetX</li></ul>
+            </article>
+          </li>
 
-    <section class="section">
-      <div class="container">
-        <p class="section__label">Previous Work</p>
-        <article class="job">
-            <div class="job__side">
-              <p class="job__dates">Jun 2022 - Feb 2026</p>
-              <div class="job__company">
-                <img class="job__logo" src="assets/images/stunntech_logo.jpeg" alt="Stunntech Innovations logo" width="100" height="100">
-                <p class="job__place">Stunntech Innovations Pvt Ltd</p>
-              </div>
-            </div>
-            <div class="job__body">
-              <h3>Flutter Developer</h3>
+          <li class="commit" data-in>
+            <span class="commit__node" aria-hidden="true"></span>
+            <p class="commit__meta"><span class="ref ref--branch">stunntech</span><span class="when">Jun 2022 - Feb 2026</span></p>
+            <article class="commit__card">
+              <header class="commit__title">
+                <img class="commit__logo" src="assets/images/stunntech_logo.jpeg" alt="" width="100" height="100">
+                <div>
+                  <h3>Flutter Developer</h3>
+                  <p class="commit__org">Stunntech Innovations Pvt Ltd</p>
+                </div>
+              </header>
               <p>Delivered five cross-platform apps, owning development through App Store and Play Store release.</p>
-              <ul>
+              <ul class="diff">
                 <li>Staffblast (event and staff management): sole developer for much of the project. Built real-time foreground and background location tracking with Socket.IO and a custom backend, in-app PDF signing without quality loss, inactivity auto-lock, multi-company and role switching, and native in-app subscriptions.</li>
                 <li>Monsuke (on-demand care-worker staffing, Japan): built a two-sided app with QR attendance, job postings, work tracking, localization, live chat with push notifications and PDF contract generation. Handled client communication, sprint planning and the store releases.</li>
                 <li>Job portals (3 apps): built and maintained three cross-platform job-matching apps with shared subscription, live chat and deep linking modules.</li>
                 <li>Trained a junior developer into a full-time Flutter engineer capable of end-to-end app delivery.</li>
-                <li>Tech used: Flutter, Dart, Provider, GetX, Firebase, Socket.IO, JWT, MVVM, MVC</li>
               </ul>
-            </div>
-          </article>
+              <ul class="chips" aria-label="Tech used"><li>Flutter</li><li>Dart</li><li>Provider</li><li>GetX</li><li>Firebase</li><li>Socket.IO</li><li>JWT</li><li>MVVM</li><li>MVC</li></ul>
+            </article>
+          </li>
+        </ol>
       </div>
     </section>
 
-
-    <!-- PROJECTS -->
-    <section id="projects" class="section section--alt">
+    <!-- SELECTED WORK -->
+    <section id="projects" class="hsec hsec--alt">
       <div class="container">
-        <p class="section__label">Selected Work</p>
-        <div class="cards">
-          <a class="card" href="projects.html#pro2col">
-            <div class="card__title">
-              <img class="project__logo" src="assets/images/pro2col_logo.webp" alt="" width="240" height="240">
+        <header class="hsec__head" data-in>
+          <p class="hsec__label"><span>02</span>selected work</p>
+          <h2>Apps I have shipped</h2>
+          <p class="hsec__cmd" aria-hidden="true">$ ls ~/work</p>
+        </header>
+
+        <div class="work">
+          <a class="wcard" href="projects.html#pro2col" data-in>
+            <p class="wcard__path">~/work/pro2col-health</p>
+            <div class="wcard__title">
+              <img src="assets/images/pro2col_logo.webp" alt="" width="240" height="240">
               <h3>Pro2Col Health</h3>
             </div>
-            <p class="meta">Flutter - GetX - 10+ developer team</p>
             <p>Herbalife's personalized health and wellness app. I own privacy consent, the QA automation ID system and smart water bottle settings.</p>
-            <span class="card__link">View details</span>
+            <ul class="chips"><li>Flutter</li><li>GetX</li><li>10+ dev team</li></ul>
+            <span class="wcard__link">View details</span>
           </a>
-          <a class="card" href="projects.html#staffblast">
-            <div class="card__title">
-              <img class="project__logo" src="assets/images/staffblast_logo.webp" alt="" width="240" height="240">
+          <a class="wcard" href="projects.html#staffblast" data-in>
+            <p class="wcard__path">~/work/staffblast</p>
+            <div class="wcard__title">
+              <img src="assets/images/staffblast_logo.webp" alt="" width="240" height="240">
               <h3>Staffblast</h3>
             </div>
-            <p class="meta">Flutter - Provider - MVVM - Sole developer</p>
             <p>An event staffing platform where a star-rating system prioritizes jobs for the most reliable team members.</p>
-            <span class="card__link">View details</span>
+            <ul class="chips"><li>Flutter</li><li>Provider</li><li>MVVM</li><li>Sole developer</li></ul>
+            <span class="wcard__link">View details</span>
           </a>
-          <a class="card" href="projects.html#monsuke">
-            <div class="card__title">
-              <img class="project__logo" src="assets/images/monsuke_logo.webp" alt="" width="240" height="240">
+          <a class="wcard" href="projects.html#monsuke" data-in>
+            <p class="wcard__path">~/work/monsuke</p>
+            <div class="wcard__title">
+              <img src="assets/images/monsuke_logo.webp" alt="" width="240" height="240">
               <h3>Monsuke (もん助)</h3>
             </div>
-            <p class="meta">Flutter - Firebase - GetX - Lead developer</p>
             <p>An on-demand gig work app connecting nursing homes in Hokkaido, Japan with certified care workers.</p>
-            <span class="card__link">View details</span>
+            <ul class="chips"><li>Flutter</li><li>Firebase</li><li>GetX</li><li>Lead developer</li></ul>
+            <span class="wcard__link">View details</span>
           </a>
         </div>
         <div class="actions">
           <a class="btn btn--primary" href="projects.html">View all projects</a>
+          <a class="btn" href="projects.html#personal">Personal projects</a>
         </div>
       </div>
     </section>
 
-
     <!-- CONTACT -->
-    <section id="contact" class="section">
+    <section id="contact" class="hsec">
       <div class="container contact">
-        <div class="contact__info">
-          <h2>Contact Me</h2>
+        <div class="contact__info" data-in>
+          <p class="hsec__label"><span>03</span>contact</p>
+          <h2>Let's build something</h2>
           <p>Have a project or an opportunity in mind? Send a message or reach out directly.</p>
-          <div class="actions actions--stack">
-            <a class="btn btn--primary" href="mailto:vigneshjagannadhan1998@gmail.com">Mail Me</a>
-            <a class="btn" href="tel:+918848279866">Call Me</a>
-          </div>
+          <dl class="links">
+            <div>
+              <dt>email</dt>
+              <dd>
+                <a href="mailto:vigneshjagannadhan1998@gmail.com">vigneshjagannadhan1998@gmail.com</a>
+                <button type="button" class="copy" data-copy-text="vigneshjagannadhan1998@gmail.com" aria-label="Copy email address"><svg aria-hidden="true"><use href="#i-copy"/></svg></button>
+              </dd>
+            </div>
+            <div><dt>phone</dt><dd><a href="tel:+918848279866">+91 88482 79866</a></dd></div>
+            <div><dt>github</dt><dd><a href="https://github.com/VigneshJagannadhan" target="_blank" rel="noopener">VigneshJagannadhan</a></dd></div>
+            <div><dt>linkedin</dt><dd><a href="https://www.linkedin.com/in/vignesh-jagannadhan/" target="_blank" rel="noopener">vignesh-jagannadhan</a></dd></div>
+            <div><dt>resume</dt><dd><a href="assets/resume/vignesh_resume_flutter.pdf" download="Vignesh_K_Resume.pdf">vignesh_resume_flutter.pdf</a></dd></div>
+          </dl>
         </div>
 
-        <form id="contact-form" class="form">
-          <label>Name
-            <input type="text" name="name" required>
-          </label>
-          <label>Why are you reaching out?
-            <select name="reason" required>
-              <option value="">Select a reason</option>
-              <option>Job opportunity</option>
-              <option>Freelance project</option>
-              <option>Collaboration</option>
-              <option>Just saying hi</option>
-            </select>
-          </label>
-          <label>Your contact info (email or phone)
-            <input type="text" name="contact" required>
-          </label>
-          <label>Message
-            <textarea name="message" rows="5"></textarea>
-          </label>
-          <button type="submit" class="btn btn--primary">Send</button>
-        </form>
+        <div class="shell" data-in>
+          <div class="shell__bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>contact.sh</span></div>
+          <form id="contact-form" class="shell__form">
+            <label><span>name</span>
+              <input type="text" name="name" autocomplete="name" required>
+            </label>
+            <label><span>reason</span>
+              <select name="reason" required>
+                <option value="">Select a reason</option>
+                <option>Job opportunity</option>
+                <option>Freelance project</option>
+                <option>Collaboration</option>
+                <option>Just saying hi</option>
+              </select>
+            </label>
+            <label><span>reply to (email or phone)</span>
+              <input type="text" name="contact" required>
+            </label>
+            <label><span>message</span>
+              <textarea name="message" rows="4"></textarea>
+            </label>
+            <button type="submit" class="btn btn--primary">Send message</button>
+          </form>
+        </div>
       </div>
     </section>
 
   </main>
 
   <footer class="footer">
-    <div class="container">
+    <div class="container footer__inner">
       <p>&copy; 2026 Vignesh K - <a href="/huddle/privacy/">Huddle privacy policy</a></p>
+      <p class="footer__hint">Hand-written HTML, CSS and JS. Press <kbd data-mod>Ctrl</kbd> <kbd>K</kbd> to jump anywhere.</p>
     </div>
   </footer>
 
+  <!-- command menu (Ctrl/Cmd + K) -->
+  <dialog class="kbar" aria-label="Command menu">
+    <div class="kbar__search">
+      <span aria-hidden="true">&gt;</span>
+      <input type="text" placeholder="Type a command" autocomplete="off" spellcheck="false"
+        role="combobox" aria-expanded="true" aria-controls="kbar-list" aria-autocomplete="list" aria-label="Search commands">
+      <kbd>esc</kbd>
+    </div>
+    <ul id="kbar-list" class="kbar__list" role="listbox" aria-label="Commands">
+      <li role="option" data-go="#about">Go to about<span>section</span></li>
+      <li role="option" data-go="#experience">Go to experience<span>section</span></li>
+      <li role="option" data-go="#projects">Go to selected work<span>section</span></li>
+      <li role="option" data-go="#contact">Go to contact<span>section</span></li>
+      <li role="option" data-href="projects.html">Open all projects<span>page</span></li>
+      <li role="option" data-href="assets/resume/vignesh_resume_flutter.pdf" data-download="Vignesh_K_Resume.pdf">Download resume<span>pdf</span></li>
+      <li role="option" data-copy-text="vigneshjagannadhan1998@gmail.com">Copy email address<span>clipboard</span></li>
+      <li role="option" data-href="https://github.com/VigneshJagannadhan" data-new-tab>Open GitHub<span>link</span></li>
+      <li role="option" data-href="https://www.linkedin.com/in/vignesh-jagannadhan/" data-new-tab>Open LinkedIn<span>link</span></li>
+    </ul>
+    <p class="kbar__empty" hidden>No matching command</p>
+  </dialog>
+
   <script src="script.js"></script>
+  <script src="home.js"></script>
 </body>
 </html>
