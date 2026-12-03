@@ -4,7 +4,6 @@
    Colours come from the tokens in styles.css, so the accent switcher still works. */
 
 html.home {
-  --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
   --fs-body: clamp(16px, 1.1vw, 18px);
   --ok: #4ade80;
   --code-bg: #0b0b0e;
@@ -18,21 +17,7 @@ html.home {
   font-family: var(--mono); font-size: 11px; line-height: 1.5; text-align: center;
 }
 
-/* ---------- nav ---------- */
-.home .nav__logo { font-family: var(--mono); font-weight: 700; font-size: 20px; color: var(--ink); }
-.caret { color: var(--accent); animation: blink 1.1s steps(1) infinite; }
-@keyframes blink { 50% { opacity: 0; } }
-.home .nav__right { gap: 20px; }
-.home .nav__links a { position: relative; }
-.home .nav__links a[aria-current="true"] { color: var(--ink); }
-.home .nav__links a::after {
-  content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px; border-radius: 2px;
-  background: var(--accent); transform: scaleX(0); transition: transform .25s;
-}
-.home .nav__links a[aria-current="true"]::after { transform: scaleX(1); }
-.nav__icon { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; color: var(--muted); transition: color .2s, background .2s; }
-.nav__icon:hover { color: var(--ink); background: var(--surface); }
-.nav__icon svg { width: 18px; height: 18px; fill: currentColor; }
+/* ---------- nav (shared header styles are in styles.css; the Ctrl/Cmd+K button is home only) ---------- */
 .kbar-btn {
   display: inline-flex; align-items: center; gap: 3px; padding: 5px 6px;
   border: 1px solid var(--line); border-radius: 9px; background: transparent; cursor: pointer;
@@ -309,7 +294,7 @@ html.home {
 .js .work [data-in]:nth-child(3) { transition-delay: .16s; }
 
 @media (prefers-reduced-motion: reduce) {
-  .caret, .tcaret, .status__dot::after, .js .hero__text > *, .js .editor { animation: none; }
+  .tcaret, .status__dot::after, .js .hero__text > *, .js .editor { animation: none; }
   .js [data-in], .js .editor__term p { opacity: 1; transform: none; transition: none; }
   .stackbar__track { width: auto; animation: none; justify-content: center; }
   .stackbar ul { flex-wrap: wrap; justify-content: center; padding: 0 16px; }
@@ -338,7 +323,6 @@ html.home {
 }
 @media (max-width: 440px) {
   .home .container { padding: 0 16px; }
-  .nav__icon { display: none; }
   .hero__id { gap: 14px; }
   .commit { padding-left: 32px; }
   .links div { grid-template-columns: 64px minmax(0, 1fr); }
