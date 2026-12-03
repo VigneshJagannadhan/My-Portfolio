@@ -51,6 +51,8 @@ html.home {
 }
 .hero__inner {
   position: relative;
+  /* take the spare height so the stack strip sits on the fold on tall screens */
+  margin-block: auto;
   display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
   gap: clamp(32px, 5vw, 64px); align-items: center;
 }
