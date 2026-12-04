@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en" class="doc-page">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VChat - Vignesh K</title>
+  <meta name="description" content="A real-time one-to-one chat app with a Flutter client and a Node.js, Socket.IO and MongoDB backend, built solo. In development.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#0a0a0a">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/product.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<!-- Brand palette for this product, taken from the app's AppColors; product.css builds every component from these tokens. -->
+<body class="case-body product" style="--bg:#0a0a0a;--bg-alt:#111111;--surface:#161616;--ink:#f5f5f5;--muted:#a3a3a3;--line:#2b2b2b;--accent:#FACC15;--accent-2:#F59E0B;--accent-3:#22C55E;--accent-ink:#0a0a0a;--screen-bg:#0a0a0a;--screen-card:#202020;--screen-ink:#f5f5f5;--screen-muted:#a3a3a3;--font-head:'Space Grotesk', var(--font-body)">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-gh" viewBox="0 0 16 16"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.83-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></symbol>
+    <symbol id="ic-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></symbol>
+    <symbol id="ic-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21h4"/></symbol>
+    <symbol id="ic-check" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></symbol>
+    <symbol id="ic-globe" viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></symbol>
+    <symbol id="ic-lock" viewBox="0 0 24 24"><path d="M5 11h14v10H5z"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+    <symbol id="ic-mic" viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></symbol>
+    <symbol id="ic-wifioff" viewBox="0 0 24 24"><path d="M2 2l20 20"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><path d="M5 12.5a10 10 0 0 1 4-2.4"/><path d="M19 12.5a10 10 0 0 0-2.5-1.8"/><path d="M12 20h.01"/></symbol>
+  </svg>
+  <div class="progress" aria-hidden="true"><span></span></div>
+
+  <header class="pbar">
+    <div class="container pbar__inner">
+      <a class="pbar__back" href="/projects.html#apps" data-back>&larr; Projects</a>
+      <span class="pbar__sep" aria-hidden="true"></span>
+      <a class="pbar__brand" href="#top"><span class="plogo"><svg aria-hidden="true"><use href="#ic-chat"/></svg></span><span>VChat</span></a>
+      <nav class="pbar__links" aria-label="VChat"><a href="#features">Features</a><a href="#how">How it works</a><a href="#build">Behind the build</a></nav>
+      <a class="btn btn--sm btn--primary" href="https://github.com/VigneshJagannadhan/VChat" target="_blank" rel="noopener">View source</a>
+    </div>
+  </header>
+
+  <main class="case">
+    <section class="phero" id="top">
+      <div class="container phero__inner">
+        <div>
+          <div class="phero__brand"><span class="plogo plogo--lg"><svg aria-hidden="true"><use href="#ic-chat"/></svg></span><div><div class="phero__name">VChat</div><div class="phero__kind">Real-time chat app for Android and iOS</div></div></div>
+          <p class="status">In development - voice messages are next</p>
+          <h1>Say it now. <span class="grad">See it land.</span></h1>
+          <p class="phero__sub">VChat is a one-to-one messenger. Find someone, start a chat and talk in real time, with typing indicators, read state and unread counts. Chats open instantly from the device cache, then catch up in the background.</p>
+          <div class="actions">
+            <a class="btn btn--primary" href="https://github.com/VigneshJagannadhan/VChat" target="_blank" rel="noopener"><svg class="gh" aria-hidden="true"><use href="#i-gh"/></svg>App source</a>
+            <a class="btn" href="#features">Explore features</a>
+          </div>
+          <ul class="phero__facts"><li>Real-time over Socket.IO</li><li>Android and iOS</li><li>App and API built solo</li></ul>
+        </div>
+        <div class="phero__visual">
+          <div class="devices float">
+            <div class="phone"><div class="phone__screen">
+              <!-- placeholder mockup: replace the .mock div with <img src="/assets/images/projects/..." alt="..."> -->
+              <div class="mock"><div class="mock__top"><div><div class="mock__hello">Messages</div><div class="mock__title">Chats</div></div><div class="mock__avatar"></div></div><div class="mock__input" style="margin:0">Search chats...</div><div class="mock__row"><span class="mock__ico">AK</span><div><b>Anika</b><small>typing...</small></div><span class="mock__chip">2</span></div><div class="mock__row"><span class="mock__ico mock__ico--2">RM</span><div><b>Rohan</b><small>See you at 7</small></div></div><div class="mock__row"><span class="mock__ico mock__ico--3">MJ</span><div><b>Meera</b><small>Sent the files</small></div><span class="mock__chip">5</span></div><div class="mock__tabbar"><span class="on"></span><span></span><span></span></div></div>
+            </div></div>
+            <div class="phone"><div class="phone__screen">
+              <!-- placeholder mockup: replace the .mock div with <img src="/assets/images/projects/..." alt="..."> -->
+              <div class="mock"><div class="mock__top"><div><div class="mock__title">Anika</div></div><div class="mock__avatar"></div></div><div class="mock__label">Today</div><div class="mock__bubble">Are we still on for tonight?</div><div class="mock__bubble me">Yes! Leaving at 6:30</div><div class="mock__bubble">Perfect, I&rsquo;ll book the table</div><div class="mock__label">Anika is typing...</div><div class="mock__input">Type a message...</div></div>
+            </div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="psec" id="features">
+      <div class="container">
+        <div class="frow" data-reveal>
+          <div class="frow__visual">
+            <div class="phone"><div class="phone__screen">
+              <!-- placeholder mockup: replace the .mock div with <img src="/assets/images/projects/..." alt="..."> -->
+              <div class="mock"><div class="mock__top"><div><div class="mock__title">Anika</div></div><div class="mock__avatar"></div></div><div class="mock__label">Today</div><div class="mock__bubble">Are we still on for tonight?</div><div class="mock__bubble me">Yes! Leaving at 6:30</div><div class="mock__bubble">Perfect, I&rsquo;ll book the table</div><div class="mock__label">Anika is typing...</div><div class="mock__input">Type a message...</div></div>
+            </div></div>
+          </div>
+          <div>
+            <p class="kicker">Messaging</p>
+            <h3>Conversations that feel live</h3>
+            <p>Messages arrive the moment they are sent. You can see when the other person is typing, and reading a chat on one device clears its unread count on your others.</p>
+            <ul class="checks"><li>Real-time send and receive</li><li>Typing indicators</li><li>Read state synced across your devices</li></ul>
+          </div>
+        </div>
+        <div class="frow frow--flip" data-reveal>
+          <div class="frow__visual">
+            <div class="phone"><div class="phone__screen">
+              <!-- placeholder mockup: replace the .mock div with <img src="/assets/images/projects/..." alt="..."> -->
+              <div class="mock"><div class="mock__top"><div><div class="mock__hello">Messages</div><div class="mock__title">Chats</div></div><div class="mock__avatar"></div></div><div class="mock__input" style="margin:0">Search chats...</div><div class="mock__row"><span class="mock__ico">AK</span><div><b>Anika</b><small>typing...</small></div><span class="mock__chip">2</span></div><div class="mock__row"><span class="mock__ico mock__ico--2">RM</span><div><b>Rohan</b><small>See you at 7</small></div></div><div class="mock__row"><span class="mock__ico mock__ico--3">MJ</span><div><b>Meera</b><small>Sent the files</small></div><span class="mock__chip">5</span></div><div class="mock__tabbar"><span class="on"></span><span></span><span></span></div></div>
+            </div></div>
+          </div>
+          <div>
+            <p class="kicker">Chat list</p>
+            <h3>Opens instantly, stays current</h3>
+            <p>The chat list loads from the device cache straight away, then syncs with the server in the background. New messages move their chat to the top and update its unread count, even while you are on another screen.</p>
+            <ul class="checks"><li>Cached chats, users and profile</li><li>Live reordering and unread counts</li><li>Search across your chats</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="psec psec--alt" id="more">
+      <div class="container">
+        <div class="psec__head" data-reveal><p class="kicker">Also inside</p><h2>The little things that add up</h2></div>
+        <ul class="fgrid" style="--cols: 4">
+          <li class="fcard" data-reveal><div class="fcard__ico"><svg aria-hidden="true"><use href="#ic-lock"/></svg></div><h3>Sessions handled cleanly</h3><p>Tokens live in secure storage, and an expired session signs you out once, with a clear message.</p></li>
+          <li class="fcard" data-reveal><div class="fcard__ico"><svg aria-hidden="true"><use href="#ic-wifioff"/></svg></div><h3>Built for flaky networks</h3><p>Safe requests retry on dropped connections, and the socket rejoins its chats after a reconnect.</p></li>
+          <li class="fcard" data-reveal><div class="fcard__ico"><svg aria-hidden="true"><use href="#ic-globe"/></svg></div><h3>English and Spanish</h3><p>Every screen is localized, including the server&rsquo;s error messages.</p></li>
+          <li class="fcard" data-reveal><div class="fcard__ico"><svg aria-hidden="true"><use href="#ic-bell"/></svg></div><h3>Update check</h3><p>The app compares its version with the latest one the backend reports.</p></li>
+        </ul>
+      </div>
+    </section>
+    <section class="psec" id="how">
+      <div class="container">
+        <div class="psec__head" data-reveal><p class="kicker">How it works</p><h2>From sign-up to first message</h2></div>
+        <ol class="steps">
+          <li class="step" data-reveal><h3>Create an account</h3><p>Register, and any server error shows under the field it belongs to.</p></li>
+          <li class="step" data-reveal><h3>Start a chat</h3><p>Browse users and open a conversation.</p></li>
+          <li class="step" data-reveal><h3>Talk in real time</h3><p>Send messages and watch replies arrive live.</p></li>
+          <li class="step soon" data-reveal><h3>Send a voice note</h3><p>Hold the mic, record, and send.</p></li>
+        </ol>
+      </div>
+    </section>
+    <section class="psec">
+      <div class="container">
+        <div class="psec__head" data-reveal><p class="kicker">Built with</p><h2>The stack</h2></div>
+        <ul class="built" data-reveal><li>Flutter</li><li>BLoC (Cubits)</li><li>Clean Architecture</li><li>get_it</li><li>fpdart</li><li>Dio</li><li>Socket.IO</li><li>Hive</li><li>Firebase Cloud Messaging</li><li>Node.js</li><li>Express</li><li>TypeScript</li><li>MongoDB</li></ul>
+      </div>
+    </section>
+    <section class="psec psec--alt dev" id="build">
+      <div class="container">
+        <div class="psec__head" data-reveal><p class="kicker">For developers</p><h2>Behind the build</h2><p>How it works under the hood, the problems worth solving and what comes next.</p></div>
+        <div class="dev__grid">
+          <div data-reveal>
+            <h3 class="dev__h">Engineering problems I solved</h3>
+            <button type="button" class="btn btn--sm problems__toggle" data-toggle-all>Expand all</button>
+            <div class="problems">
+              <details class="problem" open>
+                <summary><span class="problem__num">01</span><span class="problem__title">A socket that can drop without the UI noticing</span></summary>
+                <div class="problem__body">
+                  <p>The app disconnects the socket when it goes to the background and creates a new one when it comes back. To keep that invisible, <code>SocketService</code> exposes every event as a broadcast stream that outlives any single connection. Each new socket is wired into the same streams, so cubits subscribe once and never re-subscribe.</p>
+                  <p>Chat rooms belong to the server-side socket and are lost with it, so the service remembers which chats are joined and rejoins them on every connect. Events sent while disconnected are not replayed, so a <code>connected</code> stream fires on each reconnect and screens use it to resync. Each handler captures its own socket rather than reading the shared field, so a replaced socket can never act on its successor.</p>
+                </div>
+              </details>
+              <details class="problem">
+                <summary><span class="problem__num">02</span><span class="problem__title">Keeping the cache current with no screen watching</span></summary>
+                <div class="problem__body">
+                  <p>The chat repository is a singleton that listens to incoming messages for its whole lifetime. Each message becomes its chat&rsquo;s last message in the Hive cache and moves the chat to the top, adding it if it is new. The message itself is used to build the preview, because the payload&rsquo;s own <code>lastMessage</code> is read before the server updates it.</p>
+                  <p>Unread counts follow two rules: messages in the chat that is open never count, and a chat is only marked read on the server after its first load. That way the first load can still show where the unread messages start. Only the unfiltered chat list is cached, so search results never replace it.</p>
+                </div>
+              </details>
+              <details class="problem">
+                <summary><span class="problem__num">03</span><span class="problem__title">Ending a session exactly once</span></summary>
+                <div class="problem__body">
+                  <p>When a token expires, several requests can fail at the same moment. A <code>SessionExpiryInterceptor</code> reports the expiry only if the failed request was sent with the token the app holds right now. That one rule reports concurrent failures once, ignores late responses from an earlier session, and ignores requests made while logging out.</p>
+                  <p>The check and the assignment that marks the token as reported have no <code>await</code> between them, so two failures cannot both pass it. Login and register are excluded, because an auth error there is a form error, not an expired session.</p>
+                </div>
+              </details>
+              <details class="problem">
+                <summary><span class="problem__num">04</span><span class="problem__title">Retries that cannot send a message twice</span></summary>
+                <div class="problem__body">
+                  <p>The <code>RetryInterceptor</code> retries only <code>GET</code> and <code>HEAD</code>. A <code>POST</code> is never resent, because the server may already have applied it, and a duplicate chat message is worse than an error. It retries only fast, transient failures such as a dropped connection or a 502, 503 or 504, with exponential backoff.</p>
+                  <p>Timeouts are not retried: they usually mean the server is down or overloaded, and retrying would only make the user wait longer. The retry runs through the whole interceptor chain again, so the token and session checks still apply.</p>
+                </div>
+              </details>
+              <details class="problem">
+                <summary><span class="problem__num">05</span><span class="problem__title">A backend that sleeps on a free tier</span></summary>
+                <div class="problem__body">
+                  <p>The API runs on a free hosting tier that sleeps when idle and can take up to a minute to start. Normal requests use short timeouts and would fail during that start, so the splash screen first calls <code>ServerWakeService</code>, which pings a cheap public route with a 75 second budget.</p>
+                  <ul>
+                    <li>Any answer except a gateway error counts as awake, even a 404, because it proves the server is running.</li>
+                    <li>Timeouts and gateway errors are retried until the budget runs out. Other failures, such as no internet, return straight away.</li>
+                    <li>Each attempt&rsquo;s timeout is the time left, with a one second floor, because Dio treats zero as &ldquo;no timeout&rdquo;.</li>
+                  </ul>
+                </div>
+              </details>
+            </div>
+          </div>
+          <div data-reveal>
+            <h3 class="dev__h">Architecture</h3>
+                      <div class="term"><div class="term__bar" aria-hidden="true"><span></span><span></span><span></span><em>architecture</em></div><pre><code>Flutter app (features: auth, chat, user)
+  Views and shared widget kit
+    -&gt; Cubits
+      -&gt; Repository interface (domain)
+        -&gt; Repository impl (data): Either&lt;Failure, T&gt;
+          -&gt; Local data source  -&gt; Hive cache
+          -&gt; Remote data source -&gt; Dio
+               token -&gt; retry -&gt; session expiry interceptors
+          -&gt; Socket data source -&gt; SocketService (streams)
+                 |
+                 |  REST /api + Socket.IO
+                 v
+Express API (TypeScript)
+  JWT auth -&gt; routes -&gt; Mongoose models -&gt; MongoDB
+  Socket.IO rooms per chat: messages, typing, read state
+  firebase-admin -&gt; push notifications</code></pre></div>
+                      <ul>
+                        <li>Each feature has its own <code>data</code>, <code>domain</code> and <code>presentation</code> layers, and code used by more than one feature lives in <code>shared</code>.</li>
+                        <li>Repositories return <code>Either&lt;Failure, T&gt;</code> from fpdart, and backend error codes map to typed, localized failures.</li>
+                        <li>Screens are built from a shared widget kit (<code>AppScaffold</code>, <code>AppButton</code>, <code>AppTextField</code>, empty, error and sync views) and theme tokens for color, spacing and type.</li>
+                        <li>Debug-only login credentials come from <code>--dart-define</code> and compile to empty strings in release builds, so they cannot ship.</li>
+                      </ul>
+
+          </div>
+          <div data-reveal>
+            <h3 class="dev__h">Tech stack</h3>
+            <dl class="stack">
+              <div class="stack__item"><dt>App</dt><dd>Flutter, Dart</dd></div>
+              <div class="stack__item"><dt>State management</dt><dd>flutter_bloc (Cubits)</dd></div>
+              <div class="stack__item"><dt>Architecture</dt><dd>Feature-first Clean Architecture, get_it for dependency injection, fpdart (<code>Either</code>)</dd></div>
+              <div class="stack__item"><dt>Networking</dt><dd>Dio with token, retry and session-expiry interceptors</dd></div>
+              <div class="stack__item"><dt>Real-time</dt><dd>socket_io_client</dd></div>
+              <div class="stack__item"><dt>Local storage</dt><dd>Hive (cache), flutter_secure_storage (session), SharedPreferences</dd></div>
+              <div class="stack__item"><dt>Push</dt><dd>Firebase Cloud Messaging, flutter_local_notifications</dd></div>
+              <div class="stack__item"><dt>Localization</dt><dd>Flutter gen-l10n, English and Spanish</dd></div>
+              <div class="stack__item"><dt>Voice (in progress)</dt><dd>record, just_audio, path_provider</dd></div>
+              <div class="stack__item"><dt>Backend</dt><dd>Node.js, Express, TypeScript, MongoDB (Mongoose), Socket.IO</dd></div>
+              <div class="stack__item"><dt>Auth</dt><dd>JWT, bcrypt</dd></div>
+              <div class="stack__item"><dt>Testing</dt><dd>flutter_test for the app; Jest, Supertest and an in-memory MongoDB for the API</dd></div>
+            </dl>
+          </div>
+          <div data-reveal>
+            <h3 class="dev__h">What I would do next</h3>
+            <ul class="next">
+              <li>Voice messages: upload the recorded file, send it as a message type, and play it back in the chat.</li>
+              <li>Authenticate socket connections with the same JWT the REST API uses.</li>
+              <li>Register the FCM token on login and register, so every new session receives push notifications.</li>
+              <li>Refresh tokens, so sessions can be short without logging users out.</li>
+              <li>A CI workflow for the app that runs analysis and tests on every pull request.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="psec">
+      <div class="container">
+        <div class="pcta" data-reveal>
+          <h2>Follow the build</h2>
+          <p>Voice messages are the next milestone. The app source is on GitHub; the API is private.</p>
+          <div class="actions">
+            <a class="btn btn--light" href="https://github.com/VigneshJagannadhan/VChat" target="_blank" rel="noopener"><svg class="gh" aria-hidden="true"><use href="#i-gh"/></svg>App source</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pfoot">
+    <nav class="container pager" aria-label="More projects">
+      <a class="pager__link" href="/medibook/"><span>&larr; Previous</span>MediBook</a>
+      <a class="pager__link pager__link--next" href="/live-location/"><span>Next &rarr;</span>flutter_live_location</a>
+    </nav>
+    <p class="container pfoot__note">A personal project by Vignesh K. <a href="/projects.html#personal" data-back>See all projects</a></p>
+  </footer>
+
+  <dialog class="lightbox" aria-label="Screenshot">
+    <button type="button" class="lightbox__close" aria-label="Close">&times;</button>
+    <img alt="">
+  </dialog>
+
+  <script src="/script.js"></script>
+</body>
+</html>
