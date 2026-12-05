@@ -212,6 +212,7 @@ html.home {
 .wcard__title img { flex: none; width: 48px; height: 48px; border-radius: 12px; border: 1px solid var(--line); }
 .home .wcard h3 { font-size: clamp(20px, 1.7vw, 24px); }
 .wcard > p:not(.wcard__path) { color: var(--muted); line-height: 1.55; }
+.wcard > p.wcard__press { font-family: var(--mono); font-size: 12px; line-height: 1.5; color: var(--accent); }
 .wcard .chips { margin-top: 4px; }
 .wcard__link { margin-top: auto; padding-top: 10px; font-family: var(--mono); font-size: 13px; color: var(--accent); }
 .wcard__link::after { content: "\2192"; display: inline-block; margin-left: 6px; transition: transform .25s; }
